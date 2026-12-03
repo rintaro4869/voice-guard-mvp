@@ -6,22 +6,30 @@
 ```
 assets/audio/
   young_polite/
-    hai.wav
-    haai.wav
-    arigatou.wav
-    okidoki.wav
-    shoushou.wav
+    hai.mp3
+    haai.mp3
+    arigatou.mp3
+    okidoki.mp3
+    shoushou.mp3
   young_blunt/
-    hai.wav
-    haai.wav
-    arigatou.wav
-    okidoki.wav
-    shoushou.wav
+    hai.mp3
+    haai.mp3
+    arigatou.mp3
+    okidoki.mp3
+    shoushou.mp3
 ```
 
 ## ファイル形式
-- 推奨: `wav`
-- 例外: `mp3` や `m4a` にしたい場合は `app.js` の拡張子を合わせて変更してください。
+
+Web版の再生とオフライン用キャッシュにはMP3を使用します。WAVは元データとして保持し、以前のWeb版からの読み込みにも使います。
+
+元のWAVを更新したときは、同じフォルダのMP3を次の設定で再作成してください。
+
+```sh
+ffmpeg -i hai.wav -map 0:a:0 -map_metadata -1 -c:a libmp3lame -q:a 3 hai.mp3
+```
+
+配信する音声を変更したときは `sw.js` のキャッシュ名も更新してください。
 
 ## セリフ一覧
 - `hai`: 「はい」

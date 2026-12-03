@@ -1,5 +1,5 @@
 const CACHE_PREFIX = "voiceguard-static-";
-const CACHE_NAME = `${CACHE_PREFIX}quality-20261014`;
+const CACHE_NAME = `${CACHE_PREFIX}audio-20261203`;
 
 const CORE_ASSETS = [
   "/",
@@ -10,16 +10,16 @@ const CORE_ASSETS = [
   "/assets/icons/icon-192.png",
   "/assets/icons/icon-512.png",
   "/assets/icons/apple-touch-icon.png",
-  "/assets/audio/young_polite/hai.wav",
-  "/assets/audio/young_polite/haai.wav",
-  "/assets/audio/young_polite/arigatou.wav",
-  "/assets/audio/young_polite/okidoki.wav",
-  "/assets/audio/young_polite/shoushou.wav",
-  "/assets/audio/young_blunt/hai.wav",
-  "/assets/audio/young_blunt/haai.wav",
-  "/assets/audio/young_blunt/arigatou.wav",
-  "/assets/audio/young_blunt/okidoki.wav",
-  "/assets/audio/young_blunt/shoushou.wav"
+  "/assets/audio/young_polite/hai.mp3",
+  "/assets/audio/young_polite/haai.mp3",
+  "/assets/audio/young_polite/arigatou.mp3",
+  "/assets/audio/young_polite/okidoki.mp3",
+  "/assets/audio/young_polite/shoushou.mp3",
+  "/assets/audio/young_blunt/hai.mp3",
+  "/assets/audio/young_blunt/haai.mp3",
+  "/assets/audio/young_blunt/arigatou.mp3",
+  "/assets/audio/young_blunt/okidoki.mp3",
+  "/assets/audio/young_blunt/shoushou.mp3"
 ];
 
 const CORE_ASSET_PATHS = new Set(CORE_ASSETS);
@@ -44,6 +44,30 @@ async function fetchAndCache(request, cacheKey) {
     await cache.put(cacheKey, response.clone());
   }
   return response;
+}
+
+async function respondToAudioRange(request, response) {
+  const range = /^bytes=(\d*)-(\d*)$/i.exec(request.headers.get("Range") ?? "");
+  if (!range || (!range[1] && !range[2])) {
+    return response;
+  }
+
+  const body = await response.arrayBuffer();
+  const size = body.byteLength;
+  const start = range[1] ? Number(range[1]) : Math.max(0, size - Number(range[2]));
+  const end = range[1] && range[2] ? Math.min(size - 1, Number(range[2])) : size - 1;
+  const headers = new Headers(response.headers);
+  headers.set("Accept-Ranges", "bytes");
+  headers.delete("Content-Encoding");
+  if (!Number.isSafeInteger(start) || start > end) {
+    headers.set("Content-Range", `bytes */${size}`);
+    headers.set("Content-Length", "0");
+    return new Response(null, { status: 416, headers });
+  }
+
+  headers.set("Content-Range", `bytes ${start}-${end}/${size}`);
+  headers.set("Content-Length", String(end - start + 1));
+  return new Response(body.slice(start, end + 1), { status: 206, headers });
 }
 
 self.addEventListener("install", (event) => {
@@ -95,12 +119,14 @@ self.addEventListener("fetch", (event) => {
   }
 
   event.respondWith(
-    caches.match(requestUrl.pathname).then((cachedResponse) => {
-      if (cachedResponse) {
-        return cachedResponse;
-      }
+    caches.match(requestUrl.pathname).then(async (cachedResponse) => {
+      const response = cachedResponse ?? await fetchAndCache(event.request, requestUrl.pathname);
 
-      return fetchAndCache(event.request, requestUrl.pathname);
+      // Media players can require a byte-range response even when offline.
+      if (response.status === 200 && /\.(?:mp3|wav)$/i.test(requestUrl.pathname) && event.request.headers.has("Range")) {
+        return respondToAudioRange(event.request, response);
+      }
+      return response;
     })
   );
 });

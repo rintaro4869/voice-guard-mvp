@@ -242,14 +242,16 @@ function getAudio(voiceId, phraseId) {
   if (audioCache.has(key)) {
     return audioCache.get(key);
   }
-  const src = `assets/audio/${voiceId}/${phraseId}.wav`;
-  const audio = new Audio(src);
+  const src = `assets/audio/${voiceId}/${phraseId}.mp3`;
+  const audio = new Audio();
+  audio.crossOrigin = "anonymous";
   audio.preload = "auto";
   audio.addEventListener("error", () => {
     if (state.currentAudio === audio) {
       showError("音声ファイルが見つかりません。assets/audio に音声を追加してください。");
     }
   });
+  audio.src = src;
   audioCache.set(key, audio);
   return audio;
 }
