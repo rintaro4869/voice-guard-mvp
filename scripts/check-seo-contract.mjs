@@ -23,21 +23,17 @@ function requireMatch(label, pattern, source) {
   }
 }
 
-requireMatch(
-  'title must preserve the primary query「インターホン 男性の声 アプリ 無料」',
-  /<title>[^<]*インターホン 男性の声 アプリ 無料[^<]*<\/title>/,
-  html
-);
-requireMatch(
-  'H1 must describe the service as an app and a site',
-  /<h1>インターホン 男性の声 アプリ・サイト（無料）<\/h1>/,
-  html
-);
-requireMatch(
-  'hero copy must preserve the free Web app/site positioning',
-  /無料Webアプリ・サイトです。/,
-  html
-);
+const title = html.match(/<title>([^<]+)<\/title>/)?.[1] ?? '';
+const heading = html.match(/<h1>([^<]+)<\/h1>/)?.[1] ?? '';
+const hero = html.match(/<header\b[^>]*>([\s\S]*?)<\/header>/)?.[1] ?? '';
+const description = html.match(/<meta name="description" content="([^"]+)"/)?.[1] ?? '';
+
+requireMatch('title must identify the doorbell use case', /インターホン/, title);
+requireMatch('title must identify male voice playback', /男性の声/, title);
+requireMatch('title must identify the free browser and app options', /無料.*サイト・アプリ/, title);
+requireMatch('H1 must describe free male voice playback for a doorbell', /インターホン.*男性の声.*無料.*再生/, heading);
+requireMatch('hero must explain that the browser works without installation', /ブラウザで.*インストール.*せず/, hero);
+requireMatch('description must explain free browser playback', /ブラウザで無料再生/, description);
 requireMatch(
   'canonical URL must remain the production homepage',
   /<link rel="canonical" href="https:\/\/voiceguardhitoribouhan\.pages\.dev\/"\s*\/?>/,
