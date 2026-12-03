@@ -86,10 +86,65 @@ requireMatch(
   sitemap
 );
 
+const origin = 'https://voiceguardhitoribouhan.pages.dev';
+const sitemapUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((entry) => entry[1]);
+const pages = new Map();
+const titles = new Set();
+const descriptions = new Set();
+
+for (const url of sitemapUrls) {
+  if (!url.startsWith(`${origin}/`) || new URL(url).href !== url || pages.has(url)) {
+    failures.push(`Sitemap contains a duplicate or noncanonical URL: ${url}`);
+    continue;
+  }
+  const { pathname, search, hash } = new URL(url);
+  if (!/^\/(?:[a-z0-9-]+)?$/.test(pathname) || search || hash) {
+    failures.push(`Sitemap lists an unexpected page path: ${url}`);
+    continue;
+  }
+  const filename = pathname === '/' ? 'index.html' : `${pathname.slice(1)}.html`;
+  const document = filename === 'index.html' ? html : await readFile(path.join(repoRoot, filename), 'utf8');
+  const canonical = document.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
+  if (canonical !== url) failures.push(`${filename} must specify ${url} as its canonical URL`);
+  const headings = [...document.matchAll(/<h1\b/g)];
+  if (headings.length !== 1) {
+    failures.push(`${filename} must have exactly one H1`);
+  }
+  const pageTitle = document.match(/<title>([^<]+)<\/title>/)?.[1];
+  const pageDescription = document.match(/<meta name="description" content="([^"]+)"/)?.[1];
+  if (!pageTitle || titles.has(pageTitle)) failures.push(`${filename} needs a unique title`);
+  if (!pageDescription || descriptions.has(pageDescription)) failures.push(`${filename} needs a unique description`);
+  titles.add(pageTitle);
+  descriptions.add(pageDescription);
+  const anchors = new Set([...document.matchAll(/\bid="([^"]+)"/g)].map((entry) => entry[1]));
+  const links = [...document.matchAll(/<a\s[^>]*?\bhref="([^"]+)"/g)].map((entry) => new URL(entry[1], url));
+  pages.set(url, { anchors, links });
+}
+
+const incoming = new Set();
+for (const [url, { links }] of pages) {
+  for (const link of links) {
+    if (link.origin !== origin) continue;
+    const target = `${origin}${link.pathname}`;
+    const page = pages.get(target);
+    if (!page) {
+      failures.push(`${url} links to a noncanonical or missing page: ${link.href}`);
+      continue;
+    }
+    if (url !== target) incoming.add(target);
+    if (link.hash && !page.anchors.has(decodeURIComponent(link.hash.slice(1)))) {
+      failures.push(`${url} links to a missing fragment: ${link.href}`);
+    }
+  }
+}
+for (const url of pages.keys()) {
+  if (url !== `${origin}/` && !incoming.has(url)) failures.push(`${url} has no links from other pages`);
+}
+
 if (failures.length > 0) {
   console.error('SEO contract check failed:');
   failures.forEach((failure) => console.error(`- ${failure}`));
   process.exit(1);
 }
 
-console.log(`SEO contract check passed (${jsonLd.length} JSON-LD blocks validated).`);
+console.log(`SEO contract check passed (${pages.size} canonical pages, ${jsonLd.length} homepage JSON-LD blocks).`);

@@ -5,13 +5,13 @@ on:
     branches:
       - main
     paths:
-      - index.html
+      - '*.html'
       - sitemap.xml
       - scripts/check-seo-contract.mjs
       - .github/workflows/seo-contract.yml
   pull_request:
     paths:
-      - index.html
+      - '*.html'
       - sitemap.xml
       - scripts/check-seo-contract.mjs
       - .github/workflows/seo-contract.yml
