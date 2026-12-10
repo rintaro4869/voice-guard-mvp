@@ -18,6 +18,16 @@ const STORAGE_KEYS = {
 };
 
 const launchParams = getLaunchParams();
+const acquisition = new Map([
+  ["blog_okihai_security", {
+    route: "delivery_web",
+    storeURL: "https://apps.apple.com/app/apple-store/id6803588933?pt=128690542&ct=vg_delivery_web_20261208&mt=8"
+  }],
+  ["vg_visitor_social", {
+    route: "visitor_social",
+    storeURL: "https://apps.apple.com/app/apple-store/id6803588933?pt=128690542&ct=vg_visitor_social_20261208&mt=8"
+  }]
+]).get(launchParams.source);
 
 const state = {
   phraseId: getInitialPhraseId(),
@@ -405,6 +415,12 @@ function setupScenarioPresets() {
 }
 
 function setupAnalytics() {
+  if (acquisition) {
+    const storeLinks = document.querySelectorAll(
+      "a[data-cta-kind='app_store'][href='https://apps.apple.com/jp/app/id6803588933']"
+    );
+    storeLinks.forEach((anchor) => { anchor.href = acquisition.storeURL; });
+  }
   document.addEventListener("click", trackLinkClick, { passive: true });
   window.addEventListener("scroll", trackScrollDepth, { passive: true });
 }
@@ -512,10 +528,12 @@ function trackLinkClick(event) {
   }
 
   if (url.host === "apps.apple.com" && /\/id6803588933(?:\/|$)/.test(url.pathname)) {
-    trackEvent("app_store_cta_click", {
+    const storeClick = {
       slot: anchor.dataset.slot || "unknown",
       device_type: deviceType
-    });
+    };
+    trackEvent("app_store_cta_click", storeClick);
+    trackAcquisition("app_store_click", storeClick);
   }
 
   trackEvent("outbound_link_click", {
@@ -550,6 +568,12 @@ function trackEvent(name, params = {}) {
     window.gtag("event", name, params);
   } catch (error) {
     // analytics unavailable
+  }
+}
+
+function trackAcquisition(stage, params = {}) {
+  if (acquisition) {
+    trackEvent(`vg_${acquisition.route}_${stage}`, params);
   }
 }
 
@@ -662,6 +686,7 @@ function announceLaunchContext() {
     phrase_id: state.phraseId,
     voice_id: state.voiceId
   });
+  trackAcquisition("arrived", { device_type: deviceType });
 
   clearLaunchQuery();
 }
