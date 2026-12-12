@@ -1,5 +1,5 @@
 const CACHE_PREFIX = "voiceguard-static-";
-const CACHE_NAME = `${CACHE_PREFIX}audio-acquisition-20261211`;
+const CACHE_NAME = `${CACHE_PREFIX}analytics-privacy-20261211`;
 
 const CORE_ASSETS = [
   "/",
@@ -72,7 +72,7 @@ async function respondToAudioRange(request, response) {
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS)).then(() => self.skipWaiting())
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS.map((path) => new Request(path, { cache: "reload" })))).then(() => self.skipWaiting())
   );
 });
 

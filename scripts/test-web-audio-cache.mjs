@@ -14,6 +14,9 @@ function startWorker({ cached = true, ignoreNetworkRange = false } = {}) {
   const installation = [];
   vm.runInNewContext(serviceWorker, {
     URL, Headers, Response,
+    Request: class extends Request {
+      constructor(path, options) { super(new URL(path, origin), options); }
+    },
     self: {
       location: { origin },
       addEventListener: (event, handler) => events.set(event, handler),
@@ -47,7 +50,8 @@ function fetchAudio(worker, range) {
 test('installs all ten MP3 recordings without fetching any WAV masters', async () => {
   const worker = startWorker();
   await new Promise((waitUntil) => worker.events.get('install')({ waitUntil }));
-  const recordings = worker.installation.filter((path) => path.startsWith('/assets/audio/'));
+  assert.ok(worker.installation.every(request => request.cache === 'reload'));
+  const recordings = worker.installation.map(request => new URL(request.url).pathname).filter((path) => path.startsWith('/assets/audio/'));
   const expected = ['young_blunt', 'young_polite'].flatMap((voice) =>
     ['arigatou', 'haai', 'hai', 'okidoki', 'shoushou'].map((phrase) => `/assets/audio/${voice}/${phrase}.mp3`),
   );

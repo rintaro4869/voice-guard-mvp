@@ -10,6 +10,7 @@ on:
       - sw.js
       - 'assets/audio/**/*.mp3'
       - scripts/test-web-audio-cache.mjs
+      - scripts/test-analytics-privacy.cjs
       - sitemap.xml
       - scripts/check-seo-contract.mjs
       - .github/workflows/seo-contract.yml
@@ -20,6 +21,7 @@ on:
       - sw.js
       - 'assets/audio/**/*.mp3'
       - scripts/test-web-audio-cache.mjs
+      - scripts/test-analytics-privacy.cjs
       - sitemap.xml
       - scripts/check-seo-contract.mjs
       - .github/workflows/seo-contract.yml
@@ -45,4 +47,4 @@ jobs:
         run: node scripts/check-seo-contract.mjs
 
       - name: Verify web audio caching
-        run: node --test scripts/test-web-audio-cache.mjs
+        run: node --test scripts/test-web-audio-cache.mjs scripts/test-analytics-privacy.cjs

@@ -17,6 +17,40 @@ const STORAGE_KEYS = {
   voice: "vg_voice"
 };
 
+// Custom analytics accept only the listed event names and bounded values.
+const analyticsFields = {
+  platform: ["ios", "android"],
+  display_mode: ["standalone", "browser"],
+  launch_source: ["shortcut", "a2hs", "direct", "blog_okihai_security", "vg_visitor_social"],
+  play_source: ["hero_play_button", "main_play_button", "phrase_row_play_button"],
+  device_type: ["ios", "android", "desktop"],
+  slot: ["hero_app_store", "post_play_app_store", "home_app_store", "footer_app_store"],
+  percent_scrolled: [25, 50, 75]
+};
+const analyticsEvents = new Map([
+  ["launch_app", ["launch_source", "display_mode"]],
+  ["play_audio", ["play_source"]],
+  ["audio_play_error", ["play_source"]],
+  ["audio_complete", []],
+  ["stop_audio", []],
+  ["select_phrase", []],
+  ["select_voice", []],
+  ["select_scenario_preset", []],
+  ["select_install_tab", ["platform"]],
+  ["app_store_cta_click", ["slot", "device_type"]],
+  ["app_store_cta_view", ["slot", "device_type"]],
+  ["app_store_cta_dismiss", ["slot", "device_type"]],
+  ["internal_link_click", []],
+  ["outbound_link_click", []],
+  ["scroll_depth", ["percent_scrolled"]],
+  ["service_worker_registered", []],
+  ["service_worker_register_error", []],
+  ["vg_delivery_web_arrived", ["device_type"]],
+  ["vg_delivery_web_app_store_click", ["slot", "device_type"]],
+  ["vg_visitor_social_arrived", ["device_type"]],
+  ["vg_visitor_social_app_store_click", ["slot", "device_type"]]
+]);
+
 const launchParams = getLaunchParams();
 const acquisition = new Map([
   ["blog_okihai_security", {
@@ -154,10 +188,7 @@ function selectPhrase(id) {
   updateSelectionSummary();
   updateStatus("セリフを選択済み");
   if (previousId !== id) {
-    trackEvent("select_phrase", {
-      phrase_id: id,
-      phrase_label: phrases.find((item) => item.id === id)?.label
-    });
+    trackEvent("select_phrase");
   }
 }
 
@@ -178,10 +209,7 @@ function selectVoice(id) {
   updateSelectionSummary();
   updateStatus("声タイプを選択済み");
   if (previousId !== id) {
-    trackEvent("select_voice", {
-      voice_id: id,
-      voice_label: voices.find((item) => item.id === id)?.label
-    });
+    trackEvent("select_voice");
   }
 }
 
@@ -280,35 +308,20 @@ async function handlePlay(playSource = "unknown") {
   const audio = getAudio(voiceId, state.phraseId);
   state.currentAudio = audio;
   updateStatus(`再生中: ${label}`);
-  trackEvent("play_audio", {
-    play_source: playSource,
-    phrase_id: state.phraseId,
-    phrase_label: phrase?.label,
-    voice_id: voiceId,
-    voice_label: voice?.label
-  });
+  trackEvent("play_audio", { play_source: playSource });
 
   try {
     await audio.play();
   } catch (error) {
     showError("再生に失敗しました。もう一度タップしてください。");
-    trackEvent("audio_play_error", {
-      play_source: playSource,
-      phrase_id: state.phraseId,
-      voice_id: voiceId
-    });
+    trackEvent("audio_play_error", { play_source: playSource });
   }
 
   audio.onended = () => {
     if (state.currentAudio === audio) {
       state.currentAudio = null;
       updateStatus("再生完了");
-      trackEvent("audio_complete", {
-        phrase_id: state.phraseId,
-        phrase_label: phrase?.label,
-        voice_id: voiceId,
-        voice_label: voice?.label
-      });
+      trackEvent("audio_complete");
       showPostPlayAppPromo();
     }
   };
@@ -319,10 +332,7 @@ function handleStop() {
     updateStatus("停止");
     return;
   }
-  trackEvent("stop_audio", {
-    phrase_id: state.phraseId,
-    voice_id: getEffectiveVoiceId()
-  });
+  trackEvent("stop_audio");
   state.currentAudio.pause();
   state.currentAudio.currentTime = 0;
   state.currentAudio = null;
@@ -396,7 +406,7 @@ function setupScenarioPresets() {
   const buttons = scenarioPresets.querySelectorAll("[data-scenario]");
   buttons.forEach((button) => {
     button.addEventListener("click", () => {
-      const { phrase, voice, scenario } = button.dataset;
+      const { phrase, voice } = button.dataset;
       if (phrase) {
         selectPhrase(phrase);
       }
@@ -405,11 +415,7 @@ function setupScenarioPresets() {
       }
       updateStatus("おすすめ設定を適用しました。再生ボタンを押すとすぐ使えます。");
       scrollToPrimaryControls();
-      trackEvent("select_scenario_preset", {
-        scenario,
-        phrase_id: phrase,
-        voice_id: voice
-      });
+      trackEvent("select_scenario_preset");
     });
   });
 }
@@ -517,13 +523,8 @@ function trackLinkClick(event) {
     return;
   }
 
-  const label = anchor.textContent?.trim().slice(0, 80) || url.pathname;
-
   if (url.origin === window.location.origin) {
-    trackEvent("internal_link_click", {
-      destination_path: url.pathname,
-      link_label: label
-    });
+    trackEvent("internal_link_click");
     return;
   }
 
@@ -536,11 +537,7 @@ function trackLinkClick(event) {
     trackAcquisition("app_store_click", storeClick);
   }
 
-  trackEvent("outbound_link_click", {
-    destination_host: url.host,
-    destination_path: url.pathname,
-    link_label: label
-  });
+  trackEvent("outbound_link_click");
 }
 
 function trackScrollDepth() {
@@ -561,11 +558,16 @@ function trackScrollDepth() {
 }
 
 function trackEvent(name, params = {}) {
-  if (typeof window.gtag !== "function") {
+  const allowedFields = analyticsEvents.get(name);
+  if (!allowedFields || typeof window.gtag !== "function") {
     return;
   }
   try {
-    window.gtag("event", name, params);
+    const safeParams = {};
+    for (const field of allowedFields) {
+      if (analyticsFields[field].includes(params[field])) safeParams[field] = params[field];
+    }
+    window.gtag("event", name, safeParams);
   } catch (error) {
     // analytics unavailable
   }
@@ -682,9 +684,7 @@ function announceLaunchContext() {
 
   trackEvent("launch_app", {
     launch_source: launchSource,
-    display_mode: displayMode,
-    phrase_id: state.phraseId,
-    voice_id: state.voiceId
+    display_mode: displayMode
   });
   trackAcquisition("arrived", { device_type: deviceType });
 
