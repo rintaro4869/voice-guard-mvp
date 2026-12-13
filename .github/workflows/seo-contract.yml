@@ -8,6 +8,10 @@ on:
       - '*.html'
       - app.js
       - sw.js
+      - _headers
+      - assets/app-operations.js
+      - assets/app-policy.json
+      - scripts/test-app-operations.mjs
       - 'assets/audio/**/*.mp3'
       - scripts/test-web-audio-cache.mjs
       - scripts/test-analytics-privacy.cjs
@@ -19,6 +23,10 @@ on:
       - '*.html'
       - app.js
       - sw.js
+      - _headers
+      - assets/app-operations.js
+      - assets/app-policy.json
+      - scripts/test-app-operations.mjs
       - 'assets/audio/**/*.mp3'
       - scripts/test-web-audio-cache.mjs
       - scripts/test-analytics-privacy.cjs
@@ -47,4 +55,4 @@ jobs:
         run: node scripts/check-seo-contract.mjs
 
       - name: Verify web audio caching
-        run: node --test scripts/test-web-audio-cache.mjs scripts/test-analytics-privacy.cjs
+        run: node --test scripts/test-web-audio-cache.mjs scripts/test-analytics-privacy.cjs scripts/test-app-operations.mjs

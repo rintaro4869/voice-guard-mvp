@@ -1,11 +1,12 @@
 const CACHE_PREFIX = "voiceguard-static-";
-const CACHE_NAME = `${CACHE_PREFIX}analytics-privacy-20261211`;
+const CACHE_NAME = `${CACHE_PREFIX}app-operations-20261213`;
 
 const CORE_ASSETS = [
   "/",
   "/index.html",
   "/styles.css",
   "/app.js",
+  "/assets/app-operations.js",
   "/manifest.json",
   "/assets/icons/icon-192.png",
   "/assets/icons/icon-512.png",
@@ -94,7 +95,7 @@ self.addEventListener("fetch", (event) => {
   }
 
   const requestUrl = new URL(event.request.url);
-  if (requestUrl.origin !== self.location.origin) {
+  if (requestUrl.origin !== self.location.origin || requestUrl.pathname === "/assets/app-policy.json") {
     return;
   }
 
