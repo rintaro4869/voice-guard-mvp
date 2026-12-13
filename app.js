@@ -179,12 +179,12 @@ function renderPhraseOptions() {
   });
 }
 
-function selectPhrase(id) {
+function selectPhrase(id, prime = true) {
   const previousId = state.phraseId;
   state.phraseId = id;
   persist(STORAGE_KEYS.phrase, id);
   updateSelected(phraseButtons, id);
-  primeAudio();
+  if (prime) primeAudio();
   updateSelectionSummary();
   updateStatus("セリフを選択済み");
   if (previousId !== id) {
@@ -408,7 +408,8 @@ function setupScenarioPresets() {
     button.addEventListener("click", () => {
       const { phrase, voice } = button.dataset;
       if (phrase) {
-        selectPhrase(phrase);
+        // selectVoice primes the final pair. Avoid fetching the intermediate voice.
+        selectPhrase(phrase, !voice);
       }
       if (voice) {
         selectVoice(voice);
@@ -555,6 +556,9 @@ function trackScrollDepth() {
       });
     }
   });
+  if (trackedScrollMilestones.size === 3) {
+    window.removeEventListener("scroll", trackScrollDepth);
+  }
 }
 
 function trackEvent(name, params = {}) {

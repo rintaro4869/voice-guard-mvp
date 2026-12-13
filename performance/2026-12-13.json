@@ -1,0 +1,222 @@
+{
+  "date_jst": "2026-12-13",
+  "base": "61570e3406",
+  "machine": "macOS arm64, 8 GiB RAM",
+  "method": "Fresh processes, alternating old/new order per pair. Median across runs unless otherwise labelled.",
+  "final": {
+    "before": {
+      "node": "v24.13.0",
+      "preset_scroll": {
+        "sources": 3,
+        "layout_reads": 10000,
+        "ms": 1.5647
+      },
+      "typical_full": {
+        "median_ms": 0.05308,
+        "cpu_ms": 0.14599,
+        "sampled_buffers": 15782755
+      },
+      "typical_probe": {
+        "median_ms": 0.0265,
+        "cpu_ms": 0.07859,
+        "sampled_buffers": 6972625
+      },
+      "large_full": {
+        "median_ms": 1.46279,
+        "cpu_ms": 2.90343,
+        "sampled_buffers": 88099971
+      },
+      "large_probe": {
+        "median_ms": 0.16579,
+        "cpu_ms": 0.96736,
+        "sampled_buffers": 83905745
+      },
+      "whole_process": {
+        "rss_bytes": 184107008,
+        "cpu_ms": 179.131,
+        "wall_ms": 131.806
+      }
+    },
+    "after": {
+      "node": "v24.13.0",
+      "preset_scroll": {
+        "sources": 2,
+        "layout_reads": 751,
+        "ms": 0.5745
+      },
+      "typical_full": {
+        "median_ms": 0.02712,
+        "cpu_ms": 0.10811,
+        "sampled_buffers": 9219763
+      },
+      "typical_probe": {
+        "median_ms": 0.02938,
+        "cpu_ms": 0.07843,
+        "sampled_buffers": 6972471
+      },
+      "large_full": {
+        "median_ms": 0.41454,
+        "cpu_ms": 1.33021,
+        "sampled_buffers": 83905667
+      },
+      "large_probe": {
+        "median_ms": 0.03817,
+        "cpu_ms": 0.367,
+        "sampled_buffers": 31476951
+      },
+      "whole_process": {
+        "rss_bytes": 162873344,
+        "cpu_ms": 139.861,
+        "wall_ms": 107.616
+      }
+    },
+    "repeats": 9,
+    "entry": "performance/benchmark.mjs",
+    "host": "macOS arm64",
+    "node": "24.13.0"
+  },
+  "prefix-compare": {
+    "before": {
+      "node": "v24.13.0",
+      "preset_scroll": {
+        "sources": 3,
+        "layout_reads": 10000,
+        "ms": 1.6056
+      },
+      "typical_full": {
+        "median_ms": 0.05158,
+        "cpu_ms": 0.14385,
+        "sampled_buffers": 15782755
+      },
+      "typical_probe": {
+        "median_ms": 0.02596,
+        "cpu_ms": 0.07977,
+        "sampled_buffers": 6972625
+      },
+      "large_full": {
+        "median_ms": 1.23637,
+        "cpu_ms": 2.50764,
+        "sampled_buffers": 88099971
+      },
+      "large_probe": {
+        "median_ms": 0.27304,
+        "cpu_ms": 1.02386,
+        "sampled_buffers": 77614283
+      },
+      "whole_process": {
+        "rss_bytes": 182009856,
+        "cpu_ms": 166.77,
+        "wall_ms": 123.081
+      }
+    },
+    "after": {
+      "node": "v24.13.0",
+      "preset_scroll": {
+        "sources": 2,
+        "layout_reads": 751,
+        "ms": 0.5685
+      },
+      "typical_full": {
+        "median_ms": 0.02575,
+        "cpu_ms": 0.11011,
+        "sampled_buffers": 9219763
+      },
+      "typical_probe": {
+        "median_ms": 0.0305,
+        "cpu_ms": 0.09466,
+        "sampled_buffers": 2297605
+      },
+      "large_full": {
+        "median_ms": 0.40217,
+        "cpu_ms": 1.31957,
+        "sampled_buffers": 83905667
+      },
+      "large_probe": {
+        "median_ms": 0.03088,
+        "cpu_ms": 0.28643,
+        "sampled_buffers": 31476951
+      },
+      "whole_process": {
+        "rss_bytes": 162693120,
+        "cpu_ms": 136.575,
+        "wall_ms": 104.024
+      }
+    },
+    "repeats": 5,
+    "entry": "performance/benchmark.mjs",
+    "host": "macOS arm64",
+    "node": "24.13.0"
+  },
+  "adaptive": {
+    "before": {
+      "node": "v24.13.0",
+      "preset_scroll": {
+        "sources": 3,
+        "layout_reads": 10000,
+        "ms": 1.6035
+      },
+      "typical_full": {
+        "median_ms": 0.05338,
+        "cpu_ms": 0.14502,
+        "sampled_buffers": 15782755
+      },
+      "typical_probe": {
+        "median_ms": 0.0265,
+        "cpu_ms": 0.08603,
+        "sampled_buffers": 6972625
+      },
+      "large_full": {
+        "median_ms": 1.42829,
+        "cpu_ms": 2.79457,
+        "sampled_buffers": 88099971
+      },
+      "large_probe": {
+        "median_ms": 0.22,
+        "cpu_ms": 1.04671,
+        "sampled_buffers": 83905745
+      },
+      "whole_process": {
+        "rss_bytes": 186499072,
+        "cpu_ms": 180.776,
+        "wall_ms": 158.018
+      }
+    },
+    "after": {
+      "node": "v24.13.0",
+      "preset_scroll": {
+        "sources": 2,
+        "layout_reads": 751,
+        "ms": 0.5858
+      },
+      "typical_full": {
+        "median_ms": 0.02712,
+        "cpu_ms": 0.11166,
+        "sampled_buffers": 9219763
+      },
+      "typical_probe": {
+        "median_ms": 0.03037,
+        "cpu_ms": 0.08194,
+        "sampled_buffers": 6882563
+      },
+      "large_full": {
+        "median_ms": 0.43575,
+        "cpu_ms": 1.33429,
+        "sampled_buffers": 77614211
+      },
+      "large_probe": {
+        "median_ms": 0.03992,
+        "cpu_ms": 0.42107,
+        "sampled_buffers": 31476951
+      },
+      "whole_process": {
+        "rss_bytes": 158695424,
+        "cpu_ms": 139.402,
+        "wall_ms": 110.387
+      }
+    },
+    "repeats": 7,
+    "entry": "performance/benchmark.mjs",
+    "host": "macOS arm64",
+    "node": "24.13.0"
+  }
+}

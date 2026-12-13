@@ -1,5 +1,5 @@
 const CACHE_PREFIX = "voiceguard-static-";
-const CACHE_NAME = `${CACHE_PREFIX}analytics-privacy-20261211`;
+const CACHE_NAME = `${CACHE_PREFIX}audio-range-20261213`;
 
 const CORE_ASSETS = [
   "/",
@@ -46,20 +46,48 @@ async function fetchAndCache(request, cacheKey) {
   return response;
 }
 
+async function readAudioPrefix(stream, length) {
+  // Player capability probes often ask for only the first two bytes.
+  const reader = stream.getReader();
+  const prefix = new Uint8Array(length);
+  let offset = 0;
+  try {
+    while (offset < length) {
+      const { done, value } = await reader.read();
+      if (done) throw new TypeError("Incomplete audio response");
+      const chunk = value.subarray(0, length - offset);
+      prefix.set(chunk, offset);
+      offset += chunk.length;
+    }
+    return prefix;
+  } finally {
+    reader.cancel().catch(() => {});
+    reader.releaseLock();
+  }
+}
+
 async function respondToAudioRange(request, response) {
   const range = /^bytes=(\d*)-(\d*)$/i.exec(request.headers.get("Range") ?? "");
   if (!range || (!range[1] && !range[2])) {
     return response;
   }
 
-  const body = await response.arrayBuffer();
-  const size = body.byteLength;
+  // Encoded responses can have a wire length different from the decoded body.
+  // Only use the length shortcut for complete, unencoded audio.
+  const length = response.headers.get("Content-Length");
+  const declared = Number(length);
+  const sized = (declared >= 65536 || !range[2]) && declared > 0 && Number.isSafeInteger(declared)
+    && /^\d+$/.test(length) && !response.headers.has("Content-Encoding")
+    && typeof response.body?.getReader === "function";
+  const body = sized ? null : await response.arrayBuffer();
+  const size = sized ? declared : body.byteLength;
   const start = range[1] ? Number(range[1]) : Math.max(0, size - Number(range[2]));
   const end = range[1] && range[2] ? Math.min(size - 1, Number(range[2])) : size - 1;
   const headers = new Headers(response.headers);
   headers.set("Accept-Ranges", "bytes");
   headers.delete("Content-Encoding");
   if (!Number.isSafeInteger(start) || start > end) {
+    if (sized) response.body.cancel().catch(() => {});
     headers.set("Content-Range", `bytes */${size}`);
     headers.set("Content-Length", "0");
     return new Response(null, { status: 416, headers });
@@ -67,7 +95,15 @@ async function respondToAudioRange(request, response) {
 
   headers.set("Content-Range", `bytes ${start}-${end}/${size}`);
   headers.set("Content-Length", String(end - start + 1));
-  return new Response(body.slice(start, end + 1), { status: 206, headers });
+  if (sized && start === 0 && end === size - 1) {
+    return new Response(response.body, { status: 206, headers });
+  }
+  // For short recordings, setting up a reader costs more than consuming one chunk.
+  if (sized && start === 0 && end < 4096) {
+    return new Response(await readAudioPrefix(response.body, end + 1), { status: 206, headers });
+  }
+  const data = body ?? await response.arrayBuffer();
+  return new Response(new Uint8Array(data, start, end - start + 1), { status: 206, headers });
 }
 
 self.addEventListener("install", (event) => {

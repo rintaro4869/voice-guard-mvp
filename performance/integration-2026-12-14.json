@@ -1,0 +1,26 @@
+{
+  "date_jst": "2026-12-14",
+  "baseline": "61570e3406055831533cb7f5bba06b5c383bf0f4",
+  "checks": {
+    "voice-unit": {
+      "tests": 15,
+      "pass": 15,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "voice-pr1": {
+      "tests": 15,
+      "pass": 15,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "voice-seo-complete": {
+      "exit": 0
+    }
+  },
+  "performance": {}
+}
