@@ -205,8 +205,13 @@
 <link rel="stylesheet" href="/assets/global/voiceguard-20261214a.css" />
 <script defer src="/assets/global/voiceguard-20261214a.js"></script>
 <!-- /vg:langs-head -->
-</head>
-<body data-page-role="app_home">
+<style>
+.vg-ready .vg-console,.vg-ready .vg-jatop,.vg-ready .hero-actions,.vg-ready .hero .note,.vg-ready .vg-jalaunch,.vg-ready .hero .meta,.vg-ready main.container>section:nth-of-type(-n+5){display:none!important}
+.vg-ready .vg-shell{display:block!important;max-width:760px;margin:auto}
+#voiceguard-tabs{position:relative;display:block;width:100%;z-index:1}
+.vg-ready body{margin:0;padding-top:0}
+</style><script defer src="/assets/global/tabs15.js"></script></head>
+<body data-page-role="app_home"><div id="voiceguard-tabs"></div>
   <div class="ambient"></div>
   <header class="hero">
 <!-- vg:langs-switch -->
@@ -367,7 +372,7 @@
         <ol class="steps">
           <li>セリフと声を選び、事前に再生して聞こえる音量を確認します。</li>
           <li>インターホンが鳴ったら通話をつなぎ、スマホのスピーカーを室内側のマイクに近づけます。</li>
-          <li>「今すぐ再生」または「選んだ内容で再生」をタップします。</li>
+          <li>聞かせたいセリフをタップします。</li>
         </ol>
         <h3>ホーム画面に追加するとアプリのように使える</h3>
         <p>iPhoneはSafari、AndroidはChromeのメニューから「ホーム画面に追加」を選ぶと、ホーム画面にショートカットを作れます。次回以降はアイコンをタップするだけで即起動できます。</p>
@@ -466,7 +471,7 @@
       </ul>
     </section>
   <!-- vg:langs-info -->
-<section class="vgui vg-info vg-jainfo"><h2>表示と返事の言語を分けて使う</h2><p>海外で日本語の画面を使いながら、配達員には現地の言葉で返事をしたいときに使えます。たとえば韓国なら、画面を日本語、再生言語を韓国語にします。</p><div class="vg-entry"><button type="button" data-vg="start" class="vg-region" ><svg class="pinIcon " viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" focusable="false" aria-hidden="true"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M12 22.7C10 20.1 3.5 13.4 3.5 9.5a8.5 8.5 0 1 1 17 0c0 3.9-6.5 10.6-8.5 13.2ZM12 12.5a3.25 3.25 0 1 0 0-6.5 3.25 3.25 0 1 0 0 6.5Z"/></svg>地域に合わせて開く</button></div><h2>インターホンで使う手順</h2><ol><li>「9つのセリフと外国語の音声」を開き、相手に聞かせる再生言語を選びます。</li><li>置き配を頼む場合は「玄関の前に置いといてください」を選びます。再生するセリフの下に日本語の意味が出ます。</li><li>室内側のインターホンで通話を始め、スマホのスピーカーをマイクに近づけて再生します。</li></ol><section class="vg-faq"><h2>多言語版について</h2><details><summary>言語はどこで変えられますか？</summary><p>上部の地球儀から画面の言語を変えられます。音声だけを変えるときは、再生言語を選んでください。</p></details>
+<section class="vgui vg-info vg-jainfo"><h2>表示と返事の言語を分けて使う</h2><p>海外で日本語の画面を使いながら、配達員には現地の言葉で返事をしたいときに使えます。たとえば韓国なら、画面を日本語、再生言語を韓国語にします。</p><div class="vg-entry"><button type="button" data-vg="start" class="vg-region" ><svg class="pinIcon " viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" focusable="false" aria-hidden="true"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M12 22.7C10 20.1 3.5 13.4 3.5 9.5a8.5 8.5 0 1 1 17 0c0 3.9-6.5 10.6-8.5 13.2ZM12 12.5a3.25 3.25 0 1 0 0-6.5 3.25 3.25 0 1 0 0 6.5Z"/></svg>地域に合わせて開く</button></div><h2>インターホンで使う手順</h2><ol><li>地球儀をタップして、相手に聞かせる再生言語を選びます。</li><li>置き配を頼む場合は「玄関の前に置いといてください」を選びます。再生するセリフの下に日本語の意味が出ます。</li><li>室内側のインターホンで通話を始め、スマホのスピーカーをマイクに近づけて再生します。</li></ol><section class="vg-faq"><h2>多言語版について</h2><details><summary>言語はどこで変えられますか？</summary><p>上部の地球儀から画面の言語を変えられます。音声だけを変えるときは、再生言語を選んでください。</p></details>
 <details><summary>国の判定が合わないときは？</summary><p>地域の自動判定は通信の接続元に基づく推定です。表示と音声を手動で変更できます。自動に戻すには言語メニューの「自動に戻す」を選びます。</p></details></section><p class="vg-note">日本語は開発者の収録音声が2種類、ほかの11言語は男性の合成音声が各3種類です。 手動で選んだ言語は、このブラウザに90日間保存されます。</p><nav class="vg-languages" aria-label="他の言語"><h2>他の言語</h2><div><a href="/" lang="ja" dir="ltr" hreflang="ja" aria-current="page">日本語</a>
 <a href="/en" lang="en" dir="ltr" hreflang="en">English</a>
 <a href="/ko" lang="ko" dir="ltr" hreflang="ko">한국어</a>

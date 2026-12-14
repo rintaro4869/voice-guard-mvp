@@ -1,5 +1,5 @@
 const CACHE_PREFIX = "voiceguard-static-";
-const CACHE_NAME = `${CACHE_PREFIX}locales-20261214a`;
+const CACHE_NAME = `${CACHE_PREFIX}tabs-20261215b`;
 
 const CORE_ASSETS = [
   "/",
@@ -24,7 +24,7 @@ const CORE_ASSETS = [
 
 // Only cache explicit language URLs. /start is personalized and never cached.
 const LANGUAGE_PAGES = new Set(["/en","/ko","/zh-hans","/hi","/es","/fr","/ar","/pt-br","/id","/bn","/ru","/en-apartment-intercom-delivery","/ko-intercom-delivery"]);
-const GLOBAL_ASSETS = [
+const GLOBAL_ASSETS = ["/assets/global/tabs15.js",
   "/assets/global/voiceguard-20261214a.css",
   "/assets/global/voiceguard-20261214a.js",
   "/assets/icons/voiceguard-app-icon.png"

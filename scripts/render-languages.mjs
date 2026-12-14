@@ -93,6 +93,35 @@ function entry(k){return '<div class="vg-entry">'+button('start','region',icon('
 function footer(k,article=false){const p=pages[k];return '<footer class="vg-info">'+nav(k,article)+entry(k)+'<p class="vg-foot"><a href="'+paths[k]+'">VoiceGuard</a><a href="/privacy#web-languages">'+esc(p.privacy)+'</a></p></footer>'}
 function articleLink(k){const g=guides[k];return g?'<p class="vg-guide"><a href="/'+g.slug+'">'+esc(g.h1)+'</a></p>':''}
 function examples(k){const p=pages[k];return '<h2>'+esc(p.buttons[5])+'</h2><dl class="vg-examples">'+['okidoki','dotira','shoushou'].map((id,j)=>'<dt>'+esc(p.situations[j])+'</dt><dd>'+button('choose','ex',phr(k,id),'data-id="'+id+'"')+'</dd>').join('')+'</dl><details class="vg-more-ex"><summary>'+esc(p.ui[7])+'</summary><ul>'+ids.map(id=>'<li>'+button('choose','ex',phr(k,id),'data-id="'+id+'"')+'</li>').join('')+'</ul></details>'}
+const appLabels = {
+  en: 'View on the App Store',
+  ko: 'App Store에서 보기',
+  'zh-Hans': '在 App Store 中查看',
+  hi: 'App Store पर देखें',
+  es: 'Ver en el App Store',
+  fr: 'Voir sur l’App Store',
+  ar: 'عرض في App Store',
+  'pt-BR': 'Ver na App Store',
+  id: 'Lihat di App Store',
+  bn: 'App Store-এ দেখুন',
+  ru: 'Открыть в App Store'
+};
+function withTabs(k, html) {
+  const head = `<style>
+.vg-ready .vg-console,.vg-ready .vg-jatop,.vg-ready .hero-actions,.vg-ready .hero .note,.vg-ready .vg-jalaunch,.vg-ready .hero .meta,.vg-ready main.container>section:nth-of-type(-n+5){display:none!important}
+.vg-ready .vg-shell{display:block!important;max-width:760px;margin:auto}
+#voiceguard-tabs{position:relative;display:block;width:100%;z-index:1}
+.vg-ready body{margin:0;padding-top:0}
+.vg-info a.vg-app-promo{display:flex;align-items:center;gap:12px;padding:14px 16px;margin:16px 0 24px;border:1px solid #cadbea;border-radius:16px;background:#f2f7fc;color:#124e89;text-align:start;line-height:1.5;overflow-wrap:anywhere}
+.vg-app-promo img{border-radius:11px;flex:none}
+.vg-app-promo strong{display:inline-block;color:#102f4a}
+</style><script defer src="/assets/global/tabs15.js"></script>`;
+  assertJSON(appLabels[k], 'Missing App Store label for '+k);
+  const promo = `<a class="vg-app-promo" href="https://apps.apple.com/app/id6803588933" target="_blank" rel="noopener noreferrer"><img src="/assets/icons/voiceguard-app-icon.png" width="48" height="48" alt="" loading="lazy"><span><strong dir="ltr">VoiceGuard · iPhone</strong><br>${esc(appLabels[k])}</span></a>`;
+  return html.replace('</head>',head+'</head>')
+    .replace(/(<body[^>]*>)/,'$1<div id="voiceguard-tabs"></div>')
+    .replace('<div class="vg-info vg-notes">', '$&'+promo+'<h2>'+esc(pages[k].ui[0])+'</h2>');
+}
 function localeHTML(k){
  const page=pages[k];return head(k)+'\n<main class="vgui vg-shell" id="content"><div class="vg-console">'+surface(k)+'</div><div class="vg-info vg-notes">'+intro(k)+examples(k)+articleLink(k)+how(page)+qa(page.faq,page.questions)+disclosure(k)+'</div></main>'+
  footer(k)+picker(k)+'</body></html>\n';
@@ -162,7 +191,7 @@ for(const k of locales){
     assertJSON(row&&row.length===31&&row.every(v=>Number.isFinite(v)&&v>=0&&v<=100),'Waveform '+k+' '+n+' '+id);
   }
   client[k]={name:p.name,short:iconData[k],lines:p.lines,ui:p.ui,buttons:p.buttons,reset:p.reset,retry:p.retry,consent:p.consent};
-  if(k!=='ja')output(paths[k].slice(1)+'.html',localeHTML(k));
+  if(k!=='ja')output(paths[k].slice(1)+'.html',withTabs(k,localeHTML(k)));
   if(guides[k]){
     const g=guides[k];
     assertJSON(g.choices.every(([,id])=>ids.includes(id))&&locales.includes(g.mix)&&/^[a-z0-9-]+$/.test(g.slug),'Article '+k);
@@ -171,7 +200,7 @@ for(const k of locales){
 }
 const js='(()=>{\n"use strict";\n'+makeLocalePolicy.toString()+'\nconst marks='+jsString(marks)+';\nconst icon='+icon.toString()+';\nconst pages='+jsString(client)+';\nconst levels='+jsString(levels)+';\n'+await read('scripts/i18n/player.js')+'\n})();\n';
 output('assets/global/voiceguard-'+rev+'.js',js);
-output('index.html',japanese(await read('index.html')));
+output('index.html',japanese(await read('index.html')).replace('「9つのセリフと外国語の音声」を開き、','地球儀をタップして、'));
 output('privacy.html',privacyPage(await read('privacy.html')));
 output('sitemap.xml',sitemap(await read('sitemap.xml')));
 for(const [name,content] of outputs){
