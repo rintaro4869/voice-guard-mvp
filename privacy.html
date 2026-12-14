@@ -40,7 +40,7 @@
     <div class="badge">サイト情報</div>
     <h1>プライバシーポリシー</h1>
     <p>iOSアプリ「ひとり防犯ボイス」および当Webサイトにおける個人情報の取り扱いについてご説明します。</p>
-    <div class="page-meta">最終更新: 2026-10-14</div>
+    <div class="page-meta">最終更新日　2026年12月14日</div>
     <div class="hero-actions">
       <a class="btn primary" href="./">アプリに戻る</a>
     </div>
@@ -69,9 +69,34 @@
         <li>当アプリは、App Tracking Transparencyによる追跡許可を要求せず、広告識別子（IDFA）を利用した追跡を行いません。</li>
         <li>広告リクエストでは、パーソナライズ広告を無効にする設定を使用します。</li>
         <li>法令上同意が必要な地域では、Google User Messaging Platformを通じて同意またはプライバシーの選択肢を表示します。同意状況により広告が表示されない場合があります。</li>
-        <li>アプリ内の「広告を削除」を購入すると、以後バナー広告の読み込みと表示を停止します。購入状態の確認にはAppleのStoreKitを利用します。</li>
+        <li>アプリ内で広告を非表示にする商品を購入すると、以後バナー広告の読み込みと表示を停止します。購入状態の確認にはAppleのStoreKitを利用します。</li>
       </ul>
       <p>Googleによるデータの取り扱いは、<a href="https://policies.google.com/privacy?hl=ja" target="_blank" rel="noopener noreferrer">Googleプライバシーポリシー</a>をご確認ください。</p>
+    </section>
+
+    <section class="card article" id="ios-analytics">
+      <h2>iOSアプリの利用状況・購入・不具合の分析</h2>
+      <p>使いにくい箇所を見つけ、再生や購入時の不具合を改善するため、Google アナリティクス（Firebase向け）とFirebase Crashlyticsを利用します。広告を非表示にした後も、これらの分析は行われます。</p>
+      <ul>
+        <li>利用状況の分析では、アプリの起動、画面の表示、音声再生の開始・完了・失敗とその理由、購入画面を開いた場所、購入・復元の操作と結果、広告非表示の状態を記録します。Googleはアプリのインストールごとの識別子、端末・OSの情報、IPアドレスから推定したおおよその地域などを処理します。</li>
+        <li>購入と復元にはAppleのStoreKitを使います。検証済みの購入について、商品ID、商品名、価格、通貨などの取引情報をGoogleに送信し、購入実績を集計します。開発者がクレジットカード番号を取得することはありません。</li>
+        <li>日本語版では、ホームの「広告を消す」と「応援する」のどちらが購入内容を伝えやすいかを調べることがあります。表示する文言を端末内で無作為に決めて保存し、文言ごとの表示、タップ、購入完了を集計します。価格と購入内容は同じです。</li>
+        <li>不具合の調査では、クラッシュ時の処理記録、端末・OS・アプリの情報、インストール識別子などをGoogleに送信します。マイクの音声や、選択したセリフ・声の種類をこれらの分析に含めません。</li>
+      </ul>
+      <h3>保存期間と削除のご相談</h3>
+      <p>端末内の設定はアプリを削除すると消えます。Appleが管理する購入履歴は残ります。Google アナリティクスのユーザー・イベント単位のデータは、設定された保持期間を過ぎると順次削除されます。集計済みのレポートはその後も残る場合があります。Crashlyticsのクラッシュ記録と関連識別子は、Googleが90日間保持した後、削除処理を開始します。</p>
+      <p>広告に関する同意は、対象地域でアプリのガイドに表示されるプライバシー設定から変更できます。データの取り扱い、同意の撤回や削除のご相談は<a href="./about#contact">お問い合わせ窓口</a>で承ります。アカウント登録がないため、ご本人のデータを特定できない場合があります。</p>
+      <p><a href="https://support.google.com/analytics/answer/10285841?hl=ja">Google アナリティクスの収集項目</a>、<a href="https://support.google.com/analytics/answer/7667196?hl=ja">データの保持期間</a>、<a href="https://firebase.google.com/support/privacy?hl=ja">Firebaseのプライバシーとセキュリティ</a>もご覧ください。</p>
+    </section>
+
+    <section class="card article" id="ios-privacy-en" lang="en">
+      <h2>Privacy in VoiceGuard for iOS</h2>
+      <p>VoiceGuard plays the included replies on your iPhone. It does not record audio, access your microphone, or send your chosen phrase or voice for analysis. No account is required.</p>
+      <p>We use Google Analytics for Firebase to understand app use, playback errors and purchases. Google processes an app installation identifier, device and OS details, approximate location inferred from IP, screen views, playback status, purchase and restore attempts, and ad-free status. Apple handles payments through StoreKit. We send verified purchase details such as product ID, name, price and currency to Google for measurement. We do not receive payment card numbers.</p>
+      <p>In the Japanese interface, we may randomly assign one of two labels to the same purchase button and store the choice on your device. We compare how often each label is shown, tapped and followed by a purchase. Both labels lead to the same prices and benefits.</p>
+      <p>Google AdMob may process identifiers, approximate location, ad interactions and diagnostics to show and measure ads and prevent fraud. We disable ad personalization and do not request permission to track you using the advertising identifier. Where available, you can change your ad consent choices in the guide. An ad-free purchase stops banner ads. Analytics and crash reporting remain active.</p>
+      <p>Uninstalling the app removes local settings but does not remove your purchase history with Apple. Google deletes user and event data under the <a href="https://support.google.com/analytics/answer/7667196">Analytics retention settings</a>. Aggregate reports may remain. <a href="https://firebase.google.com/support/privacy">Firebase Crashlytics</a> uses crash logs, device and software details and installation identifiers for debugging. Google begins removing crash traces and related identifiers after 90 days.</p>
+      <p>For questions, consent withdrawal or deletion requests, <a href="./about#contact">contact us</a>. We may be unable to identify individual records because the app has no user accounts. See <a href="https://policies.google.com/privacy">Google’s Privacy Policy</a> for details.</p>
     </section>
 
     <section class="card article">
