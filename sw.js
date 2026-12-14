@@ -46,20 +46,25 @@ async function fetchAndCache(request, cacheKey) {
   return response;
 }
 
-async function readAudioPrefix(stream, length) {
-  // Player capability probes often ask for only the first two bytes.
+// A cached Response is a forward-only stream. Keep just the requested window.
+async function readAudioWindow(stream, skip, length) {
+  const output = new Uint8Array(length);
   const reader = stream.getReader();
-  const prefix = new Uint8Array(length);
   let offset = 0;
   try {
     while (offset < length) {
       const { done, value } = await reader.read();
       if (done) throw new TypeError("Incomplete audio response");
-      const chunk = value.subarray(0, length - offset);
-      prefix.set(chunk, offset);
-      offset += chunk.length;
+      if (skip >= value.byteLength) {
+        skip -= value.byteLength;
+        continue;
+      }
+      const chunk = value.subarray(skip, skip + length - offset);
+      output.set(chunk, offset);
+      offset += chunk.byteLength;
+      skip = 0;
     }
-    return prefix;
+    return output;
   } finally {
     reader.cancel().catch(() => {});
     reader.releaseLock();
@@ -99,8 +104,10 @@ async function respondToAudioRange(request, response) {
     return new Response(response.body, { status: 206, headers });
   }
   // For short recordings, setting up a reader costs more than consuming one chunk.
-  if (sized && start === 0 && end < 4096) {
-    return new Response(await readAudioPrefix(response.body, end + 1), { status: 206, headers });
+  const count = end - start + 1;
+  // Cap speculative allocation even if Content-Length is incorrect.
+  if (sized && size >= 65536 && count <= 256 * 1024) {
+    return new Response(await readAudioWindow(response.body, start, count), { status: 206, headers });
   }
   const data = body ?? await response.arrayBuffer();
   return new Response(new Uint8Array(data, start, end - start + 1), { status: 206, headers });

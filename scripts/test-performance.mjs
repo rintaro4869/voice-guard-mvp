@@ -62,3 +62,41 @@ test("prefix reads span chunks and cancel, and large full playback streams witho
   await assert.rejects(range(request("bytes=0-1"),short), /Incomplete audio/);
   assert.equal(short.body.locked,false);
 });
+
+test("a short seek skips whole chunks, cancels the tail and releases the reader", async () => {
+  for (const start of [0, 1, 4095, 4096, 4097, 8191, 16384, 31999]) {
+    const chunk = 4096;
+    let pulled = 0, cancelled = 0;
+    const body = new ReadableStream({
+      pull(controller) {
+        const bytes = Uint8Array.from({length: chunk}, (_, i) => (pulled + i) % 251);
+        pulled += chunk;
+        controller.enqueue(bytes);
+        if (pulled === 131072) controller.close();
+      },
+      cancel() { cancelled++; }
+    }, {highWaterMark: 0});
+    const input = new Response(body, {headers: {"Content-Length": "131072"}});
+    const end = start + 4097;
+    const result = await range({headers:new Headers({Range: "bytes=" + start + "-" + end})}, input);
+    assert.equal(result.status, 206);
+    assert.equal(result.headers.get("Content-Range"), "bytes " + start + "-" + end + "/131072");
+    const expected = Uint8Array.from({length: end - start + 1}, (_, i) => (start + i) % 251);
+    assert.deepEqual(new Uint8Array(await result.arrayBuffer()), expected);
+    assert.equal(pulled, Math.ceil((end + 1) / chunk) * chunk);
+    assert.equal(cancelled, 1);
+    assert.equal(body.locked, false);
+  }
+});
+
+test("a truncated cached recording fails before returning an incomplete byte window", async () => {
+  const body = new ReadableStream({
+    start(controller) {
+      controller.enqueue(Uint8Array.of(1,2,3));
+      controller.close();
+    }
+  });
+  const response = new Response(body, {headers: {"Content-Length":"65536"}});
+  await assert.rejects(range({headers:new Headers({Range:"bytes=2-7"})}, response), TypeError);
+  assert.equal(body.locked, false);
+});
