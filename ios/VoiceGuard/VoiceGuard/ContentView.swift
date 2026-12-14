@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct ContentView: View {
+    @StateObject private var operations = ReleaseOperations()
     @StateObject private var player = SoundPlayer()
     @StateObject private var reviewRequestManager = ReviewRequestManager()
     @EnvironmentObject private var purchaseManager: PurchaseManager
@@ -22,18 +23,25 @@ struct ContentView: View {
             VStack(spacing: 0) {
                 playSection
                 Divider()
-                ScrollView {
-                    VStack(spacing: 16) {
-                        phraseSection
-                        voiceSection
-                        reassuranceSection
-                        monetizationSection
+                // Keep immediate playback and stop controls reachable even during an update.
+                TimelineView(.periodic(from: .now, by: 10)) { tick in
+                    if operations.requiredUntil.map({ tick.date < $0 }) == true {
+                        RequiredUpdateView(operations: operations)
+                    } else {
+                        ScrollView {
+                            VStack(spacing: 16) {
+                                phraseSection
+                                voiceSection
+                                reassuranceSection
+                                monetizationSection
+                            }
+                            .padding(.horizontal, 16)
+                            .padding(.vertical, 18)
+                            .padding(.bottom, 24)
+                        }
+                        .background(Color(.systemGroupedBackground))
                     }
-                    .padding(.horizontal, 16)
-                    .padding(.vertical, 18)
-                    .padding(.bottom, 24)
                 }
-                .background(Color(.systemGroupedBackground))
             }
             .background(Color(.systemBackground))
             .navigationTitle("ひとり防犯ボイス")
@@ -76,6 +84,10 @@ struct ContentView: View {
             .overlay { countdownOverlay }
         }
         .tint(brandColor)
+        .environmentObject(operations)
+        .task(id: scenePhase) {
+            if scenePhase == .active { await operations.refresh() }
+        }
     }
 
     // MARK: - すぐ押せる主操作

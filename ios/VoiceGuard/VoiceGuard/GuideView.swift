@@ -7,6 +7,15 @@ struct GuideView: View {
     @State private var isShowingPhraseRequest = false
     @State private var isShowingMailUnavailable = false
     @State private var isShowingPremium = false
+    @State private var showSupportDraft = false
+    @State private var includeDiagnostics = true
+
+    private var supportBody: String {
+        let prompt = "お問い合わせ内容をご記入ください。氏名や住所は不要です。"
+        guard includeDiagnostics else { return prompt }
+        let report = ReleaseOperations.diagnostics(plan: purchaseManager.hasRemovedAds ? "Ad-free" : "Free")
+        return prompt + "\n\n" + report
+    }
 
     var body: some View {
         NavigationStack {
@@ -27,6 +36,39 @@ struct GuideView: View {
                     Text("このアプリは防犯の補助を目的としたものです。安全を完全に保証するものではありません。身の危険を感じた場合は、ためらわず警察（110番）に連絡してください。")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
+                }
+
+                Section("サポート") {
+                    NavigationLink {
+                        ServiceNoticesView()
+                    } label: {
+                        Label("お知らせ", systemImage: "megaphone")
+                    }
+                    Link(destination: ReleaseOperations.review) {
+                        Label("App Storeでレビューを書く", systemImage: "star")
+                    }
+                }
+
+                Section {
+                    Toggle("動作情報を下書きに添える", isOn: $includeDiagnostics)
+                    if MailComposeView.canSendMail {
+                        Button {
+                            OperationsEvent.support.record()
+                            showSupportDraft = true
+                        } label: {
+                            Label("お問い合わせメールを作成", systemImage: "envelope")
+                        }
+                    } else {
+                        Text(verbatim: "yamadaxr.app@gmail.com")
+                            .textSelection(.enabled)
+                        Text(verbatim: supportBody)
+                            .font(.footnote)
+                            .textSelection(.enabled)
+                    }
+                } header: {
+                    Text("お問い合わせ")
+                } footer: {
+                    Text("動作情報はアプリのバージョン、OS、端末の種類、広告削除の状態です。再生した音声や利用履歴は含みません。")
                 }
 
                 Section("追加してほしいセリフ") {
@@ -93,6 +135,11 @@ struct GuideView: View {
                     }
                 }
             }
+            .sheet(isPresented: $showSupportDraft) {
+                MailComposeView(recipients: ["yamadaxr.app@gmail.com"],
+                                subject: "ひとり防犯ボイスへのお問い合わせ",
+                                body: supportBody)
+            }
             .sheet(isPresented: $isShowingPhraseRequest) {
                 MailComposeView(
                     recipients: ["yamadaxr.app@gmail.com"],
@@ -158,6 +205,7 @@ struct GuideView: View {
 
 #Preview {
     GuideView()
+        .environmentObject(ReleaseOperations())
         .environmentObject(PurchaseManager())
         .environmentObject(AdMobManager())
 }
