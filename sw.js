@@ -1,5 +1,5 @@
 const CACHE_PREFIX = "voiceguard-static-";
-const CACHE_NAME = `${CACHE_PREFIX}analytics-privacy-20261211`;
+const CACHE_NAME = `${CACHE_PREFIX}locales-20261214a`;
 
 const CORE_ASSETS = [
   "/",
@@ -22,11 +22,34 @@ const CORE_ASSETS = [
   "/assets/audio/young_blunt/shoushou.mp3"
 ];
 
+// Only cache explicit language URLs. /start is personalized and never cached.
+const LANGUAGE_PAGES = new Set(["/en","/ko","/zh-hans","/hi","/es","/fr","/ar","/pt-br","/id","/bn","/ru","/en-apartment-intercom-delivery","/ko-intercom-delivery"]);
+const GLOBAL_ASSETS = [
+  "/assets/global/voiceguard-20261214a.css",
+  "/assets/global/voiceguard-20261214a.js",
+  "/assets/icons/voiceguard-app-icon.png"
+];
+
+async function prepareOfflineAssets() {
+  const pages = self.clients?.matchAll
+    ? await self.clients.matchAll({type: "window", includeUncontrolled: true})
+    : [];
+  const visible = new Set(pages.map(client => new URL(client.url))
+    .filter(url => url.origin === self.location.origin).map(url => url.pathname));
+  const local = [...visible].filter(p => LANGUAGE_PAGES.has(p));
+  const jp = !local.length || visible.has("/") || visible.has("/index.html");
+  const entries = new Set([...GLOBAL_ASSETS, ...local, ...(jp ? CORE_ASSETS : [])]);
+  const cache = await caches.open(CACHE_NAME);
+  await cache.addAll([...entries].map(path => new Request(path, {cache: "reload"})));
+  return self.skipWaiting();
+}
+
 const CORE_ASSET_PATHS = new Set(CORE_ASSETS);
 const PUBLIC_ASSET_EXTENSION = /\.(?:css|js|json|png|jpe?g|svg|webp|wav|mp3|woff2?)$/i;
 
 function isPublicNavigationPath(pathname) {
-  return pathname === "/" || /^\/[a-z0-9-]+\.html$/i.test(pathname);
+  if (pathname === "/start" || pathname === "/start/") return false;
+  return LANGUAGE_PAGES.has(pathname) || pathname === "/" || /^\/[a-z0-9-]+\.html$/i.test(pathname);
 }
 
 function isPublicAssetPath(pathname) {
@@ -41,7 +64,7 @@ async function fetchAndCache(request, cacheKey) {
   const response = await fetch(request);
   if (response && response.status === 200 && response.type === "basic") {
     const cache = await caches.open(CACHE_NAME);
-    await cache.put(cacheKey, response.clone());
+    await cache.put(cacheKey, response.clone()).catch(() => {}); // Quota must not block live playback.
   }
   return response;
 }
@@ -72,7 +95,7 @@ async function respondToAudioRange(request, response) {
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS.map((path) => new Request(path, { cache: "reload" })))).then(() => self.skipWaiting())
+    prepareOfflineAssets()
   );
 });
 
@@ -108,7 +131,7 @@ self.addEventListener("fetch", (event) => {
     event.respondWith(
       fetchAndCache(event.request, cacheKey)
         .catch(() =>
-          caches.match(cacheKey).then((cachedResponse) => cachedResponse || caches.match("/index.html"))
+          caches.match(cacheKey).then((cachedResponse) => cachedResponse || Response.error())
         )
     );
     return;
@@ -120,7 +143,12 @@ self.addEventListener("fetch", (event) => {
 
   event.respondWith(
     caches.match(requestUrl.pathname).then(async (cachedResponse) => {
-      const response = cachedResponse ?? await fetchAndCache(event.request, requestUrl.pathname);
+      // International MP3s are compact. Download just the requested clip, then handle
+      // ranges from that copy so repeated taps can work without a second fetch.
+      const rangedClip = /^\/assets\/audio\/(?:[a-z-]+\/[abc]|young_(?:blunt|polite))\/[a-z]+\.mp3$/.test(requestUrl.pathname)
+        && !CORE_ASSET_PATHS.has(requestUrl.pathname) && event.request.headers.has("Range");
+      const miss = () => fetchAndCache(rangedClip ? new Request(requestUrl.pathname) : event.request, requestUrl.pathname);
+      const response = cachedResponse ?? await miss();
 
       // Media players can require a byte-range response even when offline.
       if (response.status === 200 && /\.(?:mp3|wav)$/i.test(requestUrl.pathname) && event.request.headers.has("Range")) {

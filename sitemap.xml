@@ -2,11 +2,11 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://voiceguardhitoribouhan.pages.dev/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://voiceguardhitoribouhan.pages.dev/privacy</loc>
-    <lastmod>2026-10-14</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://voiceguardhitoribouhan.pages.dev/guide</loc>
@@ -88,4 +88,58 @@
     <loc>https://voiceguardhitoribouhan.pages.dev/about</loc>
     <lastmod>2026-10-14</lastmod>
   </url>
+<!-- vg:international -->
+  <url>
+    <loc>https://voiceguardhitoribouhan.pages.dev/en</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://voiceguardhitoribouhan.pages.dev/ko</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://voiceguardhitoribouhan.pages.dev/zh-hans</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://voiceguardhitoribouhan.pages.dev/hi</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://voiceguardhitoribouhan.pages.dev/es</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://voiceguardhitoribouhan.pages.dev/fr</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://voiceguardhitoribouhan.pages.dev/ar</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://voiceguardhitoribouhan.pages.dev/pt-br</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://voiceguardhitoribouhan.pages.dev/id</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://voiceguardhitoribouhan.pages.dev/bn</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://voiceguardhitoribouhan.pages.dev/ru</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://voiceguardhitoribouhan.pages.dev/en-apartment-intercom-delivery</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://voiceguardhitoribouhan.pages.dev/ko-intercom-delivery</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+<!-- /vg:international -->
 </urlset>
