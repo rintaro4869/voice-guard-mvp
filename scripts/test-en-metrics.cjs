@@ -1,9 +1,9 @@
 const test=require('node:test'),assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('node:fs');
 const src=fs.readFileSync(__dirname+'/../assets/global/en-metrics.js','utf8');
-function boot(path='/en',choice=null,block=false){
+function boot(path='/en',choice=null,block=false,base="/en"){
  const listeners={},scripts=[],els={};
  function target(){return {addEventListener(k,f){this[k]=f}}}
- const panel={querySelector:k=>els[k]=target()};
+ const panel={dataset:{base},querySelector:k=>els[k]=target()};
  const window=target(),document=Object.assign(target(),{referrer:'https://example.com/private?secret=test',querySelector:()=>panel,createElement:()=>({}),head:{appendChild:s=>scripts.push(s)}});
  vm.runInNewContext(src,{window,document,navigator:{globalPrivacyControl:block},URL,URLSearchParams,localStorage:{getItem:()=>choice,setItem:(k,v)=>choice=v},location:{origin:'https://example.com',pathname:path,search:'?utm_source=medium&phrase=secret&voice=private&utm_medium=secret'}});
  return {doc:document,scripts,yes:els['[data-allow]'].click,no:els['[data-deny]'].click,events:()=>Array.from(window.dataLayer||[]).filter(a=>a[0]==='event').map(a=>a[1]),payload:()=>JSON.stringify(window.dataLayer)};
@@ -17,3 +17,20 @@ test('guide and global privacy control',()=>{
  const g=boot('/en-apartment-intercom-delivery','yes');g.doc.click({target:{closest:()=>({origin:'https://example.com',pathname:'/en'})}});
  assert.deepEqual(g.events(),['page_view','vg_guide_to_player']);assert.equal(boot('/en','yes',true).scripts.length,0);
 });
+const markets=JSON.parse(fs.readFileSync(__dirname+'/i18n/markets.json','utf8'));
+for (const [lang,m] of Object.entries(markets)) {
+ const base='/'+lang.toLowerCase();
+ test(lang+' consent, playback and article links',()=>{
+  const b=boot(base,null,false,base);
+  assert.equal(b.scripts.length,0);
+  b.yes(); b.doc['vg:playing'](); b.doc['vg:playing'](); b.no();
+  assert.deepEqual(b.events(),['page_view','vg_first_play']);
+  for (const article of m.articles) {
+   const path='/'+article.slug;
+   const g=boot(path,'yes',false,base);
+   g.doc.click({target:{closest:()=>({origin:'https://example.com',pathname:base})}});
+   assert.deepEqual(g.events(),['page_view','vg_guide_to_player']);
+   assert.equal(boot(path,'yes',true,base).scripts.length,0);
+  }
+ });
+}

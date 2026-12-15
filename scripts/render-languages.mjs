@@ -40,6 +40,34 @@ const liteScript='<script defer src="/assets/global/en-lite.js"></script>';
 const iconPath='/assets/icons/voiceguard-app-icon.png';
 const mediaUrl=publicOrigin+'/assets/icons/icon-512.png';
 const resources = JSON.parse(await read('scripts/i18n/en-guides.json'));
+const markets=JSON.parse(await read('scripts/i18n/markets.json'));
+const marketGuides=Object.values(markets).flatMap(m=>m.articles);
+const marketLinks=(k,skip='')=>[guides[k],...markets[k].articles].filter(g=>g&&g.slug!==skip)
+  .map(g=>'<p class="vg-guide"><a href="/'+g.slug+'">'+esc(g.h1)+'</a></p>').join('');
+function guideFor(k,g){
+  const m=markets[k],p=pages[k],href=paths[k];
+  const sections=g.sections.map(([h,...lines])=>'<h2>'+esc(h)+'</h2>'+lines.map(t=>'<p>'+esc(t)+'</p>').join('')).join('');
+  const replies=g.replies.map(([id,reason])=>{
+    assertJSON(ids.includes(id),'Unknown audio line '+id);
+    return '<section class="vg-case"><h3>'+esc(p.lines[id])+'</h3><p>'+esc(reason)+'</p>'+
+      '<a class="vg-deep" href="'+href+'#vg-scene" data-phrase-link="'+id+'">'+esc(m.tryLine)+' · '+esc(p.lines[id])+'</a></section>';
+  }).join('');
+  return head(k,true,{...g,home:m.back,published:'2026-12-15',updated:'2026-12-15'})+
+    '<main class="vgui vg-article" id="content"><header class="vg-top"><a href="'+href+'">'+logo+'</a>'+globe(k)+'</header>'+
+    '<article class="vg-info"><nav class="vg-trail"><a href="'+href+'">'+esc(m.back)+'</a> / '+esc(g.label)+'</nav>'+
+    '<h1>'+esc(g.h1)+'</h1><p class="vg-deck">'+esc(g.deck)+'</p><p class="vg-credit">VoiceGuard · <time datetime="2026-12-15">2026-12-15</time></p>'+
+    sections+'<h2>'+esc(p.buttons[5])+'</h2>'+replies+'<p><a class="vg-primary" href="'+href+'">'+esc(m.back)+'</a></p>'+
+    '<h2>'+esc(m.related)+'</h2>'+marketLinks(k,g.slug)+disclosure(k)+'</article></main>'+footer(k,true)+picker(k)+'</body></html>\n';
+}
+function marketMetrics(k){
+  const m=markets[k],p=pages[k];
+  return '<aside class="vg-info" data-vg-metrics data-base="'+paths[k]+'" data-on="'+esc(m.on)+'" data-off="'+esc(m.off)+'" hidden style="margin:1rem auto;max-width:42rem;padding:0 1rem;font-size:.9rem;overflow-wrap:anywhere">'+
+    '<strong>'+esc(m.analytics)+'</strong> · <output aria-live="polite"></output>'+
+    '<p>'+esc(m.notice)+' <a href="/privacy#web-languages">'+esc(p.privacy)+'</a></p>'+
+    '<button type="button" data-allow style="padding:.7rem 1rem">'+esc(m.allow)+'</button> '+
+    '<button type="button" data-deny style="padding:.7rem 1rem">'+esc(m.deny)+'</button>'+
+    '</aside><script defer src="/assets/global/en-metrics.js"></script>';
+}
 const moreLinks = (skip='') => [guides.en,...resources].filter(g=>g.slug!==skip)
   .map(g=>'<p class="vg-guide"><a href="/'+g.slug+'">'+esc(g.h1)+'</a></p>').join('');
 function englishArticle(g) {
@@ -72,7 +100,7 @@ function head(lang,guide=false,g=guides[lang]){
   '<link rel="icon" type="image/png" href="/assets/icons/icon-192.png" />','<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png" />',
   og('site_name','VoiceGuard'),og('type',guide?'article':'website'),og('locale',page.loc),og('title',title),og('description',description),og('url',url),og('image',mediaUrl),og('image:alt','VoiceGuard'),
   tag('twitter:card','summary'),tag('twitter:title',title),tag('twitter:description',description),tag('twitter:image',mediaUrl),
-  jsonLD(pageData),lang==='en'?commonHead.split('\n')[0]+(guide?liteScript:''):commonHead,'</head>','<body class="vgbody" data-page="'+(guide?'guide':'player')+'">'].filter(Boolean).join('\n');
+  jsonLD(pageData),lang!=='ja'?commonHead.split('\n')[0]+(guide?liteScript:''):commonHead,'</head>','<body class="vgbody" data-page="'+(guide?'guide':'player')+'">'].filter(Boolean).join('\n');
 }
 const logo='<div class="vg-logo" lang="en" dir="ltr"><img src="'+iconPath+'" alt="" width="42" height="42" />VoiceGuard</div>';
 function globe(k){return '<button type="button" class="vg-globe vg-white" aria-haspopup="dialog" data-vg="ui" aria-label="'+esc(pages[k].ui[5]+' · '+pages[k].name)+'">'+icon('globe')+'<bdi lang="'+k+'" class="'+(iconData[k].length>8?'vg-longname':'')+'">'+esc(iconData[k])+'</bdi>'+icon('chev')+'</button>'}
@@ -85,7 +113,7 @@ function phr(k,id){return esc(pages[k].lines[id])}
 function button(action,attr,txt,extra=''){return '<button type="button" data-vg="'+action+'" class="vg-'+attr+'" '+extra+'>'+txt+'</button>'}
 function surface(k){
  const p=pages[k],t=p.ui,n=k==='ja'?2:3;
- const main=(k==='ja'||k==='en'?'h2':'h1');
+ const main='h2';
  const line=id=>'<div class="vg-line">'+button('select','reply',phr(k,id),'data-id="'+id+'"')+button('short','sound',icon('sound'),'data-id="'+id+'" aria-label="'+esc(t[2]+' · '+p.name+' · '+p.lines[id])+'"')+'</div>';
  const initial='<div class="vg-wave" aria-hidden="true">'+levels[k+'/0/okidoki'].map(v=>'<i style="height:'+v+'%"></i>').join('')+'</div>';
  return '<section class="vg-scene" id="vg-scene" aria-label="VoiceGuard">'+
@@ -102,7 +130,7 @@ function surface(k){
  button('phrases','all',esc(p.more)+icon('chev'),'aria-haspopup="dialog"')+'</div></div></section>';
 }
 function picker(k){
- const p=pages[k];return '<dialog class="vgui" id="vg-picker" aria-labelledby="vg-picktitle"><div class="vg-sheet"><div class="vg-pickhead"><h2 id="vg-picktitle">'+esc(p.menu)+'</h2>'+button('cancel','cancel',icon('close'),'aria-label="'+esc(p.ui[8])+'"')+'</div><div id="vg-menu"></div></div></dialog>';
+ const p=pages[k];return '<dialog '+(markets[k]?'data-display="'+esc(p.ui[5])+'" data-help="'+esc(p.consent)+'" data-reset="'+esc(p.reset)+'" data-browser="'+esc(p.buttons[1])+'" ':'')+'class="vgui" id="vg-picker" aria-labelledby="vg-picktitle"><div class="vg-sheet"><div class="vg-pickhead"><h2 id="vg-picktitle">'+esc(p.menu)+'</h2>'+button('cancel','cancel',icon('close'),'aria-label="'+esc(p.ui[8])+'"')+'</div><div id="vg-menu"></div></div></dialog>';
 }
 function qa(t,items){return '<section class="vg-faq"><h2>'+esc(t)+'</h2>'+items.map(([q,a])=>'<details><summary>'+esc(q)+'</summary><p>'+esc(a)+'</p></details>').join('\n')+'</section>'}
 function how(p){return '<h2>'+esc(p.how)+'</h2><ol>'+p.steps.map(v=>'<li>'+esc(v)+'</li>').join('')+'</ol>'}
@@ -115,8 +143,8 @@ const enMetrics = `<aside class="vg-info" data-vg-metrics hidden style="margin:1
   <button type="button" data-allow style="padding:.7rem 1rem">Allow analytics</button>
   <button type="button" data-deny style="padding:.7rem 1rem">Turn off analytics</button>
 </aside><script defer src="/assets/global/en-metrics.js"></script>`;
-function footer(k,article=false){const p=pages[k];return (k==='en'?enMetrics:'')+'<footer class="vg-info">'+nav(k,article)+entry(k)+'<p class="vg-foot"><a href="'+paths[k]+'">VoiceGuard</a><a href="/privacy#web-languages">'+esc(p.privacy)+'</a></p></footer>'}
-function articleLink(k){if(k==='en')return moreLinks();const g=guides[k];return g?'<p class="vg-guide"><a href="/'+g.slug+'">'+esc(g.h1)+'</a></p>':''}
+function footer(k,article=false){const p=pages[k];return (k==='en'?enMetrics:markets[k]?marketMetrics(k):'')+'<footer class="vg-info">'+nav(k,article)+entry(k)+'<p class="vg-foot"><a href="'+paths[k]+'">VoiceGuard</a><a href="/privacy#web-languages">'+esc(p.privacy)+'</a></p></footer>'}
+function articleLink(k){if(k==='en')return moreLinks();if(markets[k])return marketLinks(k);const g=guides[k];return g?'<p class="vg-guide"><a href="/'+g.slug+'">'+esc(g.h1)+'</a></p>':''}
 function examples(k){const p=pages[k];return '<h2>'+esc(p.buttons[5])+'</h2><dl class="vg-examples">'+['okidoki','dotira','shoushou'].map((id,j)=>'<dt>'+esc(p.situations[j])+'</dt><dd>'+button('choose','ex',phr(k,id),'data-id="'+id+'"')+'</dd>').join('')+'</dl><details class="vg-more-ex"><summary>'+esc(p.ui[7])+'</summary><ul>'+ids.map(id=>'<li>'+button('choose','ex',phr(k,id),'data-id="'+id+'"')+'</li>').join('')+'</ul></details>'}
 const appLabels = {
   en: 'View on the App Store',
@@ -143,8 +171,8 @@ function withTabs(k, html) {
 </style><script defer src="/assets/global/tabs15.js"></script>`;
   assertJSON(appLabels[k], 'Missing App Store label for '+k);
   const promo = `<a class="vg-app-promo" href="https://apps.apple.com/app/id6803588933" target="_blank" rel="noopener noreferrer"><img src="/assets/icons/voiceguard-app-icon.png" width="48" height="48" alt="" loading="lazy"><span><strong dir="ltr">VoiceGuard · iPhone</strong><br>${esc(appLabels[k])}</span></a>`;
-  const heading = k==='en' ? '<h1 style="font-size:1.5rem;line-height:1.25">Answer the door with a male voice</h1>' : '<h2>'+esc(pages[k].ui[0])+'</h2>';
-  return html.replace('</head>',head+(k==='en'?liteScript:'')+'</head>')
+  const heading = k==='en' ? '<h1 style="font-size:1.5rem;line-height:1.25">Answer the door with a male voice</h1>' : '<h1 style="font-size:1.5rem;line-height:1.25">'+esc(pages[k].ui[0])+'</h1>';
+  return html.replace('</head>',head+liteScript+'</head>')
     .replace(/(<body[^>]*>)/,'$1<div id="voiceguard-tabs"></div>')
     .replace('<div class="vg-info vg-notes">', '$&'+(k==='en'?heading+promo:promo+heading));
 }
@@ -162,7 +190,7 @@ function articleHTML(k){
  '<h2>'+esc(g.b1)+'</h2>'+g.choices.map(([h,id,s])=>'<section class="vg-case"><h3>'+esc(h)+'</h3><p>'+esc(s)+'</p>'+target(id,g.jump+' · '+p.lines[id])+'</section>').join('')+
  '<h2>'+esc(g.b2)+'</h2><ol>'+g.steps.map(([h,s])=>'<li><strong>'+esc(h)+'</strong><p>'+esc(s)+'</p></li>').join('')+'</ol>'+
  '<h2>'+esc(g.b3)+'</h2><p>'+esc(g.note)+'</p><h2>'+esc(g.b4)+'</h2><p>'+esc(g.mixed)+'</p><p><a href="'+base+'#vg-scene" data-voice-link="'+g.mix+'">'+esc(g.tryMix)+'</a></p>'+
- qa(g.faq,g.questions)+(k==='en'?moreLinks(g.slug):'')+'<p><a class="vg-primary" href="'+base+'">'+esc(g.back)+'</a></p>'+disclosure(k)+'</article></main>'+footer(k,true)+picker(k)+'</body></html>\n';
+ qa(g.faq,g.questions)+(k==='en'?moreLinks(g.slug):marketLinks(k,g.slug))+'<p><a class="vg-primary" href="'+base+'">'+esc(g.back)+'</a></p>'+disclosure(k)+'</article></main>'+footer(k,true)+picker(k)+'</body></html>\n';
 }
 
 function section(old,key,anchor,fragment,before=false){
@@ -203,11 +231,11 @@ function privacyPage(source){
   return section(source,'language-privacy','<h2>Webサイトについて</h2>',text);
 }
 function sitemap(source){
-  const added=[...locales.filter(k=>k!=='ja').map(k=>paths[k]),...[...Object.values(guides),...resources].map(g=>'/'+g.slug)];
+  const added=[...locales.filter(k=>k!=='ja').map(k=>paths[k]),...[...Object.values(guides),...resources,...marketGuides].map(g=>'/'+g.slug)];
   const update=source.replace(/(<loc>[^<]+<\/loc>\s*<lastmod>)(\d{4}-\d{2}-\d{2})(<\/lastmod>)/g,(all,pre,day,suf)=>
     ['/','/guide','/faq','/android-intercom-voice','/ios-intercom-voice'].some(path=>pre.startsWith('<loc>'+publicOrigin+path+'</loc>'))?
       pre+'2026-12-15'+suf:pre.startsWith('<loc>'+publicOrigin+'/privacy</loc>')?pre+date+suf:all);
-  const lines=added.map(url=>'  <url>\n    <loc>'+publicOrigin+url+'</loc>\n    <lastmod>'+(['/en','/'+guides.en.slug,...resources.map(r=>'/'+r.slug)].includes(url)?guides.en.updated:date)+'</lastmod>\n  </url>').join('\n');
+  const lines=added.map(url=>'  <url>\n    <loc>'+publicOrigin+url+'</loc>\n    <lastmod>'+('2026-12-15')+'</lastmod>\n  </url>').join('\n');
   return section(update,'international','</urlset>',lines,true);
 }
 assertJSON(locales.length===12&&Object.keys(pages).length===12&&ids.length===9&&Object.keys(levels).length===315&&/^\d{4}-\d\d-\d\d$/.test(date),'Language data incomplete');
@@ -229,6 +257,12 @@ for(const k of locales){
 }
 const js='(()=>{\n"use strict";\n'+makeLocalePolicy.toString()+'\nconst marks='+jsString(marks)+';\nconst icon='+icon.toString()+';\nconst pages='+jsString(client)+';\nconst levels='+jsString(levels)+';\n'+await read('scripts/i18n/player.js')+'\n})();\n';
 output('assets/global/voiceguard-'+rev+'.js',js);
+for(const [key,m] of Object.entries(markets)){
+  for(const g of m.articles){
+    assertJSON(g.slug.startsWith(key.toLowerCase()+'-') && /^[a-z0-9-]+$/.test(g.slug),'Invalid slug');
+    output(g.slug+'.html',guideFor(key,g));
+  }
+}
 for(const g of resources)output(g.slug+'.html',englishArticle(g));
 output('index.html',japanese(await read('index.html')).replace('「9つのセリフと外国語の音声」を開き、','地球儀をタップして、'));
 output('privacy.html',privacyPage(await read('privacy.html')));
@@ -242,4 +276,4 @@ for(const [name,content] of outputs){
     await writeFile(dest,content,'utf8');
   }
 }
-console.log((check?'Verified ':'Generated ')+outputs.size+' web outputs for '+locales.length+' languages and '+Object.keys(guides).length+' articles.');
+console.log((check?'Verified ':'Generated ')+outputs.size+' web outputs for '+locales.length+' languages and '+(Object.keys(guides).length+resources.length+marketGuides.length)+' articles.');

@@ -1,4 +1,5 @@
 (() => {
+  const lang=document.documentElement.lang;
   const board = document.querySelector('#voiceguard-tabs');
   if (board && !document.documentElement.classList.contains('vg-ready')) {
     const fallback = document.createElement('script');
@@ -20,13 +21,13 @@
   document.addEventListener('click',e=>{
     const a=e.target.closest?.('a[hreflang]');
     if (!a || e.button || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey ||
-        a.origin!==location.origin || !locales.has(a.hreflang) || a.hreflang==='en') return;
+        a.origin!==location.origin || !locales.has(a.hreflang) || a.hreflang===lang) return;
     const q=new URLSearchParams(location.hash.slice(1));
     const v=q.get('voice');
     remember('first',''); remember('ui',a.hreflang);
     if (!q.has('auto') && !q.has('fixed') && !locales.has(v)) remember('voice','');
     if (locales.has(v) || q.has('auto') || q.has('line')) {
-      if (q.has('auto') && !locales.has(v)) q.set('voice','en');
+      if (q.has('auto') && !locales.has(v)) q.set('voice',lang);
       for (const key of [...q.keys()]) if (!['voice','line','auto','fixed'].includes(key)) q.delete(key);
       e.preventDefault();
       location.assign(a.pathname+'#'+q.toString());
@@ -34,14 +35,14 @@
   });
   if (!board && dialog) {
     const menu = dialog.querySelector('#vg-menu');
-    dialog.querySelector('h2').textContent='Display language';
+    dialog.querySelector('h2').textContent=dialog.dataset.display||'Display language';
     const help=document.createElement('p');
-    help.textContent='Your language choice is saved on this device for up to 90 days.';
+    help.textContent=dialog.dataset.help||'Your language choice is saved on this device for up to 90 days.';
     menu.append(help);
-    for (const label of ['Reset to automatic','Use browser language']) {
+    for (const label of [dialog.dataset.reset||'Reset to automatic',dialog.dataset.browser||'Use browser language']) {
       const button=document.createElement('button');
       button.textContent=label;
-      button.onclick=()=>automatic(label==='Use browser language');
+      button.onclick=()=>automatic(label===(dialog.dataset.browser||'Use browser language'));
       menu.append(button);
     }
     for (const link of links) {

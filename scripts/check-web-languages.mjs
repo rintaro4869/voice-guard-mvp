@@ -149,6 +149,30 @@ for(const key of all){
   assert(doc.includes('"@type":"Article"')&&doc.includes('"@type":"BreadcrumbList"'));
  }
 }
+const markets=JSON.parse(await read('scripts/i18n/markets.json'));
+assert.equal(Object.keys(markets).length,10);
+const slugs=new Set();
+for(const [key,m] of Object.entries(markets)){
+ const base=policy.paths[key];
+ const home=await read(base.slice(1)+'.html');
+ assert(home.includes('data-base="'+base+'"'));
+ assert.equal(m.articles.length,2);
+ for(const a of m.articles){
+  assert(!slugs.has(a.slug));
+  slugs.add(a.slug);
+  const doc=await read(a.slug+'.html');
+  assertPage(doc,origin+'/'+a.slug,a);
+  assert(home.includes('href="/'+a.slug+'"'));
+  assert(doc.includes('data-base="'+base+'"') && doc.includes('en-lite.js'));
+  assert(doc.includes('<html lang="'+key+'"') && !doc.includes('rel="alternate" hreflang='));
+  assert(worker.includes('"/'+a.slug+'"'));
+  assert(!doc.includes('undefined') && a.sections.length>=3);
+  for(const [id] of a.replies){
+   assert(pages[key].lines[id]);
+   assert(doc.includes('href="'+base+'#vg-scene" data-phrase-link="'+id+'"'));
+  }
+ }
+}
 const extras=JSON.parse(await read('scripts/i18n/en-guides.json'));
 for(const article of extras){
  const doc=await read(article.slug+'.html');
@@ -170,4 +194,4 @@ assert.equal(references,156);
 for(const url of indexable)assert.equal(simulate('KR','ko','',new URL(url).pathname).status,404);
 assert(worker.includes('"/start"'));
 assert((await read('privacy.html')).includes('id="web-languages"'));
-console.log(JSON.stringify({languages:all.length,articles:Object.keys(guides).length+extras.length,clips,references,permutations:count,simulatedHTTP:http+2,indexable:indexable.length}));
+console.log(JSON.stringify({languages:all.length,articles:Object.keys(guides).length+extras.length+slugs.size,clips,references,permutations:count,simulatedHTTP:http+2,indexable:indexable.length}));

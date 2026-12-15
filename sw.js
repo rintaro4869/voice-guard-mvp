@@ -1,5 +1,5 @@
 const CACHE_PREFIX = "voiceguard-static-";
-const CACHE_NAME = `${CACHE_PREFIX}articles-20261215d`;
+const CACHE_NAME = `${CACHE_PREFIX}markets-20261215e`;
 
 const CORE_ASSETS = [
   "/",
@@ -23,7 +23,7 @@ const CORE_ASSETS = [
 ];
 
 // Only cache explicit language URLs. /start is personalized and never cached.
-const LANGUAGE_PAGES = new Set(["/en","/ko","/zh-hans","/hi","/es","/fr","/ar","/pt-br","/id","/bn","/ru","/en-apartment-intercom-delivery","/ko-intercom-delivery","/en-door-replies","/en-leave-at-my-door"]);
+const LANGUAGE_PAGES = new Set(["/en","/ko","/zh-hans","/hi","/es","/fr","/ar","/pt-br","/id","/bn","/ru","/en-apartment-intercom-delivery","/ko-intercom-delivery","/en-door-replies","/en-leave-at-my-door","/ko-unknown-visitor-intercom-safety","/ko-wallpad-intercom-speaker-check","/zh-hans-delivery-door-phrase","/zh-hans-apartment-intercom","/hi-apartment-intercom-delivery","/hi-hindi-delivery-instructions","/es-entrega-portero-automatico","/es-responder-cuando-llaman-puerta","/fr-repondre-livreur-interphone","/fr-consigne-livraison-appartement","/ar-delivery-instructions-apartment","/ar-apartment-intercom-delivery","/pt-br-entrega-portaria","/pt-br-interfone-condominio","/id-cara-menerima-paket-di-apartemen","/id-menjawab-ketukan-pintu","/bn-apartment-delivery-instructions","/bn-intercom-reply-delivery","/ru-otvetit-kureru-po-domofonu","/ru-bezopasno-otvetit-po-domofonu"]);
 const GLOBAL_ASSETS = ["/assets/global/en-lite.js","/assets/global/en-metrics.js","/assets/global/tabs15.js",
   "/assets/global/voiceguard-20261214a.css",
   "/assets/global/voiceguard-20261214a.js",
@@ -38,11 +38,11 @@ async function prepareOfflineAssets() {
     .filter(url => url.origin === self.location.origin).map(url => url.pathname));
   const local = [...visible].filter(p => LANGUAGE_PAGES.has(p));
   const jp = !local.length || visible.has("/") || visible.has("/index.html");
-  const englishOnly = !jp && local.every(p => p === '/en' || p.startsWith('/en-'));
+  const players = new Set(["/en", "/ko", "/zh-hans", "/hi", "/es", "/fr", "/ar", "/pt-br", "/id", "/bn", "/ru"]);
   const shared = GLOBAL_ASSETS.filter(path => {
-    if (!englishOnly) return true;
+    if (jp) return true;
     if (path.endsWith('20261214a.js')) return false;
-    if (path.endsWith('/tabs15.js')) return local.includes('/en');
+    if (path.endsWith('/tabs15.js')) return local.some(p=>players.has(p));
     return true;
   });
   const entries = new Set([...shared, ...local, ...(jp ? CORE_ASSETS : [])]);

@@ -3,10 +3,11 @@
   const panel = document.querySelector('[data-vg-metrics]');
   if (!panel) return;
   const id = 'G-H89773GKW0';
-  const key = 'vg_en_metrics_v1';
+  const base = panel.dataset?.base||'/en';
+  const key = 'vg_'+base.slice(1)+'_metrics_v1';
   const block = navigator.globalPrivacyControl === true || navigator.doNotTrack === '1';
-  const guide = location.pathname !== '/en';
-  const page = guide ? (location.pathname === '/en-apartment-intercom-delivery' ? 'delivery_guide' : 'english_guide') : 'player';
+  const guide = location.pathname !== base;
+  const page = guide ? (location.pathname === '/en-apartment-intercom-delivery' ? 'delivery_guide' : (base==='/en'?'english_guide':'guide')) : 'player';
   const url = new URL(location.origin + location.pathname);
   const query = new URLSearchParams(location.search);
   const tags = {
@@ -34,7 +35,7 @@
     window['ga-disable-' + id] = !enabled;
     allow.hidden = enabled || block;
     deny.hidden = block || choice === 'no';
-    status.textContent = enabled ? 'Analytics on.' : 'Analytics off.';
+    status.textContent = enabled ? (panel.dataset?.on||'Analytics on.') : (panel.dataset?.off||'Analytics off.');
     if (!enabled || started) return;
     started = true;
     window.dataLayer = window.dataLayer || [];
@@ -70,7 +71,7 @@
   document.addEventListener('click',e=>{
     const link = e.target.closest?.('a[href]');
     if (!link) return;
-    if (guide && link.origin === location.origin && link.pathname === '/en') event('vg_guide_to_player');
+    if (guide && link.origin === location.origin && link.pathname === base) event('vg_guide_to_player');
     if (!guide && link.matches('.vg-app-promo') && link.href === 'https://apps.apple.com/app/id6803588933') event('app_store_cta_click');
   },{passive:true});
   configure(getChoice());

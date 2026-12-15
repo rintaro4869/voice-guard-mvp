@@ -183,15 +183,15 @@
         "kekkou": "아뇨, 됐습니다.",
         "daijobu": "아, 괜찮아요."
       },
-      "title": "인터폰 남자 목소리 무료 재생 | 택배·배달 응답 – VoiceGuard",
-      "description": "초인종이 울리면 휴대폰으로 “누구세요?” 또는 “문 앞에 놔 주세요.”를 재생해 보세요. 앱 설치 없이 한국어 문구 9개와 남자 목소리 3가지를 고를 수 있어요.",
+      "title": "한국어 인터폰 남자 목소리 무료 재생 | 택배·방문자 응답 - VoiceGuard",
+      "description": "초인종이 울리면 휴대폰으로 ‘누구세요?’ 또는 ‘문 앞에 놔 주세요.’를 재생해 보세요. 앱 설치 없이 한국어 문구 9개와 남자 목소리 3가지를 선택할 수 있습니다.",
       "head": "택배가 왔을 때 인터폰으로 답하는 말",
-      "intro": "공동현관에서 호출이 왔다면 먼저 “누구세요?”로 확인해 보세요. 배달 기사님이 이미 집 앞에 도착했다면 “문 앞에 놔 주세요.”가 자연스러워요. 두 장소에서 같은 말을 쓰면 어디에 둘지 헷갈릴 수 있어요.",
+      "intro": "공동현관에서 호출이 왔다면 먼저 ‘누구세요?’로 방문자를 확인해 보세요. 배달 기사님이 집 앞에 도착했다면 ‘문 앞에 놔 주세요.’가 자연스럽습니다. 두 장소에서 같은 말을 쓰면 물건을 어디에 둘지 헷갈릴 수 있어요.",
       "how": "현관 인터폰에 목소리를 들려주는 방법",
       "steps": [
         "A, B, C 중 하나를 고르고 통화 전에 들어 보세요. 이어폰 대신 휴대폰 스피커에서 소리가 나는지 확인해 주세요.",
         "월패드나 인터폰의 통화 버튼을 누르고 휴대폰 스피커를 실내 마이크 가까이 가져가세요.",
-        "문구를 확인하고 재생을 한 번 누르세요. 시간이 필요할 때는 “잠시만요.”를, 전달이 끝났을 때는 “감사합니다.”를 쓸 수 있어요."
+        "문구를 한 번 누르면 바로 재생돼요. 시간이 필요할 때는 “잠시만요.”를, 전달이 끝났을 때는 “감사합니다.”를 쓸 수 있어요."
       ],
       "more": "문구 9개 모두 보기",
       "faq": "자주 묻는 질문",
@@ -260,15 +260,15 @@
         "kekkou": "不用了，谢谢。",
         "daijobu": "不用麻烦了，谢谢。"
       },
-      "title": "外卖快递男声语音包，门铃对讲一键播放｜VoiceGuard",
-      "description": "外卖到了，用手机播放“麻烦放在门口就好。”提供 9 句普通话回复、3 种男声，适合门铃对讲和快递签收前的沟通。免费使用，无需下载。",
-      "head": "外卖到了，隔着门怎么回话？",
-      "intro": "骑手在楼下按单元门铃时，可以先问“请问哪位？”。确认已经送到家门口，再播放“麻烦放在门口就好。”，避免对方把外卖放在楼下。",
+      "title": "门铃对讲男声回复｜VoiceGuard",
+      "description": "外卖或快递到门口时，用手机一键播放普通话男声回复。9句短语、3种男声，适合门铃对讲和送货沟通，免费在线使用，无需下载。",
+      "head": "外卖到了，门铃对讲怎么回复？",
+      "intro": "听到单元门或家门口的门铃时，先用“请问哪位？”确认来访者，再根据实际位置选择“麻烦放在门口就好。”等短句。网页只播放声音，不会自动接听、开锁或联系骑手。",
       "how": "手机和门禁对讲机怎么配合",
       "steps": [
         "选择 A、B 或 C，先试听一句。检查声音是否从手机扬声器传出。",
         "接通室内对讲机，把手机扬声器靠近对讲机的话筒。如果需要按住通话键，播放时不要松手。",
-        "看清要说的话，点一下“播放”。需要找取件码时可以说“请稍等一下。”，对方放好东西后可说“谢谢。”"
+        "点一下想说的句子就能播放。 需要找取件码时可以说“请稍等一下。”，对方放好东西后可说“谢谢。”"
       ],
       "more": "查看全部 9 句",
       "faq": "使用男声回复的常见问题",
@@ -337,15 +337,15 @@
         "kekkou": "नहीं, शुक्रिया।",
         "daijobu": "जी, ज़रूरत नहीं है।"
       },
-      "title": "दरवाज़े की घंटी का जवाब पुरुष की आवाज़ में दें | VoiceGuard",
-      "description": "डिलीवरी आने पर फ़ोन से “कौन है?” या “दरवाज़े के बाहर रख दीजिए, प्लीज़।” सुनाएँ। हिंदी के 9 जवाब और 3 पुरुष आवाज़ें। मुफ़्त, बिना ऐप डाउनलोड किए।",
-      "head": "डिलीवरी आए तो क्या कहें?",
-      "intro": "अगर गेट से इंटरकॉम पर कॉल आए तो पहले “कौन है?” सुनाएँ। जब पार्सल आपके फ़्लैट तक पहुँच जाए, तब “दरवाज़े के बाहर रख दीजिए, प्लीज़।” का इस्तेमाल करें। इस वाक्य में फ़्लैट नंबर नहीं बताया जाता।",
+      "title": "हिंदी में दरवाज़े के इंटरकॉम का जवाब पुरुष की आवाज़ में | VoiceGuard",
+      "description": "डिलीवरी या इंटरकॉम पर फ़ोन से हिंदी पुरुष आवाज़ में जवाब दें। “कौन है?” और “दरवाज़े के बाहर रख दीजिए” जैसी 9 पंक्तियाँ, 3 आवाज़ें, मुफ्त ऑनलाइन—ऐप डाउनलोड ज़रूरी नहीं।",
+      "head": "इंटरकॉम पर डिलीवरी आए तो क्या कहें?",
+      "intro": "भारत के अपार्टमेंट या गेटेड सोसाइटी में डिलीवरी एजेंट पहले मुख्य गेट, फिर लॉबी और कभी-कभी फ्लैट के दरवाज़े तक आता है। पहले “कौन है?” से पहचान पूछें, जगह साफ हो जाने पर ही “दरवाज़े के बाहर रख दीजिए, प्लीज़।” चलाएँ।",
       "how": "फ़ोन से इंटरकॉम पर जवाब कैसे दें",
       "steps": [
         "A, B या C में से एक आवाज़ चुनें। जवाब सुनकर देख लें कि आवाज़ फ़ोन के स्पीकर से आ रही है।",
         "इंटरकॉम पर कॉल उठाएँ और फ़ोन का स्पीकर उसके माइक के पास रखें। अगर बोलने के लिए बटन दबाना पड़ता है, तो जवाब पूरा होने तक उसे दबाए रखें।",
-        "वाक्य पढ़कर “चलाएँ” दबाएँ। थोड़ा समय चाहिए तो “एक सेकंड।” और सामान रख देने पर “शुक्रिया।” सुनाएँ।"
+        "वाक्य पर एक बार टैप करते ही आवाज़ सुनाई देगी। थोड़ा समय चाहिए तो “एक सेकंड।” और सामान रख देने पर “शुक्रिया।” सुनाएँ।"
       ],
       "more": "सभी 9 जवाब",
       "faq": "इंटरकॉम के बारे में सवाल",
@@ -414,15 +414,15 @@
         "kekkou": "No, gracias.",
         "daijobu": "Estoy bien, gracias."
       },
-      "title": "Voz de hombre para contestar el timbre o el interfono | VoiceGuard",
-      "description": "Reproduce una voz de hombre desde el móvil para contestar al repartidor. Elige entre 9 frases en español y 3 voces. Gratis, sin instalar una app.",
-      "head": "Qué decir cuando llama el repartidor",
-      "intro": "Si suena el portero eléctrico del edificio, empieza con «¿Quién es?». Cuando el repartidor llegue a la puerta de tu vivienda, puedes pedirle que deje ahí el paquete. Así sabrá a qué puerta te refieres.",
+      "title": "Voz masculina para contestar el timbre o el interfono | VoiceGuard",
+      "description": "Reproduce una voz masculina desde tu móvil para contestar al repartidor o al portero automático. Elige entre 9 frases en español y 3 voces. Gratis y sin instalar una app.",
+      "head": "Qué decir cuando llaman al timbre o al portero automático",
+      "intro": "Si suena el timbre, el portero automático o el interfón, puedes responder con una frase breve sin improvisar. Elige una voz, acerca el altavoz del móvil al micrófono y decide tú si quieres continuar la conversación.",
       "how": "Cómo usar el audio con el interfono",
       "steps": [
         "Elige la voz A, B o C. Prueba una frase y comprueba que el sonido salga por el altavoz del teléfono.",
         "Contesta al interfono y acerca el altavoz al micrófono del aparato. Si hay que mantener pulsado un botón para hablar, hazlo mientras suena la frase.",
-        "Pulsa Reproducir una vez. Para ganar tiempo, elige «Un segundo, por favor». Cuando te dejen el pedido, puedes dar las gracias."
+        "Toca la frase una vez para escucharla. Para ganar tiempo, elige «Un segundo, por favor». Cuando te dejen el pedido, puedes dar las gracias."
       ],
       "more": "Ver las 9 frases",
       "faq": "Preguntas sobre las respuestas de voz",
@@ -492,14 +492,14 @@
         "daijobu": "Ça ira, merci."
       },
       "title": "Voix masculine pour répondre à l’interphone | VoiceGuard",
-      "description": "Faites entendre une voix masculine au livreur depuis votre téléphone. 9 phrases en français, 3 voix au choix, sans installer d’application. Utilisation gratuite en ligne.",
-      "head": "Que dire au livreur qui sonne ?",
-      "intro": "« Qui est là ? » convient quand on vous appelle depuis le hall. Attendez que le livreur soit sur votre palier pour lui demander de laisser le colis devant la porte. Sinon, il risque de le déposer à l’entrée de l’immeuble.",
+      "description": "Répondez au livreur avec une voix masculine depuis votre téléphone. 9 phrases en français, 3 voix au choix, sans installer d’application. Utilisation gratuite en ligne.",
+      "head": "Que répondre au livreur à l’interphone ?",
+      "intro": "À l’interphone, commencez par demander qui sonne. Une fois le livreur identifié et arrivé au bon endroit, vous pouvez lui demander de déposer le colis devant votre porte. Dans un immeuble, le hall et le palier sont deux lieux différents.",
       "how": "Faire passer la voix dans l’interphone",
       "steps": [
         "Choisissez la voix A, B ou C et écoutez une phrase. Vérifiez que le son sort du haut-parleur du téléphone.",
         "Décrochez l’interphone et approchez le haut-parleur du micro intérieur. Si votre appareil a une touche de parole, maintenez-la pendant la lecture.",
-        "Appuyez sur Lire. Pour faire patienter la personne, choisissez « Un instant, s’il vous plaît ». Vous pouvez interrompre la lecture avec Arrêter."
+        "Touchez la phrase pour lancer la lecture. Pour faire patienter la personne, choisissez « Un instant, s’il vous plaît ». Vous pouvez interrompre la lecture avec Arrêter."
       ],
       "more": "Voir les 9 phrases",
       "faq": "Questions sur les messages vocaux",
@@ -569,14 +569,14 @@
         "daijobu": "ما في داعي، شكرًا."
       },
       "title": "صوت رجل للرد على جرس الباب والإنتركم | VoiceGuard",
-      "description": "شغّل من هاتفك ردًا بصوت رجل عندما يصل مندوب التوصيل. اختر من بين ٩ عبارات عربية وثلاثة أصوات مجانًا من المتصفح من دون تنزيل تطبيق.",
+      "description": "شغّل من هاتفك ردًا قصيرًا بصوت رجل عند وصول مندوب التوصيل. اختر من ٩ عبارات عربية وثلاثة أصوات مجانًا من المتصفح، من دون تنزيل تطبيق.",
       "head": "ماذا تقول عندما يصل مندوب التوصيل؟",
-      "intro": "إذا اتصل المندوب من مدخل العمارة، ابدأ بعبارة «مين على الباب؟». وعندما يصل إلى باب الشقة، يمكنك أن تطلب منه ترك الطلب هناك. بهذه الطريقة يتضح له أي باب تقصد.",
+      "intro": "إذا اتصل المندوب من مدخل العمارة، ابدأ بعبارة «مين على الباب؟». وعندما يصل إلى باب الشقة، يمكنك أن تطلب منه ترك الطلب هناك.",
       "how": "كيف تُسمع الرد عبر الإنتركم؟",
       "steps": [
         "اختر أحد الأصوات الثلاثة وجرّب عبارة قصيرة. تأكد من أن الصوت يخرج من مكبّر الهاتف.",
         "افتح خط التحدث في الإنتركم وقرّب مكبّر الهاتف من الميكروفون الداخلي. إذا كان الجهاز يتطلب الضغط على زر للتحدث، استمر بالضغط حتى تكتمل العبارة.",
-        "اقرأ العبارة ثم اضغط على «تشغيل». إذا احتجت إلى قليل من الوقت، يمكنك تشغيل «لحظة من فضلك.» ثم شكر المندوب بعد وضع الطلب."
+        "اضغط على العبارة مرة واحدة لتشغيلها. إذا احتجت إلى قليل من الوقت، يمكنك تشغيل «لحظة من فضلك.» ثم شكر المندوب بعد وضع الطلب."
       ],
       "more": "عرض العبارات التسع",
       "faq": "أسئلة عن الردود الصوتية",
@@ -646,14 +646,14 @@
         "daijobu": "Tá tudo certo, obrigado."
       },
       "title": "Voz masculina para atender o interfone | VoiceGuard",
-      "description": "Toque “Pode deixar na porta, por favor?” pelo celular. São 9 frases em português do Brasil e 3 vozes masculinas para responder ao entregador. Grátis, sem instalar app.",
+      "description": "Toque uma frase curta para responder ao interfone em português do Brasil. Use o celular para falar com a portaria ou pedir que a encomenda fique no local combinado. Grátis, sem instalar app.",
       "head": "Como responder quando a entrega chega",
-      "intro": "Se a chamada vier da portaria, comece com “Quem é?”. Quando o entregador já estiver na porta do apartamento, use “Pode deixar na porta, por favor?”. Vale combinar o ponto de entrega no pedido para evitar confusão com a entrada do prédio.",
+      "intro": "Em um condomínio brasileiro, a portaria, o bloco e a porta do apartamento podem ser pontos diferentes. Pergunte quem está chamando e confirme onde a encomenda deve ficar antes de dar uma instrução.",
       "how": "Como usar o celular com o interfone",
       "steps": [
         "Escolha a voz A, B ou C. Ouça uma frase antes de atender e veja se o som sai pelo alto-falante do celular.",
         "Atenda o interfone. Aproxime o alto-falante do microfone do aparelho. Se precisar segurar o botão para falar, mantenha-o pressionado durante o áudio.",
-        "Toque em Reproduzir uma vez. Se precisar de tempo, escolha “Só um segundo”. Ao final, você pode agradecer."
+        "Toque na frase uma vez para ouvir a resposta. Se precisar de tempo, escolha “Só um segundo”. Ao final, você pode agradecer."
       ],
       "more": "Ver as 9 frases",
       "faq": "Dúvidas sobre os áudios",
@@ -723,14 +723,14 @@
         "daijobu": "Nggak usah, makasih."
       },
       "title": "Suara Pria untuk Menjawab Kurir dan Bel Rumah | VoiceGuard",
-      "description": "Putar “Tolong taruh di depan pintu, ya.” dari ponsel saat paket tiba. Pilih 9 kalimat bahasa Indonesia dan 3 suara pria. Gratis tanpa mengunduh aplikasi.",
+      "description": "Putar balasan seperti “Tolong taruh di depan pintu, ya.” saat kurir tiba. Pilih 9 kalimat dan 3 suara pria dari ponsel, gratis tanpa mengunduh aplikasi.",
       "head": "Saat kurir memanggil “Paket!”",
-      "intro": "Kalau kurir masih di pagar, putar “Siapa, ya?” untuk memastikan siapa yang datang. Setelah kurir sampai di teras, Anda bisa memutar permintaan agar paket ditaruh di depan pintu.",
+      "intro": "Kalau kurir masih di pagar atau lobi, putar “Siapa, ya?” untuk mengetahui siapa yang datang. Setelah lokasinya jelas, pilih balasan untuk meminta paket ditaruh di depan pintu.",
       "how": "Cara memutar balasan dari ponsel",
       "steps": [
         "Pilih suara A, B, atau C. Coba satu kalimat dan pastikan suaranya keluar dari pengeras suara ponsel.",
         "Jika memakai interkom, jawab panggilannya lalu dekatkan pengeras suara ponsel ke mikrofon interkom di dalam rumah.",
-        "Baca kalimatnya, lalu ketuk Putar sekali. Gunakan “Sebentar, ya.” jika Anda perlu waktu atau “Terima kasih.” setelah paket diletakkan."
+        "Ketuk kalimat untuk memutar suaranya. Gunakan “Sebentar, ya.” jika Anda perlu waktu atau “Terima kasih.” setelah paket diletakkan."
       ],
       "more": "Lihat 9 kalimat",
       "faq": "Pertanyaan tentang suara balasan",
@@ -799,15 +799,15 @@
         "kekkou": "না, ধন্যবাদ।",
         "daijobu": "না, লাগবে না।"
       },
-      "title": "দরজার বেলে পুরুষের কণ্ঠে উত্তর দিন | VoiceGuard",
-      "description": "ডেলিভারি এলে ফোন থেকে শোনান “দরজার সামনে রেখে দিন, দয়া করে।” বাংলায় ৯টি উত্তর ও ৩টি পুরুষকণ্ঠ বেছে নিতে পারেন। বিনা খরচে, অ্যাপ ইনস্টল ছাড়াই।",
-      "head": "ডেলিভারি এলে কী বলবেন?",
-      "intro": "নিচের গেট থেকে ইন্টারকমে কল এলে আগে “কে ওখানে?” শোনাতে পারেন। ডেলিভারি কর্মী ফ্ল্যাটের দরজায় পৌঁছালে তবেই দরজার সামনে রাখার অনুরোধ করুন। এতে কোথায় রাখতে হবে তা বোঝা সহজ হয়।",
+      "title": "ডোরবেল বা ইন্টারকমে পুরুষের কণ্ঠে উত্তর | VoiceGuard",
+      "description": "ডেলিভারি বা দর্শনার্থী এলে ফোন থেকে বাংলা পুরুষ কণ্ঠে উত্তর দিন। ৯টি ছোট বাক্য ও ৩টি কণ্ঠ বেছে নিন। বিনামূল্যে, অ্যাপ ইনস্টল ছাড়াই।",
+      "head": "ডেলিভারি এলে ইন্টারকমে কী বলবেন?",
+      "intro": "নিচের গেট থেকে ইন্টারকমে কল এলে আগে জিজ্ঞেস করুন কে এসেছেন। ডেলিভারি কর্মী ফ্ল্যাটের দরজায় পৌঁছালে তবেই দরজার সামনে রেখে যাওয়ার অনুরোধ করুন। গেট, নিরাপত্তা ডেস্ক আর ফ্ল্যাটের দরজা—কোনটি বোঝাচ্ছেন তা পরিষ্কার রাখুন।",
       "how": "ইন্টারকমে ফোনের অডিও শোনানোর উপায়",
       "steps": [
         "A, B বা C থেকে একটি কণ্ঠ বেছে নিন। আগে একবার শুনে দেখুন ফোনের স্পিকার থেকে আওয়াজ আসছে কি না।",
         "ইন্টারকমের কল ধরুন। ফোনের স্পিকারটি ঘরের ভেতরের ইন্টারকমের মাইকের কাছে রাখুন।",
-        "কথাটি পড়ে একবার “চালান” চাপুন। সময় লাগলে “একটু দাঁড়ান।” আর জিনিসটি রেখে গেলে “ধন্যবাদ।” শোনাতে পারেন।"
+        "কথাটি শুনতে সেটিতে একবার ট্যাপ করুন। সময় লাগলে “একটু দাঁড়ান।” আর জিনিসটি রেখে গেলে “ধন্যবাদ।” শোনাতে পারেন।"
       ],
       "more": "৯টি উত্তর দেখুন",
       "faq": "সাধারণ প্রশ্ন",
@@ -876,15 +876,15 @@
         "kekkou": "Нет, спасибо.",
         "daijobu": "Всё в порядке, спасибо."
       },
-      "title": "Мужской голос для ответа по домофону | VoiceGuard",
-      "description": "Включите фразу «Оставьте у двери, пожалуйста» на телефоне, когда звонит курьер. Девять готовых реплик на русском и три мужских голоса. Бесплатно, без установки.",
-      "head": "Что ответить курьеру по домофону",
-      "intro": "Если звонят от подъезда, начните с фразы «Кто там?». Просьбу оставить заказ у двери лучше включить, когда курьер уже поднялся на ваш этаж. Так он поймёт, о какой двери вы говорите.",
+      "title": "Мужской голос для домофона и ответа курьеру | VoiceGuard",
+      "description": "Бесплатно включите мужской голос на телефоне, чтобы ответить по домофону или попросить курьера оставить заказ у двери. 9 русских фраз, 3 голоса, без установки приложения.",
+      "head": "Что сказать курьеру по домофону",
+      "intro": "Сначала уточните, кто звонит и где находится курьер: у входа в подъезд или уже у двери вашей квартиры. После этого выберите короткий ответ и включите его с телефона рядом с микрофоном домофона.",
       "how": "Как передать ответ через домофон",
       "steps": [
         "Выберите голос A, B или C. Заранее послушайте реплику и убедитесь, что звук идёт из динамика телефона.",
         "Ответьте на вызов. Поднесите динамик к микрофону трубки домофона. Если для разговора нужно держать кнопку, не отпускайте её до конца фразы.",
-        "Нажмите «Слушать». Чтобы попросить немного подождать, выберите «Секундочку». После доставки можно включить «Спасибо»."
+        "Нажмите на фразу, чтобы её прослушать. Чтобы попросить немного подождать, выберите «Секундочку». После доставки можно включить «Спасибо»."
       ],
       "more": "Все 9 реплик",
       "faq": "Вопросы об ответах по домофону",
@@ -1001,7 +1001,7 @@
     "ko": {
       "slug": "ko-intercom-delivery",
       "title": "택배·배달이 왔을 때 인터폰으로 답하는 법 | VoiceGuard",
-      "desc": "공동현관 호출과 집 앞 초인종을 구분해 “누구세요?”, “문 앞에 놔 주세요.”를 골라 보세요. 월패드에 휴대폰 음성을 들려주는 방법과 소리 점검 순서도 안내합니다.",
+      "desc": "공동현관 호출과 집 앞 초인종을 구분해 ‘누구세요?’, ‘문 앞에 놔 주세요.’를 골라 보세요. 월패드에 휴대폰 음성을 들려주는 방법과 소리 점검 순서도 안내합니다.",
       "h1": "택배나 배달이 왔을 때 인터폰으로 어떻게 답할까요?",
       "deck": "같은 초인종 소리라도 기사님이 공동현관에 계신지 집 앞에 계신지에 따라 대답이 달라져요. 먼저 위치를 확인하고 상황에 맞는 문구를 골라 보세요.",
       "label": "택배·배달 가이드",
@@ -1042,13 +1042,13 @@
         ],
         [
           "한 문장을 들려준 뒤 기다리세요",
-          "재생을 한 번만 누르세요. 누르고 말하는 방식이라면 버튼을 놓고 상대방의 대답을 들어 보세요."
+          "문구를 한 번만 누르세요. 누르고 말하는 방식이라면 통화 버튼을 놓고 대답을 들어 보세요."
         ]
       ],
       "b3": "“문 앞에 놔 주세요”와 “벨 누르지 마세요”의 차이",
       "note": "첫 문장은 물건을 둘 위치를 알려 줘요. 벨이나 노크를 원하지 않는다면 기사님이 도착하기 전에 주문 앱의 요청 사항에 “문 앞에 두고 벨은 누르지 말아 주세요”처럼 따로 적어 두세요. 이 내용은 주문 메모 예시이며 녹음된 문구에는 포함되지 않아요.",
       "b4": "한국어로 읽고 다른 언어로 대답하기",
-      "mixed": "일본에서 한국어 화면을 쓰는 경우, 화면 오른쪽 위 언어는 한국어로 두고 재생 언어에서 日本語를 선택하세요. 큰 글씨에 실제 일본어 문장이, 아래에는 한국어 뜻이 나옵니다. 문구를 바꾸는 것만으로는 소리가 나지 않아요.",
+      "mixed": "일본에서 한국어 화면을 쓰려면 지구본 메뉴에서 표시 언어는 한국어로 두고 재생 언어를 日本語로 설정하세요. 한국어 뜻을 확인한 뒤 문구를 누르면 일본어로 재생돼요.",
       "tryMix": "한국어 화면과 일본어 음성으로 열기",
       "faq": "자주 묻는 질문",
       "questions": [
@@ -1067,7 +1067,8 @@
       ],
       "date": "수정일",
       "by": "VoiceGuard",
-      "mix": "ja"
+      "mix": "ja",
+      "updated": "2026-12-15"
     }
   },
   "date": "2026-12-14",

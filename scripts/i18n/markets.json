@@ -1,0 +1,1074 @@
+{
+  "ko": {
+    "allow": "허용",
+    "deny": "허용하지 않음",
+    "on": "켜짐",
+    "off": "꺼짐",
+    "analytics": "선택적 분석",
+    "notice": "방문, 첫 재생, 링크 클릭을 집계하기 위해 Google Analytics 쿠키를 허용하시겠어요? 선택은 이 기기에 저장되며 여기서 언제든 바꿀 수 있습니다.",
+    "related": "관련 글",
+    "tryLine": "이 문구 재생하기",
+    "back": "음성 재생 화면 열기",
+    "articles": [
+      {
+        "slug": "ko-unknown-visitor-intercom-safety",
+        "title": "낯선 방문자가 초인종을 눌렀을 때 인터폰으로 대응하는 법",
+        "desc": "모르는 방문자를 바로 맞이하지 않고 인터폰 화면과 짧은 문장으로 확인하는 순서, 혼자 있을 때 지켜야 할 안전 수칙을 한국어로 정리했습니다.",
+        "h1": "낯선 사람이 초인종을 눌렀을 때 안전하게 확인하는 방법",
+        "deck": "방문자를 확인하는 짧은 질문부터 시작하고, 확신이 서지 않으면 문을 열지 마세요. 음성 재생은 보조 수단으로만 사용하고 주변의 도움을 함께 활용하세요.",
+        "label": "방문자 확인 가이드",
+        "sections": [
+          [
+            "문을 열기 전에 화면과 목적부터 확인하세요",
+            "초인종이 울리면 현관문이나 공동현관을 바로 열기보다 인터폰 화면과 방문 목적을 먼저 확인하세요. 택배나 관리사무소 방문처럼 예상했던 일정인지 주문 알림과 함께 비교하면 판단하기 쉽습니다.",
+            "화면이 없거나 잘 보이지 않는다면 ‘누구세요?’라고 짧게 묻고 답을 기다리세요. 이름, 호수, 가족 구성처럼 불필요한 개인정보를 먼저 말할 필요는 없습니다."
+          ],
+          [
+            "짧고 차분한 문장으로 대화하세요",
+            "누구인지 확인하는 동안에는 ‘잠시만요.’처럼 시간을 요청할 수 있습니다. 낯선 방문자와 대화를 길게 이어가기보다 필요한 내용만 듣고, 방문 목적이 분명하지 않으면 ‘아뇨, 됐습니다.’라고 마무리하세요.",
+            "상대방을 자극하는 말이나 거친 표현은 피하고, 문을 열지 않은 상태에서 차분하게 응답하세요. VoiceGuard의 음성은 미리 준비한 짧은 문장을 재생하는 보조 도구이지, 방문자를 막거나 안전을 보장하는 장치는 아닙니다."
+          ],
+          [
+            "혼자 판단하기 어려우면 주변에 알리세요",
+            "반복해서 초인종을 누르거나 문을 열라고 재촉하는 등 불안한 상황이라면 문을 열지 말고 가족, 관리사무소, 경비실 등 믿을 수 있는 사람에게 알리세요. 즉각적인 위험이 느껴지면 현지 긴급 신고 번호에 연락하세요.",
+            "가능하면 인터폰 통화 기록이나 방문 시간을 메모해 두고, 현관 가까이에서 큰 소리로 상황을 설명하지 마세요. 건물의 방문자 확인 절차와 비상 연락처를 평소에 알아 두면 당황했을 때 도움이 됩니다."
+          ],
+          [
+            "음성 재생은 실제 상황에 맞게 사용하세요",
+            "‘누구세요?’는 확인이 필요할 때, ‘잠시만요.’는 시간을 벌 때, ‘괜찮아요.’는 대화를 마칠 때 사용할 수 있습니다. 문구를 한 번 재생한 뒤 상대방의 반응을 확인하고, 같은 말을 반복해 상황을 키우지 않도록 하세요.",
+            "방문자가 택배 기사님이라면 배송 앱의 주문 정보와 보관 위치를 확인하세요. 모르는 사람에게 집 안에 사람이 있는지, 언제 돌아오는지 알려 주는 문장은 사용하지 않는 것이 좋습니다."
+          ]
+        ],
+        "replies": [
+          [
+            "dotira",
+            "방문자의 신원이나 방문 목적을 먼저 물어볼 때"
+          ],
+          [
+            "shoushou",
+            "화면과 주문 정보를 확인할 시간을 요청할 때"
+          ],
+          [
+            "kekkou",
+            "필요하지 않은 방문을 정중하게 거절할 때"
+          ],
+          [
+            "daijobu",
+            "대화를 더 이어가지 않고 마무리할 때"
+          ]
+        ]
+      },
+      {
+        "slug": "ko-wallpad-intercom-speaker-check",
+        "title": "월패드 인터폰에 휴대폰 소리가 작게 들릴 때 확인하는 방법",
+        "desc": "월패드 인터폰에 휴대폰 소리가 작거나 울려서 들릴 때 확인할 순서를 정리했습니다. 스피커 출력, 통화 버튼, 마이크 위치를 차례로 점검해 보세요.",
+        "h1": "월패드 인터폰에 휴대폰 소리가 작게 들릴 때 점검하는 법",
+        "deck": "소리가 들리지 않는다고 바로 음량만 높이지 마세요. 휴대폰 출력과 월패드 마이크 위치를 한 단계씩 확인하면 짧은 문장을 더 또렷하게 전달할 수 있습니다.",
+        "label": "월패드 소리 점검 가이드",
+        "sections": [
+          [
+            "재생 전에 휴대폰 출력부터 확인하세요",
+            "브라우저에서 문구를 재생하기 전에 휴대폰 미디어 음량을 확인하고, 무선 이어폰이나 차량 오디오가 연결되어 있지 않은지 살펴보세요. 휴대폰 스피커에서 소리가 나는지 짧은 ‘네?’로 먼저 시험하면 원인을 좁히기 쉽습니다.",
+            "브라우저의 음소거 상태나 절전 모드 때문에 재생이 막힐 수도 있어요. 재생 버튼을 한 번 누른 뒤에도 소리가 없으면 페이지를 다시 열고, 다른 앱의 통화나 음악 재생이 끝났는지 확인하세요."
+          ],
+          [
+            "통화 버튼과 마이크 위치를 맞추세요",
+            "월패드에서 통화를 시작한 뒤 평소 말을 하는 위치를 찾아 휴대폰 스피커를 그쪽으로 향하게 하세요. 통화 버튼을 누르고 말하는 방식이라면 음성이 끝날 때까지 버튼을 유지해야 할 수 있습니다.",
+            "휴대폰을 마이크에 너무 밀착하면 소리가 찢어질 수 있으므로 처음에는 조금 떨어진 중간 거리에서 시작하세요. 벽이나 케이스에 가려진 스피커 구멍이 없는지도 확인해 주세요."
+          ],
+          [
+            "울림이나 잡음이 생기면 음량을 낮추세요",
+            "소리가 갈라지거나 울리면 음량을 한두 단계 낮추고 휴대폰과 월패드 사이의 거리를 조금 벌려 보세요. 인터폰의 핸즈프리 볼륨을 조절할 수 있다면 한 번에 크게 바꾸지 말고 작은 단계로 테스트하세요.",
+            "문장을 길게 이어서 재생하기보다 한 문장씩 들려주는 편이 알아듣기 쉽습니다. ‘잠시만요.’처럼 짧은 문장으로 먼저 시험한 뒤, 문제가 없으면 배송 안내나 감사 인사를 재생하세요."
+          ],
+          [
+            "시험 후 실제 호출에 사용하세요",
+            "가능하면 가족이나 지인에게 짧게 시험해 달라고 부탁해 적당한 거리와 음량을 확인하세요. 공동현관 호출 중에는 상대방의 말을 놓치지 않도록 문구를 재생한 뒤 잠시 기다립니다.",
+            "건물마다 월패드의 통화 방식과 마이크 위치가 다릅니다. 소리가 계속 나지 않으면 기기 고장으로 단정하지 말고 관리사무소나 제조사 안내를 확인하세요. VoiceGuard는 인터폰을 제어하지 않고 휴대폰 스피커로 문장만 재생합니다."
+          ]
+        ],
+        "replies": [
+          [
+            "hai",
+            "휴대폰 스피커와 월패드 마이크를 처음 시험할 때"
+          ],
+          [
+            "shoushou",
+            "음량과 거리를 조절하는 동안 상대방에게 잠시 기다려 달라고 할 때"
+          ],
+          [
+            "arigatou",
+            "짧은 시험이나 배송 안내를 마친 뒤"
+          ],
+          [
+            "daijobu",
+            "소리 확인을 마치고 대화를 끝낼 때"
+          ]
+        ]
+      }
+    ]
+  },
+  "zh-Hans": {
+    "allow": "允许统计",
+    "deny": "关闭统计",
+    "on": "统计已开启",
+    "off": "统计已关闭",
+    "analytics": "可选的使用情况分析",
+    "notice": "是否允许使用 Google Analytics Cookie 统计访问、首次播放和链接点击？您的选择会保存在此设备上，随时可在此更改。",
+    "related": "相关文章",
+    "tryLine": "显示这句回复",
+    "back": "打开语音播放页面",
+    "articles": [
+      {
+        "slug": "zh-hans-delivery-door-phrase",
+        "title": "外卖放门口怎么说？先分清楼下和家门口 | VoiceGuard",
+        "desc": "外卖或快递到达时，了解“放门口”具体指哪里，准备适合门铃对讲的简短普通话表达，减少骑手和住户之间的误会。",
+        "h1": "外卖放门口怎么说？先分清楼下和家门口",
+        "deck": "“放门口”在单元楼里可能指小区入口、单元门、楼层走廊，也可能指家门口。先确认骑手所在位置，再给出清楚的放置指示。",
+        "label": "外卖沟通指南",
+        "sections": [
+          [
+            "先问清楚是谁在按门铃",
+            "听到门铃但还不知道来访者是谁时，可以说“请问哪位？”。这句话适合外卖员、快递员或已经约好的访客，先让对方说明身份和来意。",
+            "确认前不要在对讲机里透露门牌号、门禁密码或独居情况。VoiceGuard只会播放你选择的固定语音，不负责核验对方身份。"
+          ],
+          [
+            "分清楼下门禁和家门口",
+            "在公寓或小区里，“门口”可能是楼下单元门，也可能是你家所在楼层的入户门。可以先问对方是在小区门口、单元门，还是已经到达家门口。",
+            "如果骑手还在楼下，应以外卖平台的备注和小区规定为准；只有对方已经到达约定位置时，才适合说“麻烦放在门口就好”。"
+          ],
+          [
+            "需要几秒钟时先说请稍等",
+            "需要查看订单、确认位置或结束手上的事情时，可以播放“请稍等一下”。这句话只表示暂时等待，不代表你一定会开门或允许对方进入。",
+            "如果你不确定来访者身份，先保持门锁关闭，再通过正规渠道确认订单。不要为了让对方进入而在公开备注中写入门禁密码。"
+          ],
+          [
+            "播放前先做一次短测试",
+            "选择A、B或C中的一种男声，先播放“喂？”测试手机扬声器。使用门禁对讲机时，把手机扬声器靠近对讲机的麦克风；如果需要按住通话键，播放时不要松开。",
+            "蓝牙耳机可能会把声音送到耳机而不是手机外放。网页只能播放声音，不能自动接听门铃、打开门锁或向骑手发送消息。"
+          ]
+        ],
+        "replies": [
+          [
+            "dotira",
+            "在给出放置指示前，先询问来访者是谁。"
+          ],
+          [
+            "okidoki",
+            "确认骑手已到达约定位置后，请对方把外卖放在门口。"
+          ],
+          [
+            "shoushou",
+            "需要查看订单或确认位置时，请对方短暂等待。"
+          ]
+        ]
+      },
+      {
+        "slug": "zh-hans-apartment-intercom",
+        "title": "小区门禁对讲机怎么回复？4步确认来访者 | VoiceGuard",
+        "desc": "用简短普通话回复小区门禁或室内对讲机：先问来访者，再确认外卖位置，需要时请对方稍等，最后用合适的语音结束对话。",
+        "h1": "小区门禁对讲机怎么回复？",
+        "deck": "门禁对讲机的重点不是说得多，而是先确认谁在呼叫、对方在哪里，再决定是否继续沟通。短句更容易听清，也不必透露多余的个人信息。",
+        "label": "门禁对讲机回复",
+        "sections": [
+          [
+            "第一句先确认来访者",
+            "按下通话键后，可以用“请问哪位？”让对方先说明身份。如果对方是外卖员或快递员，再询问他是在小区入口、单元门还是家门口。",
+            "不要只听到“送餐的”就直接开门。订单信息、平台通知和小区门禁流程应相互核对，网页语音不能替代这些确认。"
+          ],
+          [
+            "用一句话争取确认时间",
+            "正在找订单、查看猫眼或确认家人是否下单时，可以说“请稍等一下”。语句短，适合通过门禁扬声器播放，也能让对方知道你还在处理。",
+            "如果对方催促或要求提供密码，不要在对讲机里说出敏感信息。你可以结束通话，再通过外卖平台或快递官方渠道核实。"
+          ],
+          [
+            "确认地点后再选择放置表达",
+            "当骑手已经到达允许放置的位置，可以使用“麻烦放在门口就好”。如果对方仍在楼下，这句话可能产生歧义，应先把具体地点写进订单备注或直接说明。",
+            "“门口”不等于“公共区域都安全”。请根据小区规定、天气、保管时间和订单的配送选项，决定是否适合无人交接。"
+          ],
+          [
+            "听不清或不确定时，先停止播放",
+            "先用短句“喂？”测试音量，再根据对方回答选择下一句。手机音量、对讲机麦克风位置和环境噪声都可能影响听感。",
+            "VoiceGuard不会自动接起电话、控制门锁或判断来访者是否可信。任何听不清、对不上订单或让你感到不安的情况，都可以不继续开门，并改用官方联系方式确认。"
+          ]
+        ],
+        "replies": [
+          [
+            "hai",
+            "先用简短问候确认对讲机已经接通。"
+          ],
+          [
+            "dotira",
+            "询问来访者身份和来意，不先透露个人信息。"
+          ],
+          [
+            "shoushou",
+            "在核对订单或查看门外情况时，请对方等待片刻。"
+          ],
+          [
+            "arigatou",
+            "确认对方完成放置后，用一句谢谢结束沟通。"
+          ],
+          [
+            "daijobu",
+            "不需要对方提供额外帮助时，礼貌地表示暂时不必麻烦。"
+          ]
+        ]
+      }
+    ]
+  },
+  "hi": {
+    "allow": "आँकड़ों की अनुमति दें",
+    "deny": "आँकड़े बंद करें",
+    "on": "आँकड़े चालू हैं",
+    "off": "आँकड़े बंद हैं",
+    "analytics": "वैकल्पिक आँकड़े",
+    "notice": "क्या Google Analytics को विज़िट, पहली बार चलाने और लिंक पर क्लिक मापने की अनुमति दें? आपकी पसंद इसी डिवाइस पर सेव रहेगी। आप इसे कभी भी यहाँ बदल सकते हैं।",
+    "related": "संबंधित लेख",
+    "tryLine": "यह वाक्य दिखाएँ",
+    "back": "वॉइस प्लेयर खोलें",
+    "articles": [
+      {
+        "slug": "hi-apartment-intercom-delivery",
+        "title": "अपार्टमेंट इंटरकॉम पर डिलीवरी वाले को क्या कहें? | VoiceGuard",
+        "desc": "गेट, लॉबी और फ्लैट के दरवाज़े का फर्क समझकर डिलीवरी निर्देश दें। हिंदी में छोटे जवाब—कौन है, एक सेकंड और दरवाज़े के बाहर रख दीजिए।",
+        "h1": "अपार्टमेंट इंटरकॉम पर डिलीवरी वाले को क्या कहें?",
+        "deck": "भारतीय अपार्टमेंट या गेटेड सोसाइटी में डिलीवरी एजेंट पहले मुख्य गेट, फिर लॉबी और कभी-कभी फ्लैट के दरवाज़े तक आता है। पहले जगह स्पष्ट करें, फिर छोटा जवाब चलाएँ।",
+        "label": "अपार्टमेंट डिलीवरी गाइड",
+        "sections": [
+          [
+            "पहले पूछें कि कौन बुला रहा है",
+            "इंटरकॉम बजने पर “कौन है?” एक सरल शुरुआत है। डिलीवरी, सिक्योरिटी या किसी परिचित से बात हो, पहले सामने वाले की पहचान और आने का कारण सुनें।",
+            "बिना ज़रूरत अपना फ्लैट नंबर, प्रवेश कोड या यह जानकारी न दें कि घर में कौन है। VoiceGuard केवल तय आवाज़ चलाता है; पहचान की पुष्टि आपको या सोसाइटी के नियमों के अनुसार करनी है।"
+          ],
+          [
+            "गेट, लॉबी और फ्लैट का दरवाज़ा अलग होते हैं",
+            "डिलीवरी एजेंट मुख्य गेट पर हो सकता है, जबकि “दरवाज़े के बाहर” सुनकर वह वहीं पार्सल रख दे। पूछें कि वह गेट, लॉबी या आपके फ्लैट के पास है।",
+            "गेट पर छोड़ना हो तो ऑर्डर की डिलीवरी नोट में “सिक्योरिटी गेट” या “गार्ड रूम” लिखें। फ्लैट तक डिलीवरी की अनुमति हो तभी “दरवाज़े के बाहर रख दीजिए” चलाएँ।"
+          ],
+          [
+            "कुछ सेकंड चाहिए तो साफ कहें",
+            "डिलीवरी ऐप में पता या OTP देखना हो, तो “एक सेकंड” कहकर समय लें। यह छोटा जवाब दरवाज़ा खोलने का वादा नहीं करता।",
+            "OTP या भुगतान का कोड इंटरकॉम पर न बोलें; केवल आधिकारिक ऐप में साझा करें। जल्दी में भी पहले ऑर्डर और व्यक्ति की पुष्टि करें।"
+          ],
+          [
+            "स्पीकर और इंटरकॉम का छोटा परीक्षण",
+            "A, B या C आवाज़ चुनकर पहले अपने किसी भरोसेमंद व्यक्ति के साथ परीक्षण करें। फोन का ऑडियो स्पीकर से निकले, ब्लूटूथ इयरफोन में नहीं।",
+            "इंटरकॉम का talk button हो तो आवाज़ चलते समय दबाए रखें और फोन स्पीकर को माइक्रोफ़ोन के पास रखें। साइट कॉल अपने आप नहीं उठाती, ताला नहीं खोलती और डिलीवरी की पुष्टि नहीं करती।"
+          ]
+        ],
+        "replies": [
+          [
+            "dotira",
+            "पहले पहचान पूछने के लिए।"
+          ],
+          [
+            "shoushou",
+            "ऑर्डर या प्रवेश विवरण जाँचने के लिए कुछ पल माँगना।"
+          ],
+          [
+            "okidoki",
+            "एजेंट सही स्थान पर पहुँचने की पुष्टि के बाद दरवाज़े के बाहर रखने को कहना।"
+          ],
+          [
+            "arigatou",
+            "डिलीवरी तय होने के बाद धन्यवाद देना।"
+          ]
+        ]
+      },
+      {
+        "slug": "hi-hindi-delivery-instructions",
+        "title": "हिंदी में डिलीवरी निर्देश कैसे लिखें: गेट या फ्लैट का दरवाज़ा? | VoiceGuard",
+        "desc": "ऑर्डर की डिलीवरी नोट में गेट, सिक्योरिटी डेस्क या फ्लैट का सही स्थान लिखें। इंटरकॉम बजने पर इस्तेमाल करने के लिए छोटे हिंदी जवाब भी देखें।",
+        "h1": "हिंदी में डिलीवरी निर्देश कैसे लिखें?",
+        "deck": "“दरवाज़े पर रख दें” हर अपार्टमेंट में एक ही जगह नहीं बताता। गेटेड सोसाइटी में गेट, सिक्योरिटी डेस्क, ब्लॉक और फ्लैट का दरवाज़ा अलग-अलग लिखें, फिर इंटरकॉम पर वही स्थान संक्षेप में दोहराएँ।",
+        "label": "डिलीवरी निर्देश",
+        "sections": [
+          [
+            "स्थान का नाम साफ लिखें",
+            "मुख्य गेट के लिए लिखें: “कृपया पार्सल सिक्योरिटी गेट के डेस्क पर दें।” फ्लैट तक डिलीवरी चाहिए तो ब्लॉक और फ्लैट के साथ लिखें: “ब्लॉक B, फ्लैट 1204 के दरवाज़े पर रखें।”",
+            "डिलीवरी नोट में उतनी ही जानकारी दें जितनी एजेंट को रास्ता समझने के लिए जरूरी है। प्रवेश कोड, OTP या घर के खाली होने की जानकारी खुले निर्देश में न लिखें।"
+          ],
+          [
+            "गेट पर डिलीवरी और फ्लैट तक डिलीवरी",
+            "कई सोसाइटी में डिलीवरी एजेंट को गेट या रिसेप्शन तक ही आने दिया जाता है। ऑर्डर भेजने से पहले अपनी सोसाइटी का नियम और ऐप में उपलब्ध डिलीवरी विकल्प देखें।",
+            "अगर गार्ड ने एजेंट को ऊपर भेजने की अनुमति नहीं दी, तो इंटरकॉम पर “दरवाज़े के बाहर रख दीजिए” चलाने से भ्रम होगा। उस स्थिति में गेट या सिक्योरिटी डेस्क का स्थान बताएं और खुद तभी जाएँ जब यह आपके लिए सुरक्षित और सुविधाजनक हो।"
+          ],
+          [
+            "इंटरकॉम पर छोटे और विनम्र जवाब",
+            "पहले “कौन है?” पूछें। सही जगह और ऑर्डर की पुष्टि होने के बाद “दरवाज़े के बाहर रख दीजिए, प्लीज़।” कह सकते हैं। सामान रखे जाने की पुष्टि पर “शुक्रिया।” पर्याप्त है।",
+            "जवाब छोटा रखने से इंटरकॉम का शोर और नेटवर्क की देरी कम परेशान करती है। VoiceGuard की रिकॉर्ड की हुई पंक्ति को अपनी डिलीवरी नोट का विकल्प न समझें; नोट और सोसाइटी की प्रक्रिया अलग से लागू रहती है।"
+          ],
+          [
+            "OTP और प्रवेश सुरक्षा",
+            "OTP, UPI PIN, भुगतान कोड या दरवाज़े का पासकोड इंटरकॉम पर न बोलें। भुगतान या पहचान की पुष्टि केवल आधिकारिक डिलीवरी ऐप या सुरक्षित चैनल में करें।",
+            "VoiceGuard आवाज़ चलाने वाला ब्राउज़र पेज है। यह सामने वाले की पहचान सत्यापित नहीं करता, गेट नहीं खोलता और अपने आप कॉल का जवाब नहीं देता। संदेह हो तो ऑर्डर ऐप में दिए आधिकारिक संपर्क से जाँच करें।"
+          ]
+        ],
+        "replies": [
+          [
+            "dotira",
+            "गेट या इंटरकॉम से पहचान पूछने के लिए।"
+          ],
+          [
+            "okidoki",
+            "सही स्थान की पुष्टि के बाद फ्लैट के दरवाज़े पर रखने को कहना।"
+          ],
+          [
+            "arigatou",
+            "डिलीवरी निर्देश मानने के बाद धन्यवाद देना।"
+          ],
+          [
+            "daijobu",
+            "जब सामने वाला अतिरिक्त सहायता की पेशकश करे और उसकी जरूरत न हो।"
+          ]
+        ]
+      }
+    ]
+  },
+  "es": {
+    "allow": "Permitir analítica",
+    "deny": "Desactivar analítica",
+    "on": "Analítica activada.",
+    "off": "Analítica desactivada.",
+    "analytics": "Análisis opcional",
+    "notice": "¿Permites cookies de Google Analytics para medir visitas, primeras reproducciones y clics en enlaces? Tu elección se guarda en este dispositivo y puedes cambiarla aquí cuando quieras.",
+    "related": "Guías relacionadas",
+    "tryLine": "Probar esta frase",
+    "back": "Abrir el reproductor de voz",
+    "articles": [
+      {
+        "slug": "es-entrega-portero-automatico",
+        "title": "Cómo responder al repartidor por el portero automático | VoiceGuard",
+        "desc": "Aprende a distinguir el portal, la portería y la puerta de tu vivienda. Encuentra frases breves para orientar una entrega en España o México sin confusiones.",
+        "h1": "Cómo responder al repartidor por el portero automático",
+        "deck": "En España se habla de portero automático o telefonillo; en México es habitual decir interfón. En ambos casos, una pregunta y una indicación concreta ayudan a que la entrega llegue al punto correcto.",
+        "label": "Entregas y portero automático",
+        "sections": [
+          [
+            "Distingue el portal, la portería y tu puerta",
+            "En un edificio de Madrid, el portal o la portería puede ser la entrada común, mientras que tu vivienda está en otra planta. En un condominio de Ciudad de México, el interfón puede comunicar con la caseta, el acceso del edificio o tu departamento.",
+            "Antes de responder, comprueba qué lugar admite tu pedido: recepción, conserjería, un punto de recogida o la puerta de tu vivienda. No des por hecho que el repartidor puede entrar o subir; sigue las normas del edificio."
+          ],
+          [
+            "Usa una frase corta y concreta",
+            "Si todavía no sabes quién llama, reproduce «¿Quién es?». Cuando hayas confirmado que es la entrega esperada, puedes decir «¿Lo puede dejar en la puerta, por favor?». Para verificar el número de pedido o abrir la aplicación de seguimiento, usa «Un segundo, por favor.»",
+            "Si la entrega debe quedar en recepción, escríbelo también en las instrucciones del pedido. Una respuesta de voz no cambia la dirección, no autoriza el acceso al edificio y no sustituye la confirmación del repartidor."
+          ],
+          [
+            "Si no reconoces el pedido o no estarás en casa",
+            "No tienes que abrir ni compartir datos personales por una llamada inesperada. Revisa el seguimiento desde la aplicación o el correo de la tienda y, si hace falta, elige una oficina, un punto de recogida o una nueva franja de entrega.",
+            "En México, las recomendaciones oficiales aconsejan verificar que el pedido proceda de una empresa conocida antes de abrir. En España, servicios como Correos permiten consultar el envío y modificar la modalidad cuando no puedes recibirlo en casa."
+          ],
+          [
+            "Prueba el audio antes de que llegue el paquete",
+            "Selecciona la voz A, B o C y reproduce «¿Sí?» cerca del micrófono del portero. Comprueba el volumen multimedia y desconecta unos auriculares Bluetooth si el sonido está saliendo por otro dispositivo.",
+            "El teléfono solo reproduce una grabación cuando pulsas el botón. No contesta automáticamente, no identifica a la persona y no abre ninguna cerradura."
+          ]
+        ],
+        "replies": [
+          [
+            "dotira",
+            "Preguntar quién está llamando antes de dar instrucciones."
+          ],
+          [
+            "okidoki",
+            "Pedir que dejen el paquete en la puerta cuando el lugar ya esté confirmado."
+          ],
+          [
+            "shoushou",
+            "Ganar unos segundos para revisar el pedido o la dirección."
+          ],
+          [
+            "arigatou",
+            "Dar las gracias después de confirmar el punto de entrega."
+          ]
+        ]
+      },
+      {
+        "slug": "es-responder-cuando-llaman-puerta",
+        "title": "Qué decir cuando llaman a la puerta: respuestas breves en español | VoiceGuard",
+        "desc": "Descubre qué decir cuando llaman al timbre, al telefonillo o al interfón. Responde, gana tiempo o rechaza una visita con frases cortas en español.",
+        "h1": "Qué decir cuando llaman a la puerta",
+        "deck": "Una respuesta neutral te permite identificar la situación sin explicar tu rutina. Elige una frase, escúchala por el altavoz del móvil y abre solo si tú decides hacerlo.",
+        "label": "Respuestas para el timbre",
+        "sections": [
+          [
+            "Empieza con una pregunta neutral",
+            "«¿Sí?» o «¿Hola?» funcionan como saludo cuando esperabas a alguien. Si todavía no sabes quién llama, «¿Quién es?» pide una identificación sin revelar si estás solo o cuál es tu rutina.",
+            "En España puedes oír «¿Quién llama?» o «¿Quién es?». En México, «¿Quién es?» también es una forma clara y habitual de empezar una conversación por el interfón."
+          ],
+          [
+            "Gana tiempo sin abrir la puerta",
+            "«Un segundo, por favor» sirve para consultar el seguimiento de un pedido, avisar a otra persona o mirar por la mirilla o la cámara antes de continuar.",
+            "No necesitas prometer que vas a abrir. Si la llamada no coincide con una visita o una entrega que esperabas, termina la conversación y verifica la información por un canal oficial."
+          ],
+          [
+            "Rechaza una visita u oferta con educación",
+            "«No, gracias» es suficiente para rechazar una oferta que no te interesa. «Estoy bien, gracias» puede cerrar una conversación cuando alguien pregunta si necesitas ayuda.",
+            "No compartas tu nombre completo, horarios, códigos de acceso ni datos del pedido con alguien que no puedas verificar. Si la situación te preocupa, pide ayuda a la administración del edificio o a los servicios locales de emergencia."
+          ],
+          [
+            "La voz grabada es una ayuda, no una identificación",
+            "VoiceGuard te ayuda a reproducir una respuesta elegida desde el altavoz del móvil. Puedes escuchar las nueve frases y cambiar entre tres voces antes de contestar.",
+            "La herramienta no comprueba quién está al otro lado, no atiende llamadas de forma automática y no sustituye un videoportero, una mirilla ni las reglas de tu comunidad."
+          ]
+        ],
+        "replies": [
+          [
+            "hai",
+            "Responder con un saludo breve cuando esperabas una llamada."
+          ],
+          [
+            "haai",
+            "Saludar antes de pedir más información."
+          ],
+          [
+            "dotira",
+            "Pedir que la persona se identifique."
+          ],
+          [
+            "shoushou",
+            "Pedir tiempo para comprobar la situación sin abrir todavía."
+          ],
+          [
+            "kekkou",
+            "Rechazar una visita u oferta de forma corta y educada."
+          ],
+          [
+            "daijobu",
+            "Indicar que estás bien y que no necesitas ayuda."
+          ],
+          [
+            "soudesu",
+            "Confirmar una información sencilla cuando ya reconoces la situación."
+          ]
+        ]
+      }
+    ]
+  },
+  "fr": {
+    "allow": "Autoriser les statistiques",
+    "deny": "Désactiver les statistiques",
+    "on": "Statistiques activées",
+    "off": "Statistiques désactivées",
+    "analytics": "Mesure d’audience facultative",
+    "notice": "Autorisez-vous les cookies Google Analytics pour mesurer les visites, la première lecture et les clics sur les liens ? Vous pouvez modifier ici à tout moment votre choix enregistré sur cet appareil.",
+    "related": "Articles associés",
+    "tryLine": "Afficher cette phrase",
+    "back": "Ouvrir le lecteur vocal",
+    "articles": [
+      {
+        "slug": "fr-repondre-livreur-interphone",
+        "title": "Que répondre à un livreur à l’interphone ? | VoiceGuard",
+        "desc": "Apprenez quoi dire à un livreur qui sonne dans un immeuble. Demandez qui est là, faites patienter la personne et choisissez le bon moment pour demander un dépôt devant la porte.",
+        "h1": "Que répondre à un livreur à l’interphone ?",
+        "deck": "Le livreur peut être devant la porte de l’immeuble ou déjà devant votre appartement. Une courte réponse permet d’abord de savoir où il se trouve, puis de donner une consigne qui correspond vraiment au lieu.",
+        "label": "Guide interphone",
+        "sections": [
+          [
+            "Commencer par demander qui sonne",
+            "Si vous entendez la sonnerie mais que le nom n’est pas clair, dites « Qui est là ? ». Cette question convient à un livreur comme à un visiteur attendu.",
+            "Attendez la réponse avant de donner l’adresse de votre appartement, un code ou une consigne de dépôt. VoiceGuard lit une phrase enregistrée, mais ne vérifie pas l’identité de la personne."
+          ],
+          [
+            "Le hall et la porte de l’appartement",
+            "Dans un immeuble, « devant la porte » peut vouloir dire l’entrée commune ou la porte de votre logement. Demandez au livreur s’il est dans le hall ou sur votre palier.",
+            "S’il est encore en bas, indiquez le lieu prévu dans l’application de livraison. S’il est déjà devant votre appartement et que le dépôt sans signature est autorisé, la phrase « Vous pouvez le laisser devant la porte, s’il vous plaît ? » est plus précise."
+          ],
+          [
+            "Demander un instant",
+            "« Un instant, s’il vous plaît » laisse le temps de terminer un appel, de vérifier la commande ou de regarder par le judas.",
+            "Cette phrase ne promet pas que vous ouvrirez la porte. Si vous préférez ne pas répondre, vous pouvez laisser l’appel se terminer et contacter le transporteur depuis le service de livraison."
+          ],
+          [
+            "Tester le son avant la livraison",
+            "Choisissez la voix A, B ou C, puis appuyez une fois sur une phrase. Le son sort du haut-parleur du téléphone, pas directement de la ligne téléphonique.",
+            "Si l’interphone possède une touche de parole, maintenez-la pendant la lecture. Faites un essai avec une personne de confiance et commencez avec un volume modéré."
+          ]
+        ],
+        "replies": [
+          [
+            "dotira",
+            "Demander qui sonne avant de donner une consigne."
+          ],
+          [
+            "shoushou",
+            "Faire patienter le livreur pendant un court moment."
+          ],
+          [
+            "okidoki",
+            "Demander un dépôt uniquement lorsque le livreur est au bon endroit."
+          ]
+        ]
+      },
+      {
+        "slug": "fr-consigne-livraison-appartement",
+        "title": "Consigne de livraison en appartement : hall ou porte ? | VoiceGuard",
+        "desc": "Rédigez une consigne claire pour une livraison en appartement. Distinguez la porte du logement, le hall et le point relais, puis utilisez une courte phrase vocale au bon moment.",
+        "h1": "Quelle consigne de livraison donner en appartement ?",
+        "deck": "Une consigne comme « laissez-le devant la porte » peut être ambiguë dans un immeuble. Nommez le lieu exact dans la commande et gardez une phrase courte pour l’échange avec le livreur.",
+        "label": "Consignes de livraison",
+        "sections": [
+          [
+            "Écrire « devant ma porte d’appartement »",
+            "Pour une livraison sur votre palier, vous pouvez écrire : « Merci de déposer le colis devant la porte de mon appartement, sans bloquer l’ouverture. »",
+            "Ajoutez un repère utile seulement s’il ne révèle pas une information sensible. Vérifiez toujours que le dépôt sans remise en main propre est autorisé pour cette commande."
+          ],
+          [
+            "Choisir le hall ou un espace commun",
+            "Si le livreur ne peut pas monter, indiquez un emplacement visible : « Merci de laisser le colis sur l’étagère de livraison dans le hall, près des boîtes aux lettres. »",
+            "Un hall partagé n’offre pas la même sécurité qu’un palier privé. Regardez les options de livraison et les règles de votre immeuble avant de demander ce lieu."
+          ],
+          [
+            "Utiliser un point relais quand personne ne peut réceptionner",
+            "Quand aucun endroit sûr n’est disponible, un point relais ou une consigne peut être plus adapté. La Poste propose des points de retrait et des consignes selon la commande et la zone.",
+            "VoiceGuard ne modifie pas votre livraison et n’envoie pas de message au transporteur. Utilisez l’application ou le site du transporteur pour choisir un autre mode de remise."
+          ],
+          [
+            "Associer la note écrite à une phrase courte",
+            "La note de commande contient le lieu précis. À l’interphone, « Qui est là ? » sert à identifier le livreur, puis « Vous pouvez le laisser devant la porte, s’il vous plaît ? » peut confirmer la demande.",
+            "Si le lieu n’est pas clair, ne répétez pas la phrase. Demandez au livreur où il se trouve et choisissez la consigne adaptée."
+          ]
+        ],
+        "replies": [
+          [
+            "dotira",
+            "Vérifier qui appelle depuis le hall."
+          ],
+          [
+            "okidoki",
+            "Confirmer un dépôt devant la porte de l’appartement."
+          ],
+          [
+            "arigatou",
+            "Remercier après la confirmation du dépôt."
+          ],
+          [
+            "daijobu",
+            "Répondre simplement lorsque l’aide ou le déplacement n’est pas nécessaire."
+          ]
+        ]
+      }
+    ]
+  },
+  "ar": {
+    "allow": "السماح بالتحليلات",
+    "deny": "إيقاف التحليلات",
+    "on": "التحليلات مفعّلة.",
+    "off": "التحليلات متوقفة.",
+    "analytics": "تحليلات اختيارية",
+    "notice": "هل تسمح بملفات تعريف ارتباط Google Analytics لقياس الزيارات وأول تشغيل والنقرات على الروابط؟ يُحفظ اختيارك على هذا الجهاز ويمكنك تغييره هنا في أي وقت.",
+    "related": "مقالات ذات صلة",
+    "tryLine": "عرض هذه العبارة",
+    "back": "فتح مشغل الصوت",
+    "articles": [
+      {
+        "slug": "ar-delivery-instructions-apartment",
+        "title": "تعليمات التوصيل في السعودية: أين يترك المندوب الطلب؟ | VoiceGuard",
+        "desc": "أمثلة لتعليمات توصيل تميّز بين بوابة العمارة وباب الشقة والاستلام عند الحارس، مع ردود صوتية قصيرة للمندوب.",
+        "h1": "كيف تكتب تعليمات توصيل واضحة في العمارة؟",
+        "deck": "قد تعني عبارة «اترك الطلب عند الباب» بوابة المبنى أو باب الشقة. حدّد المكان في التطبيق، ثم اسأل عن موقع المندوب قبل تأكيد التعليمات.",
+        "label": "تعليمات التوصيل",
+        "sections": [
+          [
+            "حدّد نقطة الاستلام",
+            "تحقق أولًا من قواعد العمارة. إذا لم يكن الصعود مسموحًا، اتفق مع المندوب على نقطة استلام عند المدخل. لا تفترض أن الحارس يستطيع استلام الطلب نيابة عنك."
+          ],
+          [
+            "أمثلة جاهزة للنسخ",
+            "عند موافقة الحارس: «يرجى ترك الطلب لدى الحارس عند مدخل البرج الثاني والاتصال عند الوصول».",
+            "إذا كان الصعود مسموحًا: «يرجى ترك الطلب أمام باب شقتي في الطابق الثالث، من دون حجب الممر». لا تكتب رمز البوابة في ملاحظة عامة."
+          ],
+          [
+            "متى تشغّل الرد الصوتي؟",
+            "إذا كان المندوب عند البوابة، وضّح له مكان الانتظار أولًا. وعندما يصل إلى النقطة المتفق عليها شغّل «ممكن تتركه عند الباب، لو سمحت؟»."
+          ],
+          [
+            "إذا كان الطلب يتطلب توقيعًا",
+            "راجع شروط التسليم في التطبيق واختر طريقة استلام متاحة. لا يغيّر VoiceGuard عنوان الطلب ولا يرسل التعليمات إلى شركة التوصيل."
+          ]
+        ],
+        "replies": [
+          [
+            "dotira",
+            "لمعرفة من يتصل من المدخل."
+          ],
+          [
+            "okidoki",
+            "بعد التأكد من مكان التسليم."
+          ],
+          [
+            "arigatou",
+            "لشكر المندوب بعد استلام الطلب."
+          ]
+        ]
+      },
+      {
+        "slug": "ar-apartment-intercom-delivery",
+        "title": "طريقة الرد على إنتركم العمارة من مكبّر الهاتف | VoiceGuard",
+        "desc": "جرّب صوت الهاتف مع ميكروفون الإنتركم، وتعرّف على طريقة تشغيل عبارة قصيرة عند رنين جرس الشقة ومتى تترك زر التحدث.",
+        "h1": "كيف ترد على إنتركم العمارة بصوت من هاتفك؟",
+        "deck": "يخرج الرد من مكبّر الهاتف ويلتقطه ميكروفون الإنتركم. جرّب المسافة والصوت مع شخص تعرفه قبل وصول أول طلب.",
+        "label": "دليل الإنتركم",
+        "sections": [
+          [
+            "قبل أن يرن الجرس",
+            "اضبط صوت الوسائط على مستوى معتدل وتأكد من عدم توجيه الصوت إلى سماعة بلوتوث. اختر أحد الأصوات الثلاثة واضغط على عبارة قصيرة مرة واحدة."
+          ],
+          [
+            "إذا كان الجهاز يتطلب الضغط للتحدث",
+            "اضغط زر التحدث قبل تشغيل العبارة وابقَ ضاغطًا حتى تنتهي. قرّب مكبّر الهاتف من الميكروفون من دون تغطيته، ثم اترك الزر لسماع الرد.",
+            "إذا انقطعت بداية الجملة، انتظر لحظة بعد فتح خط التحدث وقبل الضغط على العبارة."
+          ],
+          [
+            "إذا كان الصوت غير واضح",
+            "اطلب من الشخص عند المدخل تكرار ما سمعه. إذا سمع تشويشًا، أبعد الهاتف قليلًا وخفّض مستوى الصوت تدريجيًا. غيّر عاملًا واحدًا في كل تجربة."
+          ],
+          [
+            "عندما لا تعرف الزائر",
+            "اسأل من عند الباب وتحقق من الطلب في التطبيق الرسمي. لا تشارك رمز الدخول ولا تذكر أنك وحدك. تشغيل الصوت لا يفتح القفل ولا يثبت هوية المتصل."
+          ]
+        ],
+        "replies": [
+          [
+            "dotira",
+            "للسؤال عن هوية المتصل."
+          ],
+          [
+            "shoushou",
+            "لأخذ وقت للتحقق من الطلب."
+          ],
+          [
+            "kekkou",
+            "لرفض عرض باختصار."
+          ]
+        ]
+      }
+    ]
+  },
+  "pt-BR": {
+    "allow": "Permitir análise",
+    "deny": "Desativar análise",
+    "on": "Análise ativada.",
+    "off": "Análise desativada.",
+    "analytics": "Análise opcional",
+    "notice": "Permitir cookies do Google Analytics para medir visitas, primeira reprodução e cliques em links? Sua escolha fica salva neste dispositivo e pode ser alterada aqui a qualquer momento.",
+    "related": "Guias relacionados",
+    "tryLine": "Mostrar esta frase no reprodutor",
+    "back": "Abrir o reprodutor de voz",
+    "articles": [
+      {
+        "slug": "pt-br-entrega-portaria",
+        "title": "Como pedir para deixar a encomenda na portaria | VoiceGuard",
+        "desc": "Aprenda a diferenciar portaria, entrada do prédio e porta do apartamento. Veja frases em português do Brasil para orientar uma entrega sem confusão.",
+        "h1": "Como pedir para deixar a encomenda na portaria",
+        "deck": "Em muitos condomínios, a portaria é o ponto de recebimento, enquanto a porta do apartamento fica em outro andar. Escreva o local no pedido e use uma resposta curta quando o entregador chamar.",
+        "label": "Entrega em condomínio",
+        "sections": [
+          [
+            "Portaria, entrada e porta do apartamento",
+            "Portaria é a recepção ou guarita onde o porteiro recebe moradores e visitantes. A entrada do prédio pode ficar junto à portaria, mas não é necessariamente o mesmo lugar que a porta do seu apartamento.",
+            "Se você quer que a encomenda fique na recepção, diga portaria. Se precisa que ela suba, informe bloco, apartamento e o procedimento permitido pelo condomínio."
+          ],
+          [
+            "Frases para escrever no pedido",
+            "Para a recepção, use: “Pode deixar a encomenda na portaria, por favor?”. Para a unidade, escreva: “Por favor, deixe na porta do meu apartamento, no bloco B”. Substitua o bloco pelo seu e não publique códigos de acesso em um campo aberto.",
+            "Se o prédio exige autorização ou identificação, siga a regra da portaria. Uma frase gravada não substitui a confirmação do endereço nem libera a entrada do entregador."
+          ],
+          [
+            "O que dizer quando o interfone tocar",
+            "Se ainda não sabe onde o entregador está, use “Quem é?”. Depois de confirmar que ele chegou ao ponto correto, “Pode deixar na porta, por favor?” é uma solicitação curta.",
+            "Se precisar de alguns segundos para verificar o pedido, toque “Só um segundo”. Quando a entrega estiver combinada, “Obrigado” encerra a conversa."
+          ]
+        ],
+        "replies": [
+          [
+            "dotira",
+            "Perguntar quem está chamando antes de dar instruções."
+          ],
+          [
+            "okidoki",
+            "Pedir que a encomenda seja deixada na porta quando o local já estiver confirmado."
+          ],
+          [
+            "shoushou",
+            "Pedir um instante para conferir a entrega."
+          ],
+          [
+            "arigatou",
+            "Agradecer depois que o ponto de entrega for confirmado."
+          ]
+        ]
+      },
+      {
+        "slug": "pt-br-interfone-condominio",
+        "title": "Como responder ao interfone do condomínio | VoiceGuard",
+        "desc": "Veja respostas curtas em português do Brasil para identificar visitantes, ganhar tempo e recusar uma oferta pelo interfone. Reproduza uma frase pelo alto-falante do celular.",
+        "h1": "Como responder ao interfone do condomínio",
+        "deck": "Uma resposta simples ajuda a entender quem está na portaria sem abrir a porta. Escolha uma frase, confira o som do celular e responda apenas quando fizer sentido para a situação.",
+        "label": "Respostas para o interfone",
+        "sections": [
+          [
+            "Comece perguntando quem é",
+            "“Quem é?” é uma pergunta direta para a portaria, um entregador ou um visitante. Se a pessoa disser que é de uma empresa, confirme o motivo e siga o procedimento do condomínio.",
+            "“Alô?” e “Oi?” funcionam como saudações, mas não pedem uma identificação. Use a pergunta quando você ainda não sabe quem está chamando."
+          ],
+          [
+            "Quando você precisa de tempo",
+            "“Só um segundo” informa que você vai verificar algo. É útil quando precisa terminar uma chamada, localizar o pedido ou conferir uma autorização.",
+            "Se você já decidiu que não quer receber uma oferta, “Não, obrigado” é suficiente. Você não precisa explicar sua rotina ou confirmar que está sozinho."
+          ],
+          [
+            "Teste o áudio antes da chamada",
+            "O VoiceGuard toca o áudio pelo alto-falante do celular. Faça um teste com alguém conhecido e aproxime o telefone do microfone do interfone. Fones Bluetooth podem enviar o som para outro lugar.",
+            "O site não atende chamadas automaticamente, não abre a fechadura e não identifica a pessoa do outro lado. A decisão de responder continua sendo sua."
+          ]
+        ],
+        "replies": [
+          [
+            "hai",
+            "Cumprimentar alguém que você esperava."
+          ],
+          [
+            "dotira",
+            "Pedir que o visitante se identifique."
+          ],
+          [
+            "shoushou",
+            "Pedir tempo antes de continuar a conversa."
+          ],
+          [
+            "kekkou",
+            "Recusar uma oferta de forma curta."
+          ],
+          [
+            "daijobu",
+            "Dizer que você está bem e não precisa de ajuda."
+          ]
+        ]
+      }
+    ]
+  },
+  "id": {
+    "allow": "Izinkan analitik",
+    "deny": "Matikan analitik",
+    "on": "Analitik aktif",
+    "off": "Analitik nonaktif",
+    "analytics": "Analitik opsional",
+    "notice": "Izinkan kuki Google Analytics untuk mengukur kunjungan, pemutaran pertama, dan klik tautan? Pilihan disimpan di perangkat ini dan dapat diubah di sini kapan saja.",
+    "related": "Artikel terkait",
+    "tryLine": "Tampilkan kalimat ini",
+    "back": "Buka pemutar suara",
+    "articles": [
+      {
+        "slug": "id-cara-menerima-paket-di-apartemen",
+        "title": "Cara Menerima Paket di Apartemen: Lobi atau Depan Unit? | VoiceGuard",
+        "desc": "Tentukan lokasi pengantaran, tulis catatan untuk kurir, lalu pilih balasan suara saat paket tiba di lobi, pos satpam, atau depan unit.",
+        "h1": "Cara menerima paket di apartemen tanpa salah lokasi",
+        "deck": "“Depan pintu” bisa berarti pintu lobi atau pintu unit. Beri tahu kurir titik yang diizinkan gedung sebelum ia berangkat.",
+        "label": "Panduan menerima paket",
+        "sections": [
+          [
+            "Tentukan titik pengantaran",
+            "Tanyakan kepada pengelola apakah kurir boleh naik. Jika ada ruang paket, cek jam bukanya dan siapa yang dapat menerima paket atas nama Anda.",
+            "Contoh catatan untuk pesanan: “Mohon titip di pos satpam Tower B setelah petugas mengizinkan. Kabari saya lewat aplikasi.” Jangan tulis kode akses di catatan umum."
+          ],
+          [
+            "Saat kurir masih di gerbang",
+            "Mulai dengan “Siapa, ya?” lalu cocokkan informasi dengan pesanan di aplikasi. Jika perlu menghubungi lobi, ketuk “Sebentar, ya.”",
+            "Rekaman tidak memverifikasi identitas kurir atau membuka pintu. Ikuti prosedur resepsionis."
+          ],
+          [
+            "Jika paket boleh diantar ke unit",
+            "Tulis “Antar ke depan pintu unit setelah konfirmasi. Jangan halangi pintu.” Saat kurir sudah di lantai yang benar, putar permintaan untuk menaruh paket.",
+            "Untuk kiriman yang perlu tanda tangan atau pembayaran, ikuti prosedur serah terima layanan pengiriman."
+          ],
+          [
+            "Setelah paket dititipkan",
+            "Periksa notifikasi di aplikasi dan konfirmasi kepada petugas. Jika lokasi pada foto berbeda, hubungi kurir melalui aplikasi sebelum mencari paket di menara lain."
+          ]
+        ],
+        "replies": [
+          [
+            "dotira",
+            "Tanyakan siapa yang memanggil."
+          ],
+          [
+            "okidoki",
+            "Gunakan setelah lokasi pengantaran jelas."
+          ],
+          [
+            "arigatou",
+            "Ucapkan terima kasih setelah ada konfirmasi."
+          ]
+        ]
+      },
+      {
+        "slug": "id-menjawab-ketukan-pintu",
+        "title": "Ada yang Mengetuk Pintu? Contoh Jawaban Singkat | VoiceGuard",
+        "desc": "Pilih kalimat untuk menanyakan siapa yang datang, meminta waktu atau menolak tawaran melalui interkom tanpa langsung membuka pintu.",
+        "h1": "Cara menjawab ketukan pintu dengan tenang",
+        "deck": "Anda bisa bertanya dari balik pintu. Dengarkan jawaban sebelum memutuskan apakah perlu melanjutkan percakapan.",
+        "label": "Balasan untuk bel rumah",
+        "sections": [
+          [
+            "Mulai dengan satu pertanyaan",
+            "Putar “Siapa, ya?” lalu tunggu jawaban. Jika seseorang mengaku petugas servis, cocokkan dengan jadwal kunjungan yang Anda buat.",
+            "Hindari menyebutkan nomor unit, nama lengkap atau siapa saja yang sedang di rumah."
+          ],
+          [
+            "Minta waktu untuk mengecek",
+            "“Sebentar, ya.” memberi Anda waktu untuk memeriksa kamera atau menghubungi lobi melalui nomor resmi gedung. Kalimat ini tidak menjanjikan bahwa Anda akan membuka pintu."
+          ],
+          [
+            "Tolak tawaran dengan singkat",
+            "“Tidak, terima kasih.” cocok untuk menolak tawaran. Untuk nada yang lebih santai, coba “Nggak usah, makasih.”",
+            "Tidak perlu menjelaskan alasan pribadi. Jika tamu terus memaksa, biarkan pintu terkunci dan hubungi petugas keamanan setempat."
+          ],
+          [
+            "Coba suara bersama orang tepercaya",
+            "Pilih suara A, B, atau C dan ketuk satu kalimat. Cek apakah suara keluar dari ponsel atau headset Bluetooth.",
+            "Saat menggunakan interkom, dekatkan speaker ponsel ke mikrofon tanpa menutupinya. Minta orang di luar mengulangi apa yang didengarnya."
+          ]
+        ],
+        "replies": [
+          [
+            "dotira",
+            "Untuk orang yang belum Anda kenali."
+          ],
+          [
+            "shoushou",
+            "Saat Anda perlu memeriksa jadwal."
+          ],
+          [
+            "kekkou",
+            "Untuk menolak dengan sopan."
+          ]
+        ]
+      }
+    ]
+  },
+  "bn": {
+    "allow": "অ্যানালিটিক্স চালু করুন",
+    "deny": "অ্যানালিটিক্স বন্ধ করুন",
+    "on": "অ্যানালিটিক্স চালু",
+    "off": "অ্যানালিটিক্স বন্ধ",
+    "analytics": "ঐচ্ছিক অ্যানালিটিক্স",
+    "notice": "ভিজিট, প্রথম অডিও প্লে ও লিঙ্কে ক্লিক মাপতে Google Analytics কুকি অনুমতি দেবেন? আপনার পছন্দ এই ডিভাইসে সংরক্ষিত থাকবে। যেকোনো সময় বদলাতে পারবেন।",
+    "related": "সম্পর্কিত গাইড",
+    "tryLine": "এই বাক্যটি প্লেয়ারে দেখুন",
+    "back": "অডিও প্লেয়ার খুলুন",
+    "articles": [
+      {
+        "slug": "bn-apartment-delivery-instructions",
+        "title": "অ্যাপার্টমেন্টে ডেলিভারি এলে কোথায় রাখতে বলবেন? | VoiceGuard",
+        "desc": "বাংলাদেশের অ্যাপার্টমেন্টে গেট, নিরাপত্তা ডেস্ক ও ফ্ল্যাটের দরজার পার্থক্য বুঝে ডেলিভারি নোট লিখুন। ইন্টারকমে বলার জন্য ছোট বাংলা বাক্যও দেখুন।",
+        "h1": "অ্যাপার্টমেন্টে ডেলিভারি এলে কোথায় রাখতে বলবেন?",
+        "deck": "একটি ভবনে ডেলিভারি কর্মী প্রথমে গেটে, নিরাপত্তা ডেস্কে বা আপনার ফ্ল্যাটের দরজায় থাকতে পারেন। অর্ডারের নোটে নির্দিষ্ট জায়গা লিখুন এবং ইন্টারকমে কল এলে সেই জায়গা নিশ্চিত করে সংক্ষিপ্ত উত্তর দিন।",
+        "label": "অ্যাপার্টমেন্ট ডেলিভারি",
+        "sections": [
+          [
+            "গেট, নিরাপত্তা ডেস্ক আর ফ্ল্যাটের দরজা আলাদা",
+            "ঢাকার মতো শহরে অনেক ভবনে ডেলিভারি কর্মীকে আগে গেট বা নিরাপত্তা ডেস্কে থামতে হয়। আবার কিছু ভবনে অনুমতি থাকলে তিনি ব্লক বা ফ্ল্যাটের দরজা পর্যন্ত আসতে পারেন। অর্ডারের ঠিকানা থাকলেই কোন জায়গায় প্যাকেটটি রাখতে হবে তা সব সময় পরিষ্কার হয় না।",
+            "আপনি গেটে নিতে চাইলে গেট বা নিরাপত্তা ডেস্ক লিখুন। ফ্ল্যাটের প্যাসেজে রাখতে চাইলে ব্লক, তলা এবং ফ্ল্যাটের দরজার কথা লিখুন। ভবনের নিয়মে ডেলিভারি কর্মীর ওপরে ওঠা নিষিদ্ধ হলে সেই নিয়মই অনুসরণ করুন।"
+          ],
+          [
+            "অর্ডারের নোটে জায়গাটি স্পষ্ট লিখুন",
+            "নোটে লিখতে পারেন: “অনুগ্রহ করে ব্লক B-এর ৪র্থ তলায় আমার ফ্ল্যাটের দরজার সামনে রেখে কল করুন।” আপনার নিজের ব্লক, তলা এবং নিরাপদ নির্দিষ্ট জায়গা বসিয়ে নিন। ছোট, কপি করা যায় এমন বাক্য ডেলিভারি কর্মীর ভুল কমায়।",
+            "প্রবেশের কোড, গেটের পাসওয়ার্ড বা এমন তথ্য প্রকাশ্য নোটে লিখবেন না। নিরাপত্তা ডেস্ককে আগে জানাতে হলে ভবনের অনুমোদিত পদ্ধতি বা ডেলিভারি অ্যাপ ব্যবহার করুন।"
+          ],
+          [
+            "ইন্টারকমে কল এলে প্রথমে পরিচয় নিন",
+            "ইন্টারকমে হঠাৎ কল এলে “কে ওখানে?” শোনাতে পারেন। উত্তর না শোনা পর্যন্ত নিজের ফ্ল্যাটে একা আছেন কি না, দরজা খোলা আছে কি না বা অন্য কোনো ব্যক্তিগত তথ্য বলার দরকার নেই।",
+            "ডেলিভারি কর্মী গেটে থাকলে তাকে ভবনের নিয়ম অনুযায়ী অপেক্ষা করতে বলুন। তিনি আপনার ফ্ল্যাটের দরজায় পৌঁছেছেন কি না নিশ্চিত না হয়ে দরজার সামনে রেখে যাওয়ার অনুরোধ করবেন না।"
+          ],
+          [
+            "সঠিক জায়গা নিশ্চিত হলে অনুরোধ করুন",
+            "ডেলিভারি কর্মী যখন আপনার ফ্ল্যাটের দরজায় পৌঁছেছেন বলে নিশ্চিত করবেন, তখন “দরজার সামনে রেখে দিন, দয়া করে।” শোনাতে পারেন। কাজটি হয়ে গেলে “ধন্যবাদ।” বলে কথাটি শেষ করুন।",
+            "এটি কেবল আপনার বলা বাক্যটি শোনায়; VoiceGuard ডেলিভারি কর্মীকে যাচাই করে না, দরজা খোলে না এবং অর্ডারের অবস্থান বদলায় না। অর্ডার অ্যাপের স্ট্যাটাস ও ভবনের নিয়ম আলাদা করে দেখুন।"
+          ]
+        ],
+        "replies": [
+          [
+            "dotira",
+            "গেট বা ইন্টারকমে কে কল করেছেন তা আগে জানতে।"
+          ],
+          [
+            "shoushou",
+            "ডেলিভারি কর্মীকে অল্প সময় অপেক্ষা করতে বলতে।"
+          ],
+          [
+            "okidoki",
+            "ফ্ল্যাটের দরজার জায়গা নিশ্চিত হওয়ার পর রেখে যেতে বলতে।"
+          ],
+          [
+            "arigatou",
+            "ডেলিভারি নিশ্চিত হওয়ার পর ধন্যবাদ জানাতে।"
+          ]
+        ]
+      },
+      {
+        "slug": "bn-intercom-reply-delivery",
+        "title": "ইন্টারকমে ডেলিভারি কর্মীকে কীভাবে উত্তর দেবেন? | VoiceGuard",
+        "desc": "ইন্টারকমে ডেলিভারি কর্মী বা অপরিচিত দর্শনার্থী কল করলে ছোট বাংলা উত্তর বেছে নিন। পরিচয় জানতে, সময় নিতে বা বিনয়ের সঙ্গে না বলতে ফোনের স্পিকার ব্যবহার করুন।",
+        "h1": "ইন্টারকমে ডেলিভারি কর্মীকে কীভাবে উত্তর দেবেন?",
+        "deck": "ইন্টারকমে দীর্ঘ ব্যাখ্যার দরকার হয় না। আগে কে কল করেছেন তা জানুন, প্রয়োজনে কয়েক সেকেন্ড সময় নিন, তারপর আপনার ভবনের নিয়ম ও নিজের স্বাচ্ছন্দ্য অনুযায়ী উত্তর দিন।",
+        "label": "ইন্টারকম উত্তর গাইড",
+        "sections": [
+          [
+            "একটি ছোট প্রশ্ন দিয়ে শুরু করুন",
+            "নাম বা উদ্দেশ্য পরিষ্কার না হলে “কে ওখানে?” একটি সরাসরি প্রশ্ন। ডেলিভারি, নিরাপত্তা ডেস্ক বা পরিচিত দর্শনার্থী—যে-ই হোন, উত্তর শুনে পরের সিদ্ধান্ত নিন।",
+            "শুধু “হ্যালো?” বললে কথোপকথন শুরু হয়, কিন্তু পরিচয় জানা যায় না। আপনার প্রয়োজন অনুযায়ী প্রথমে প্রশ্নটি বেছে নেওয়া সহজ হতে পারে।"
+          ],
+          [
+            "কিছু সময় দরকার হলে অপেক্ষা চাইুন",
+            "অর্ডার নম্বর দেখা, পরিবারের কাউকে জানানো বা নিরাপত্তা ডেস্কের তথ্য মিলিয়ে নেওয়ার সময় চাইলে “একটু দাঁড়ান।” বলতে পারেন। এতে সঙ্গে সঙ্গে দরজা বা প্রবেশের অনুমতি দেওয়ার প্রতিশ্রুতি হয় না।",
+            "কয়েক সেকেন্ডের মধ্যে উত্তর দিতে না পারলে অর্ডার অ্যাপের চ্যাট বা ফোনে যোগাযোগ করুন। ইন্টারকমে ব্যক্তিগত তথ্য বলার বদলে অনুমোদিত যোগাযোগের পথ ব্যবহার করুন।"
+          ],
+          [
+            "শব্দ না পৌঁছালে ফোনের অবস্থান পরীক্ষা করুন",
+            "VoiceGuard ফোনের স্পিকার থেকে অডিও চালায়। ইন্টারকমের কথা বলার বোতাম থাকলে অডিও চলার সময় সেটি চেপে রাখুন এবং ফোনটি মাইক্রোফোনের কাছে ধরুন। ব্লুটুথ হেডফোনে শব্দ চলে যাচ্ছে কি না সেটিও দেখুন।",
+            "আগে পরিচিত কাউকে দিয়ে অল্প ভলিউমে পরীক্ষা করুন। ভবনের ইন্টারকমে অডিও পৌঁছানো নিশ্চিত নয়, তাই জরুরি পরিস্থিতিতে এই রেকর্ড করা কণ্ঠের ওপর একমাত্র ভরসা করবেন না।"
+          ],
+          [
+            "না বলার সময় সংক্ষিপ্ত উত্তর দিন",
+            "অপ্রয়োজনীয় অফার বা অনিশ্চিত অনুরোধে “না, ধন্যবাদ।” যথেষ্ট। কারও সাহায্য দরকার নেই জানাতে “না, লাগবে না।” বলতে পারেন। আপনাকে একা থাকার কথা, রুটিন বা দরজা খোলার কারণ ব্যাখ্যা করতে হবে না।",
+            "ডেলিভারি কর্মীর পরিচয় বা স্থান নিশ্চিত না হলে ভদ্রভাবে অপেক্ষা করতে বলুন এবং প্রয়োজনে অর্ডার প্ল্যাটফর্মের সহায়তায় যোগাযোগ করুন। নিজের সিদ্ধান্ত বদলানোর চাপ অনুভব করলে কথোপকথন শেষ করুন।"
+          ]
+        ],
+        "replies": [
+          [
+            "hai",
+            "পরিচিত ডেলিভারি কর্মী বা দর্শনার্থীকে অভিবাদন জানাতে।"
+          ],
+          [
+            "dotira",
+            "কলকারী কে তা জানতে।"
+          ],
+          [
+            "shoushou",
+            "অর্ডার বা পরিচয় যাচাইয়ের জন্য অল্প সময় নিতে।"
+          ],
+          [
+            "kekkou",
+            "কোনো অফার বা অনুরোধ সংক্ষিপ্তভাবে প্রত্যাখ্যান করতে।"
+          ],
+          [
+            "daijobu",
+            "সাহায্য দরকার নেই জানাতে।"
+          ]
+        ]
+      }
+    ]
+  },
+  "ru": {
+    "allow": "Разрешить аналитику",
+    "deny": "Отключить аналитику",
+    "on": "Аналитика включена",
+    "off": "Аналитика отключена",
+    "analytics": "Необязательная аналитика",
+    "notice": "Разрешить Google Analytics измерять посещения, первое воспроизведение и переходы по ссылкам? Ваш выбор сохраняется на этом устройстве, и его можно изменить в любое время.",
+    "related": "Похожие статьи",
+    "tryLine": "Показать эту фразу",
+    "back": "Открыть голосовой плеер",
+    "articles": [
+      {
+        "slug": "ru-otvetit-kureru-po-domofonu",
+        "title": "Что ответить курьеру по домофону: фразы для доставки | VoiceGuard",
+        "desc": "Разберитесь, что сказать курьеру у домофона: как уточнить место, попросить оставить заказ у двери и взять минуту на проверку доставки.",
+        "h1": "Что ответить курьеру по домофону",
+        "deck": "В многоквартирном доме вход в подъезд и дверь квартиры находятся в разных местах. Короткий ответ помогает сначала понять, где находится курьер, а затем дать ему понятную инструкцию.",
+        "label": "Доставка и домофон",
+        "sections": [
+          [
+            "Сначала уточните, где находится курьер",
+            "Фраза «Кто там?» подходит, когда вызов пришёл с панели у подъезда или вы ещё не видите посетителя. Дождитесь ответа и уточните, что курьер привёз заказ.",
+            "Не путайте дверь подъезда с дверью квартиры. Если курьер ещё на улице, ему может понадобиться доступ в подъезд; если он уже на этаже, можно говорить о месте рядом с квартирой."
+          ],
+          [
+            "Запишите точное место в заказе",
+            "В комментарии к доставке укажите подъезд, этаж и удобный способ связи, если сервис это поддерживает. Для бесконтактной передачи отдельно назовите место: дверь квартиры, стойка консьержа или другая разрешённая зона.",
+            "Не публикуйте коды домофона и другие лишние данные в открытом комментарии. Правила конкретной доставки и вашего дома важнее любой готовой фразы."
+          ],
+          [
+            "Попросите оставить заказ у двери только после проверки",
+            "«Оставьте у двери, пожалуйста» удобно сказать, когда вы уже поняли, что курьер находится у нужной двери и такой способ передачи разрешён для заказа.",
+            "Если место неясно, сначала спросите, где стоит курьер. VoiceGuard воспроизводит выбранную фразу, но не подтверждает заказ, не связывается с курьерской службой и не открывает подъезд."
+          ],
+          [
+            "Возьмите время на проверку",
+            "«Секундочку» помогает попросить минуту, чтобы проверить номер заказа, найти телефон или посмотреть, кто звонит. После подтверждения можно сказать «Спасибо».",
+            "Перед доставкой выберите голос A, B или C и проверьте, что звук идёт из динамика телефона. Если у домофона есть кнопка разговора, удерживайте её во время воспроизведения."
+          ]
+        ],
+        "replies": [
+          [
+            "dotira",
+            "Спросить, кто звонит, прежде чем давать указания."
+          ],
+          [
+            "okidoki",
+            "Попросить оставить заказ у двери после уточнения места."
+          ],
+          [
+            "shoushou",
+            "Попросить минуту, чтобы проверить заказ или открыть дверь."
+          ],
+          [
+            "arigatou",
+            "Поблагодарить после подтверждения доставки."
+          ]
+        ]
+      },
+      {
+        "slug": "ru-bezopasno-otvetit-po-domofonu",
+        "title": "Как ответить по домофону, если вы не ждёте гостя | VoiceGuard",
+        "desc": "Короткий и спокойный порядок ответа по домофону, когда вы не уверены, кто звонит. Узнайте, что спросить, как взять паузу и когда не открывать дверь.",
+        "h1": "Как ответить по домофону, если вы не ждёте гостя",
+        "deck": "Необязательно открывать дверь сразу после звонка. Сначала попросите человека представиться, не сообщайте лишнего о себе и принимайте решение только после проверки ситуации.",
+        "label": "Безопасность дома",
+        "sections": [
+          [
+            "Начните с вопроса «Кто там?»",
+            "Это нейтральный способ узнать, кто звонит, не называя своё имя и номер квартиры. Попросите посетителя назвать организацию или причину визита, если он представляется сотрудником.",
+            "Если ответ звучит неясно или человек торопит вас, не нужно продолжать разговор. Можно завершить вызов и самостоятельно связаться с организацией по номеру с её официального сайта."
+          ],
+          [
+            "Возьмите паузу перед решением",
+            "Фраза «Секундочку» даст вам время посмотреть в глазок, написать соседу или проверить ожидаемую доставку. Пауза не означает, что вы обязаны открыть дверь.",
+            "Если вы ждёте курьера, сравните имя или статус заказа с информацией в приложении. Не называйте коды, документы и другие личные данные через домофон."
+          ],
+          [
+            "Коротко откажите, если визит вам не нужен",
+            "«Нет, спасибо» подойдёт для нежелательной рекламы или предложения, которое вы не просили. Можно также сказать «Всё в порядке, спасибо» и закончить разговор.",
+            "Не спорьте и не объясняйте, что вы дома один. Если человек продолжает звонить или ведёт себя агрессивно, не открывайте дверь и обратитесь к близким, управляющей организации или в экстренную службу при непосредственной опасности."
+          ],
+          [
+            "Проверьте звук до звонка",
+            "VoiceGuard проигрывает заранее записанную фразу через динамик телефона. Сайт не отвечает на вызовы автоматически, не подключается к камере, не открывает замок и не определяет личность посетителя.",
+            "Сделайте пробное воспроизведение с человеком, которому доверяете. Поднесите динамик к микрофону домофона и используйте умеренную громкость, чтобы слова оставались разборчивыми."
+          ]
+        ],
+        "replies": [
+          [
+            "dotira",
+            "Попросить посетителя представиться."
+          ],
+          [
+            "shoushou",
+            "Взять время на проверку ситуации."
+          ],
+          [
+            "kekkou",
+            "Коротко отказаться от нежелательного предложения."
+          ],
+          [
+            "daijobu",
+            "Завершить разговор, когда помощь не нужна."
+          ]
+        ]
+      }
+    ]
+  }
+}
