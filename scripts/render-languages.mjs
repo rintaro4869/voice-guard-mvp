@@ -43,7 +43,7 @@ function head(lang,guide=false){
  const url=publicOrigin+(guide?'/'+g.slug:paths[lang]),title=guide?g.title:page.title,description=guide?g.desc:page.description;
  const site={'@type':'WebSite','@id':publicOrigin+'/#website',url:publicOrigin+'/',name:'VoiceGuard'};
  const publisher={'@type':'Organization',name:'VoiceGuard',url:publicOrigin+'/',logo:{'@type':'ImageObject',url:mediaUrl}};
- const entity=guide?{'@type':'Article',headline:g.h1,description,url,inLanguage:lang,datePublished:date,dateModified:date,
+ const entity=guide?{'@type':'Article',headline:g.h1,description,url,inLanguage:lang,datePublished:date,dateModified:g.updated||date,
    mainEntityOfPage:{'@type':'WebPage','@id':url},author:publisher,publisher}
  :{'@type':'WebApplication',name:'VoiceGuard',alternateName:title,description,url,inLanguage:lang,applicationCategory:'UtilitiesApplication',operatingSystem:'Web',image:mediaUrl,offers:{'@type':'Offer',price:'0',priceCurrency:'USD'},featureList:page.situations,browserRequirements:'JavaScript, HTML5 audio'};
  const pageData={'@context':'https://schema.org','@graph':[site,{'@type':'WebPage','@id':url,name:title,url,inLanguage:lang,description,isPartOf:{'@id':site['@id']},mainEntity:{'@id':url+'#content'}},{...entity,'@id':url+'#content'}]};
@@ -66,7 +66,7 @@ function phr(k,id){return esc(pages[k].lines[id])}
 function button(action,attr,txt,extra=''){return '<button type="button" data-vg="'+action+'" class="vg-'+attr+'" '+extra+'>'+txt+'</button>'}
 function surface(k){
  const p=pages[k],t=p.ui,n=k==='ja'?2:3;
- const main=(k==='ja'?'h2':'h1');
+ const main=(k==='ja'||k==='en'?'h2':'h1');
  const line=id=>'<div class="vg-line">'+button('select','reply',phr(k,id),'data-id="'+id+'"')+button('short','sound',icon('sound'),'data-id="'+id+'" aria-label="'+esc(t[2]+' · '+p.name+' · '+p.lines[id])+'"')+'</div>';
  const initial='<div class="vg-wave" aria-hidden="true">'+levels[k+'/0/okidoki'].map(v=>'<i style="height:'+v+'%"></i>').join('')+'</div>';
  return '<section class="vg-scene" id="vg-scene" aria-label="VoiceGuard">'+
@@ -90,7 +90,13 @@ function how(p){return '<h2>'+esc(p.how)+'</h2><ol>'+p.steps.map(v=>'<li>'+esc(v
 function intro(k){const p=pages[k];return '<h2>'+esc(p.head)+'</h2><p>'+esc(p.intro)+'</p>'}
 function disclosure(k){const p=pages[k];return '<p class="vg-note">'+esc(p.notice)+' '+esc(p.consent)+'</p>'}
 function entry(k){return '<div class="vg-entry">'+button('start','region',icon('pin')+esc(pages[k].entry))+'</div>'}
-function footer(k,article=false){const p=pages[k];return '<footer class="vg-info">'+nav(k,article)+entry(k)+'<p class="vg-foot"><a href="'+paths[k]+'">VoiceGuard</a><a href="/privacy#web-languages">'+esc(p.privacy)+'</a></p></footer>'}
+const enMetrics = `<aside class="vg-info" data-vg-metrics hidden style="margin:1rem auto;max-width:42rem;padding:0 1rem;font-size:.9rem">
+  <strong>Optional analytics</strong> · <output aria-live="polite"></output>
+  <p>Allow Google Analytics cookies on these English pages to measure visits, first playback and link clicks? We save your choice on this device. You can change it here at any time. <a href="/privacy#web-languages">Privacy</a></p>
+  <button type="button" data-allow style="padding:.7rem 1rem">Allow analytics</button>
+  <button type="button" data-deny style="padding:.7rem 1rem">Turn off analytics</button>
+</aside><script defer src="/assets/global/en-metrics.js"></script>`;
+function footer(k,article=false){const p=pages[k];return (k==='en'?enMetrics:'')+'<footer class="vg-info">'+nav(k,article)+entry(k)+'<p class="vg-foot"><a href="'+paths[k]+'">VoiceGuard</a><a href="/privacy#web-languages">'+esc(p.privacy)+'</a></p></footer>'}
 function articleLink(k){const g=guides[k];return g?'<p class="vg-guide"><a href="/'+g.slug+'">'+esc(g.h1)+'</a></p>':''}
 function examples(k){const p=pages[k];return '<h2>'+esc(p.buttons[5])+'</h2><dl class="vg-examples">'+['okidoki','dotira','shoushou'].map((id,j)=>'<dt>'+esc(p.situations[j])+'</dt><dd>'+button('choose','ex',phr(k,id),'data-id="'+id+'"')+'</dd>').join('')+'</dl><details class="vg-more-ex"><summary>'+esc(p.ui[7])+'</summary><ul>'+ids.map(id=>'<li>'+button('choose','ex',phr(k,id),'data-id="'+id+'"')+'</li>').join('')+'</ul></details>'}
 const appLabels = {
@@ -118,9 +124,10 @@ function withTabs(k, html) {
 </style><script defer src="/assets/global/tabs15.js"></script>`;
   assertJSON(appLabels[k], 'Missing App Store label for '+k);
   const promo = `<a class="vg-app-promo" href="https://apps.apple.com/app/id6803588933" target="_blank" rel="noopener noreferrer"><img src="/assets/icons/voiceguard-app-icon.png" width="48" height="48" alt="" loading="lazy"><span><strong dir="ltr">VoiceGuard · iPhone</strong><br>${esc(appLabels[k])}</span></a>`;
+  const heading = k==='en' ? '<h1 style="font-size:1.5rem;line-height:1.25">Answer the door with a male voice</h1>' : '<h2>'+esc(pages[k].ui[0])+'</h2>';
   return html.replace('</head>',head+'</head>')
     .replace(/(<body[^>]*>)/,'$1<div id="voiceguard-tabs"></div>')
-    .replace('<div class="vg-info vg-notes">', '$&'+promo+'<h2>'+esc(pages[k].ui[0])+'</h2>');
+    .replace('<div class="vg-info vg-notes">', '$&'+(k==='en'?heading+promo:promo+heading));
 }
 function localeHTML(k){
  const page=pages[k];return head(k)+'\n<main class="vgui vg-shell" id="content"><div class="vg-console">'+surface(k)+'</div><div class="vg-info vg-notes">'+intro(k)+examples(k)+articleLink(k)+how(page)+qa(page.faq,page.questions)+disclosure(k)+'</div></main>'+
@@ -132,7 +139,7 @@ function articleHTML(k){
  return head(k,true)+'\n<main class="vgui vg-article" id="content"><header class="vg-top"><a href="'+base+'">'+logo+'</a>'+globe(k)+'</header>'+
  '<article class="vg-info"><nav class="vg-trail" aria-label="'+esc(g.home)+'"><a href="'+base+'">'+esc(g.home)+'</a> / '+esc(g.label)+'</nav>'+
  '<h1>'+esc(g.h1)+'</h1><p class="vg-deck">'+esc(g.deck)+'</p>'+
- '<p class="vg-credit">'+esc(g.by)+' · '+esc(g.date)+' <time datetime="'+date+'">'+date+'</time></p>'+
+ '<p class="vg-credit">'+esc(g.by)+' · '+esc(g.date)+' <time datetime="'+(g.updated||date)+'">'+(g.updated||date)+'</time></p>'+
  '<h2>'+esc(g.b1)+'</h2>'+g.choices.map(([h,id,s])=>'<section class="vg-case"><h3>'+esc(h)+'</h3><p>'+esc(s)+'</p>'+target(id,g.jump+' · '+p.lines[id])+'</section>').join('')+
  '<h2>'+esc(g.b2)+'</h2><ol>'+g.steps.map(([h,s])=>'<li><strong>'+esc(h)+'</strong><p>'+esc(s)+'</p></li>').join('')+'</ol>'+
  '<h2>'+esc(g.b3)+'</h2><p>'+esc(g.note)+'</p><h2>'+esc(g.b4)+'</h2><p>'+esc(g.mixed)+'</p><p><a href="'+base+'#vg-scene" data-voice-link="'+g.mix+'">'+esc(g.tryMix)+'</a></p>'+
@@ -178,7 +185,7 @@ function sitemap(source){
   const added=[...locales.filter(k=>k!=='ja').map(k=>paths[k]),...Object.values(guides).map(g=>'/'+g.slug)];
   const update=source.replace(/(<loc>[^<]+<\/loc>\s*<lastmod>)(\d{4}-\d{2}-\d{2})(<\/lastmod>)/g,(all,pre,day,suf)=>
     [publicOrigin+'/',publicOrigin+'/privacy'].some(url=>pre.startsWith('<loc>'+url+'</loc>'))?pre+date+suf:all);
-  const lines=added.map(url=>'  <url>\n    <loc>'+publicOrigin+url+'</loc>\n    <lastmod>'+date+'</lastmod>\n  </url>').join('\n');
+  const lines=added.map(url=>'  <url>\n    <loc>'+publicOrigin+url+'</loc>\n    <lastmod>'+(['/en','/'+guides.en.slug].includes(url)?guides.en.updated:date)+'</lastmod>\n  </url>').join('\n');
   return section(update,'international','</urlset>',lines,true);
 }
 assertJSON(locales.length===12&&Object.keys(pages).length===12&&ids.length===9&&Object.keys(levels).length===315&&/^\d{4}-\d\d-\d\d$/.test(date),'Language data incomplete');

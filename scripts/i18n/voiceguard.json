@@ -102,19 +102,23 @@
         "kekkou": "No, thanks.",
         "daijobu": "I'm good, thanks."
       },
-      "title": "Male Voice for Doorbells & Apartment Intercoms | VoiceGuard",
-      "description": "Play a male voice from your phone to answer the door or ask a delivery driver to leave a package. Try 9 English replies in 3 voices, free in your browser.",
-      "head": "What to say when the buzzer rings",
-      "intro": "Expecting a package? If the driver is at your apartment door, play “Could you leave it by the door?” If they’re still at the building entrance, start with “Who is it?” The two doors can be floors apart.",
+      "title": "Free Male Voice Soundboard for Answering the Door | VoiceGuard",
+      "description": "Tap a phrase to answer the door in a male voice. Play “Who is it?” or ask a driver to leave a package. Nine free English replies, three voices, no app needed.",
+      "head": "What to say when someone knocks or buzzes",
+      "intro": "At a closed door, tap “Who is it?” and wait for a reply. If a delivery driver is already outside your apartment, try “Could you leave it by the door?” At a lobby buzzer, ask where the driver is first. “The door” could mean the building entrance.",
       "how": "How to play a reply through your intercom",
       "steps": [
-        "Select A, B or C and try the line before you answer. Check that sound comes from the phone speaker, especially if you use earbuds.",
+        "Choose a voice and check where your phone is playing audio. If you hear it in your earbuds, switch to the phone speaker.",
         "Answer the intercom. If it has a push-to-talk button, hold it while you play the reply. Keep your phone speaker near the indoor microphone.",
-        "Press Play once, then listen. Use “Just a second.” when you need time. The Stop button cuts off the current line."
+        "Tap a phrase once to play it. Release the talk button if needed and listen for a reply. Tap Stop to cut a phrase short."
       ],
       "more": "All 9 replies",
       "faq": "Questions about doorbell replies",
       "questions": [
+        [
+          "Can I play a male voice saying “Hello” or “Who is it?”",
+          "Yes. Tap “Hello?” for a greeting or “Who is it?” to ask who’s there. These are prerecorded replies. The soundboard plays them out loud and leaves your own voice unchanged."
+        ],
         [
           "Do I need a smart doorbell or an app?",
           "You can use your phone’s browser. VoiceGuard plays audio through its speaker. It doesn’t connect to a camera, unlock the door or answer automatically."
@@ -129,7 +133,7 @@
         ],
         [
           "Can I read in English and reply in another language?",
-          "Yes. Keep English in the globe menu and change Voice language. The large text shows the line that will play. The smaller English line gives its meaning."
+          "Yes. Use the globe menu to keep the screen in English and select another language for the voice. Check the translation before tapping a phrase."
         ]
       ],
       "notice": "The two Japanese voices are recordings by the developer. Each other language has three AI-generated male voices. The nine replies are fixed.",
@@ -920,10 +924,10 @@
   "guides": {
     "en": {
       "slug": "en-apartment-intercom-delivery",
-      "title": "How to Answer an Apartment Buzzer for Deliveries | VoiceGuard",
-      "desc": "Learn what to say at the lobby buzzer and at your apartment door. Try short English replies and check how to play them through an intercom from your phone.",
-      "h1": "What to say when a delivery driver buzzes your apartment",
-      "deck": "A call from the lobby and a knock on your door usually need different replies. First figure out where the driver is. Then choose a line that makes sense at that door.",
+      "title": "How to Answer an Apartment Buzzer for a Delivery | VoiceGuard",
+      "desc": "Learn how to use an apartment intercom for deliveries, from a wall handset to a buzzer that calls your phone. Try three spoken replies for different situations.",
+      "h1": "How to use an apartment intercom for deliveries",
+      "deck": "If the buzzer rings, pick up the handset or press Talk and ask “Who is it?” On a push-to-talk panel, release the button to hear the answer. If the buzzer calls your phone, answer the call as usual. The steps below show when a recorded reply can help.",
       "label": "Delivery guide",
       "jump": "Choose this reply",
       "back": "Open the English voice player",
@@ -946,7 +950,7 @@
           "Use this line when the driver is already in the right place and the delivery can be left there. For a mailroom or front desk, use the instructions in your order instead."
         ]
       ],
-      "b2": "How to make a phone reply audible",
+      "b2": "How to play a reply through a wall intercom",
       "steps": [
         [
           "Check the sound output",
@@ -962,16 +966,20 @@
         ],
         [
           "Leave time for an answer",
-          "Tap Play once. Release the talk button if needed and listen. Playing two clips too close together can make the second one hard to understand."
+          "Tap one phrase, then release the talk button if your panel uses one. Wait for the driver to reply before playing another line."
         ]
       ],
       "b3": "If your buzzer calls the same phone",
       "note": "A web page can play through the speaker. It can’t feed audio directly into a phone call or a doorbell app. A call can interrupt media playback, and noise cancellation can suppress the sound. Try a second device for playback and test the setup with someone you know.",
       "b4": "Try an English screen with a different voice language",
-      "mixed": "Suppose you read English but the driver speaks Spanish. Keep English in the globe menu and select Español under Voice language. Check the small English translation before you press Play. Changing the language won’t start playback.",
+      "mixed": "If you read English and want to reply in Spanish, open the player below. Check the English translation before tapping a phrase. Switching the voice language won’t play audio.",
       "tryMix": "Try an English screen with Spanish audio",
       "faq": "Delivery and buzzer questions",
       "questions": [
+        [
+          "Why can I hear the driver but they can’t hear me?",
+          "On a wall panel, check whether you need to hold Talk while speaking. If your own voice comes through but the recording does not, check Bluetooth and point the speaker toward the microphone. If neither works, ask the building manager how your panel handles two-way audio."
+        ],
         [
           "Does this tell the driver which apartment to visit?",
           "No. The phrases don’t include an address, apartment number or entry code. Give precise directions through the delivery service."
@@ -987,7 +995,8 @@
       ],
       "date": "Updated",
       "by": "VoiceGuard",
-      "mix": "es"
+      "mix": "es",
+      "updated": "2026-12-15"
     },
     "ko": {
       "slug": "ko-intercom-delivery",

@@ -119,6 +119,7 @@ function play(button){
  clip.addEventListener('error',error,{once:true});
  clip.addEventListener('playing',()=>{
   if(active!==run)return;
+  if(view==='en')document.dispatchEvent(new Event('vg:playing'));
   if(typeof trackEvent==='function')trackEvent('play_audio',{play_source:'phrase_row_play_button'});live.textContent=copy().playing+' · '+pages[currentVoice()].lines[key];
   cancelAnimationFrame(frame);
   draw();
