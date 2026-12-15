@@ -158,6 +158,13 @@ for(const article of extras){
  for(const [id] of article.replies)assert(doc.includes('data-phrase-link="'+id+'"'));
  assert(worker.includes('/'+article.slug));
 }
+const faqPage=await read('faq.html');
+const faqData=[...faqPage.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+  .map(m=>JSON.parse(m[1])).find(item=>item['@type']==='FAQPage');
+const visible=[...faqPage.matchAll(/<section class="card">\s*<div class="card-head"><h2>([^<]+)<\/h2><\/div>\s*<div class="article">\s*<p>([^<]+)<\/p>/g)];
+assert(visible.length>0);
+assert.deepEqual(visible.map(m=>[m[1],m[2]]),faqData.mainEntity.map(q=>[esc(q.name),esc(q.acceptedAnswer.text)]));
+assert(faqPage.includes(Object.keys(pages.ja.lines).length+'つのセリフ'));
 assert.equal(clips,315);
 assert.equal(references,156);
 for(const url of indexable)assert.equal(simulate('KR','ko','',new URL(url).pathname).status,404);

@@ -179,6 +179,8 @@ function section(old,key,anchor,fragment,before=false){
 
 function japanese(source){
   const p=pages.ja;
+  source=source.replace(/(<meta (?:name="description"|property="og:description"|name="twitter:description") content=")[^"]*"/g,
+    (_,prefix)=>prefix+esc(p.description)+'"');
   const top='<div class="vgui vg-jatop"><a id="vg-suggest" lang="en" href="/en" hidden>Open in English</a>'+globe('ja')+'</div>';
   const open='<div class="vgui vg-jalaunch">'+button('open','open',icon('globe')+esc(p.more),'aria-haspopup="dialog"')+'</div>';
   const overlay='<dialog id="vg-japanese" class="vgui" aria-label="'+esc(p.buttons[3])+'"><div class="vg-jaclose">'+button('dismiss','dismiss',icon('close')+esc(p.ui[8]))+'</div>'+surface('ja')+'</dialog>';
@@ -203,7 +205,8 @@ function privacyPage(source){
 function sitemap(source){
   const added=[...locales.filter(k=>k!=='ja').map(k=>paths[k]),...[...Object.values(guides),...resources].map(g=>'/'+g.slug)];
   const update=source.replace(/(<loc>[^<]+<\/loc>\s*<lastmod>)(\d{4}-\d{2}-\d{2})(<\/lastmod>)/g,(all,pre,day,suf)=>
-    [publicOrigin+'/',publicOrigin+'/privacy'].some(url=>pre.startsWith('<loc>'+url+'</loc>'))?pre+date+suf:all);
+    ['/','/guide','/faq','/android-intercom-voice','/ios-intercom-voice'].some(path=>pre.startsWith('<loc>'+publicOrigin+path+'</loc>'))?
+      pre+'2026-12-15'+suf:pre.startsWith('<loc>'+publicOrigin+'/privacy</loc>')?pre+date+suf:all);
   const lines=added.map(url=>'  <url>\n    <loc>'+publicOrigin+url+'</loc>\n    <lastmod>'+(['/en','/'+guides.en.slug,...resources.map(r=>'/'+r.slug)].includes(url)?guides.en.updated:date)+'</lastmod>\n  </url>').join('\n');
   return section(update,'international','</urlset>',lines,true);
 }
