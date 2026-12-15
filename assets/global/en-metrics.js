@@ -5,8 +5,8 @@
   const id = 'G-H89773GKW0';
   const key = 'vg_en_metrics_v1';
   const block = navigator.globalPrivacyControl === true || navigator.doNotTrack === '1';
-  const guide = location.pathname === '/en-apartment-intercom-delivery';
-  const page = guide ? 'delivery_guide' : 'player';
+  const guide = location.pathname !== '/en';
+  const page = guide ? (location.pathname === '/en-apartment-intercom-delivery' ? 'delivery_guide' : 'english_guide') : 'player';
   const url = new URL(location.origin + location.pathname);
   const query = new URLSearchParams(location.search);
   const tags = {

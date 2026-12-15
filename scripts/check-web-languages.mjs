@@ -149,9 +149,18 @@ for(const key of all){
   assert(doc.includes('"@type":"Article"')&&doc.includes('"@type":"BreadcrumbList"'));
  }
 }
+const extras=JSON.parse(await read('scripts/i18n/en-guides.json'));
+for(const article of extras){
+ const doc=await read(article.slug+'.html');
+ assertPage(doc,origin+'/'+article.slug,article);
+ assert((await read('en.html')).includes('href="/'+article.slug+'"'));
+ assert(doc.includes('en-lite.js') && doc.includes('data-vg-metrics'));
+ for(const [id] of article.replies)assert(doc.includes('data-phrase-link="'+id+'"'));
+ assert(worker.includes('/'+article.slug));
+}
 assert.equal(clips,315);
 assert.equal(references,156);
 for(const url of indexable)assert.equal(simulate('KR','ko','',new URL(url).pathname).status,404);
 assert(worker.includes('"/start"'));
 assert((await read('privacy.html')).includes('id="web-languages"'));
-console.log(JSON.stringify({languages:all.length,articles:Object.keys(guides).length,clips,references,permutations:count,simulatedHTTP:http+2,indexable:indexable.length}));
+console.log(JSON.stringify({languages:all.length,articles:Object.keys(guides).length+extras.length,clips,references,permutations:count,simulatedHTTP:http+2,indexable:indexable.length}));

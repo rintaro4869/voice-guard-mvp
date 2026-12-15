@@ -36,14 +36,33 @@ const icon=id=>'<svg class="'+id+'Icon '+(id==='chev'?'chev':'')+'" viewBox="0 0
 
 
 const commonHead='<link rel="stylesheet" href="/assets/global/voiceguard-'+rev+'.css" />\n<script defer src="/assets/global/voiceguard-'+rev+'.js"></script>';
+const liteScript='<script defer src="/assets/global/en-lite.js"></script>';
 const iconPath='/assets/icons/voiceguard-app-icon.png';
 const mediaUrl=publicOrigin+'/assets/icons/icon-512.png';
-function head(lang,guide=false){
- const page=pages[lang],g=guides[lang];
+const resources = JSON.parse(await read('scripts/i18n/en-guides.json'));
+const moreLinks = (skip='') => [guides.en,...resources].filter(g=>g.slug!==skip)
+  .map(g=>'<p class="vg-guide"><a href="/'+g.slug+'">'+esc(g.h1)+'</a></p>').join('');
+function englishArticle(g) {
+  const sections=g.sections.map(([heading,...body])=>
+    '<h2>'+esc(heading)+'</h2>'+body.map(t=>'<p>'+esc(t)+'</p>').join('')).join('');
+  const examples=g.replies.map(([id,reason])=>{
+    assertJSON(ids.includes(id),'Unknown audio line');
+    return '<section class="vg-case"><h3>'+esc(pages.en.lines[id])+'</h3><p>'+esc(reason)+'</p>'+
+      '<a class="vg-deep" href="/en#vg-scene" data-phrase-link="'+id+'">Find “'+esc(pages.en.lines[id])+'” in the player</a></section>';
+  }).join('');
+  return head('en',true,g)+'<main class="vgui vg-article" id="content"><header class="vg-top"><a href="/en">'+logo+'</a>'+globe('en')+'</header>'+
+    '<article class="vg-info"><nav class="vg-trail" aria-label="Breadcrumb"><a href="/en">Voice player</a> / '+esc(g.label)+'</nav>'+
+    '<h1>'+esc(g.h1)+'</h1><p class="vg-deck">'+esc(g.intro)+'</p><p class="vg-credit">VoiceGuard · <time datetime="'+g.updated+'">'+g.updated+'</time></p>'+
+    sections+'<h2>Hear the replies in three voices</h2><p>Follow a link to find the line, then tap it to play. Opening the player won’t start any sound.</p>'+
+    examples+'<p>'+esc(g.end)+'</p><p><a class="vg-primary" href="/en">Try the English voice player</a></p>'+
+    '<h2>Related guides</h2>'+moreLinks(g.slug)+disclosure('en')+'</article></main>'+footer('en',true)+picker('en')+'</body></html>\n';
+}
+function head(lang,guide=false,g=guides[lang]){
+ const page=pages[lang];
  const url=publicOrigin+(guide?'/'+g.slug:paths[lang]),title=guide?g.title:page.title,description=guide?g.desc:page.description;
  const site={'@type':'WebSite','@id':publicOrigin+'/#website',url:publicOrigin+'/',name:'VoiceGuard'};
  const publisher={'@type':'Organization',name:'VoiceGuard',url:publicOrigin+'/',logo:{'@type':'ImageObject',url:mediaUrl}};
- const entity=guide?{'@type':'Article',headline:g.h1,description,url,inLanguage:lang,datePublished:date,dateModified:g.updated||date,
+ const entity=guide?{'@type':'Article',headline:g.h1,description,url,inLanguage:lang,datePublished:g.published||date,dateModified:g.updated||date,
    mainEntityOfPage:{'@type':'WebPage','@id':url},author:publisher,publisher}
  :{'@type':'WebApplication',name:'VoiceGuard',alternateName:title,description,url,inLanguage:lang,applicationCategory:'UtilitiesApplication',operatingSystem:'Web',image:mediaUrl,offers:{'@type':'Offer',price:'0',priceCurrency:'USD'},featureList:page.situations,browserRequirements:'JavaScript, HTML5 audio'};
  const pageData={'@context':'https://schema.org','@graph':[site,{'@type':'WebPage','@id':url,name:title,url,inLanguage:lang,description,isPartOf:{'@id':site['@id']},mainEntity:{'@id':url+'#content'}},{...entity,'@id':url+'#content'}]};
@@ -53,7 +72,7 @@ function head(lang,guide=false){
   '<link rel="icon" type="image/png" href="/assets/icons/icon-192.png" />','<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png" />',
   og('site_name','VoiceGuard'),og('type',guide?'article':'website'),og('locale',page.loc),og('title',title),og('description',description),og('url',url),og('image',mediaUrl),og('image:alt','VoiceGuard'),
   tag('twitter:card','summary'),tag('twitter:title',title),tag('twitter:description',description),tag('twitter:image',mediaUrl),
-  jsonLD(pageData),commonHead,'</head>','<body class="vgbody" data-page="'+(guide?'guide':'player')+'">'].filter(Boolean).join('\n');
+  jsonLD(pageData),lang==='en'?commonHead.split('\n')[0]+(guide?liteScript:''):commonHead,'</head>','<body class="vgbody" data-page="'+(guide?'guide':'player')+'">'].filter(Boolean).join('\n');
 }
 const logo='<div class="vg-logo" lang="en" dir="ltr"><img src="'+iconPath+'" alt="" width="42" height="42" />VoiceGuard</div>';
 function globe(k){return '<button type="button" class="vg-globe vg-white" aria-haspopup="dialog" data-vg="ui" aria-label="'+esc(pages[k].ui[5]+' · '+pages[k].name)+'">'+icon('globe')+'<bdi lang="'+k+'" class="'+(iconData[k].length>8?'vg-longname':'')+'">'+esc(iconData[k])+'</bdi>'+icon('chev')+'</button>'}
@@ -97,7 +116,7 @@ const enMetrics = `<aside class="vg-info" data-vg-metrics hidden style="margin:1
   <button type="button" data-deny style="padding:.7rem 1rem">Turn off analytics</button>
 </aside><script defer src="/assets/global/en-metrics.js"></script>`;
 function footer(k,article=false){const p=pages[k];return (k==='en'?enMetrics:'')+'<footer class="vg-info">'+nav(k,article)+entry(k)+'<p class="vg-foot"><a href="'+paths[k]+'">VoiceGuard</a><a href="/privacy#web-languages">'+esc(p.privacy)+'</a></p></footer>'}
-function articleLink(k){const g=guides[k];return g?'<p class="vg-guide"><a href="/'+g.slug+'">'+esc(g.h1)+'</a></p>':''}
+function articleLink(k){if(k==='en')return moreLinks();const g=guides[k];return g?'<p class="vg-guide"><a href="/'+g.slug+'">'+esc(g.h1)+'</a></p>':''}
 function examples(k){const p=pages[k];return '<h2>'+esc(p.buttons[5])+'</h2><dl class="vg-examples">'+['okidoki','dotira','shoushou'].map((id,j)=>'<dt>'+esc(p.situations[j])+'</dt><dd>'+button('choose','ex',phr(k,id),'data-id="'+id+'"')+'</dd>').join('')+'</dl><details class="vg-more-ex"><summary>'+esc(p.ui[7])+'</summary><ul>'+ids.map(id=>'<li>'+button('choose','ex',phr(k,id),'data-id="'+id+'"')+'</li>').join('')+'</ul></details>'}
 const appLabels = {
   en: 'View on the App Store',
@@ -125,7 +144,7 @@ function withTabs(k, html) {
   assertJSON(appLabels[k], 'Missing App Store label for '+k);
   const promo = `<a class="vg-app-promo" href="https://apps.apple.com/app/id6803588933" target="_blank" rel="noopener noreferrer"><img src="/assets/icons/voiceguard-app-icon.png" width="48" height="48" alt="" loading="lazy"><span><strong dir="ltr">VoiceGuard · iPhone</strong><br>${esc(appLabels[k])}</span></a>`;
   const heading = k==='en' ? '<h1 style="font-size:1.5rem;line-height:1.25">Answer the door with a male voice</h1>' : '<h2>'+esc(pages[k].ui[0])+'</h2>';
-  return html.replace('</head>',head+'</head>')
+  return html.replace('</head>',head+(k==='en'?liteScript:'')+'</head>')
     .replace(/(<body[^>]*>)/,'$1<div id="voiceguard-tabs"></div>')
     .replace('<div class="vg-info vg-notes">', '$&'+(k==='en'?heading+promo:promo+heading));
 }
@@ -143,7 +162,7 @@ function articleHTML(k){
  '<h2>'+esc(g.b1)+'</h2>'+g.choices.map(([h,id,s])=>'<section class="vg-case"><h3>'+esc(h)+'</h3><p>'+esc(s)+'</p>'+target(id,g.jump+' · '+p.lines[id])+'</section>').join('')+
  '<h2>'+esc(g.b2)+'</h2><ol>'+g.steps.map(([h,s])=>'<li><strong>'+esc(h)+'</strong><p>'+esc(s)+'</p></li>').join('')+'</ol>'+
  '<h2>'+esc(g.b3)+'</h2><p>'+esc(g.note)+'</p><h2>'+esc(g.b4)+'</h2><p>'+esc(g.mixed)+'</p><p><a href="'+base+'#vg-scene" data-voice-link="'+g.mix+'">'+esc(g.tryMix)+'</a></p>'+
- qa(g.faq,g.questions)+'<p><a class="vg-primary" href="'+base+'">'+esc(g.back)+'</a></p>'+disclosure(k)+'</article></main>'+footer(k,true)+picker(k)+'</body></html>\n';
+ qa(g.faq,g.questions)+(k==='en'?moreLinks(g.slug):'')+'<p><a class="vg-primary" href="'+base+'">'+esc(g.back)+'</a></p>'+disclosure(k)+'</article></main>'+footer(k,true)+picker(k)+'</body></html>\n';
 }
 
 function section(old,key,anchor,fragment,before=false){
@@ -182,10 +201,10 @@ function privacyPage(source){
   return section(source,'language-privacy','<h2>Webサイトについて</h2>',text);
 }
 function sitemap(source){
-  const added=[...locales.filter(k=>k!=='ja').map(k=>paths[k]),...Object.values(guides).map(g=>'/'+g.slug)];
+  const added=[...locales.filter(k=>k!=='ja').map(k=>paths[k]),...[...Object.values(guides),...resources].map(g=>'/'+g.slug)];
   const update=source.replace(/(<loc>[^<]+<\/loc>\s*<lastmod>)(\d{4}-\d{2}-\d{2})(<\/lastmod>)/g,(all,pre,day,suf)=>
     [publicOrigin+'/',publicOrigin+'/privacy'].some(url=>pre.startsWith('<loc>'+url+'</loc>'))?pre+date+suf:all);
-  const lines=added.map(url=>'  <url>\n    <loc>'+publicOrigin+url+'</loc>\n    <lastmod>'+(['/en','/'+guides.en.slug].includes(url)?guides.en.updated:date)+'</lastmod>\n  </url>').join('\n');
+  const lines=added.map(url=>'  <url>\n    <loc>'+publicOrigin+url+'</loc>\n    <lastmod>'+(['/en','/'+guides.en.slug,...resources.map(r=>'/'+r.slug)].includes(url)?guides.en.updated:date)+'</lastmod>\n  </url>').join('\n');
   return section(update,'international','</urlset>',lines,true);
 }
 assertJSON(locales.length===12&&Object.keys(pages).length===12&&ids.length===9&&Object.keys(levels).length===315&&/^\d{4}-\d\d-\d\d$/.test(date),'Language data incomplete');
@@ -207,6 +226,7 @@ for(const k of locales){
 }
 const js='(()=>{\n"use strict";\n'+makeLocalePolicy.toString()+'\nconst marks='+jsString(marks)+';\nconst icon='+icon.toString()+';\nconst pages='+jsString(client)+';\nconst levels='+jsString(levels)+';\n'+await read('scripts/i18n/player.js')+'\n})();\n';
 output('assets/global/voiceguard-'+rev+'.js',js);
+for(const g of resources)output(g.slug+'.html',englishArticle(g));
 output('index.html',japanese(await read('index.html')).replace('「9つのセリフと外国語の音声」を開き、','地球儀をタップして、'));
 output('privacy.html',privacyPage(await read('privacy.html')));
 output('sitemap.xml',sitemap(await read('sitemap.xml')));

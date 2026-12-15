@@ -1,0 +1,97 @@
+[
+  {
+    "slug": "en-leave-at-my-door",
+    "title": "“Leave at My Door” in an Apartment: Delivery Notes | VoiceGuard",
+    "desc": "Does “leave at my door” mean the lobby or your apartment door? Copy a delivery note for the right spot and hear what to say when the driver calls.",
+    "label": "Delivery notes",
+    "h1": "What does “leave at my door” mean in an apartment?",
+    "intro": "A driver at the building entrance and a customer upstairs may have different doors in mind. Write “my apartment door” or “the lobby delivery shelf” in your order. If the driver can’t reach that spot, tell them how to contact you.",
+    "sections": [
+      [
+        "Three delivery instructions you can copy",
+        "Choose the note that fits your building. These are messages to type into your order. The shorter lines below are the ones you can play out loud."
+      ],
+      [
+        "Outside your apartment",
+        "“Please leave the order outside my apartment door, to the side so the door can open. If you can’t get upstairs, please message me in the app.”",
+        "If the door swings out, a drink left in front of it can tip over as you open it. A few extra words about placement can save a spill."
+      ],
+      [
+        "On a shared delivery shelf",
+        "“Please leave the bag on the lobby delivery shelf next to the mailboxes. No need to come upstairs.”",
+        "Replace “next to the mailboxes” with a landmark the driver can see. Check that the building allows deliveries there."
+      ],
+      [
+        "At a staffed front desk",
+        "“Please leave the package with the front desk if they can accept it. Otherwise, please message me before leaving it.”",
+        "A staffed desk and an empty lobby are different drop-off points. If the order requires a handoff or a signature, check the options on your order first."
+      ]
+    ],
+    "replies": [
+      [
+        "dotira",
+        "If the buzzer rings, ask who’s there before giving directions."
+      ],
+      [
+        "okidoki",
+        "Once the driver is at the right door, you can make the short request."
+      ],
+      [
+        "arigatou",
+        "Use this after the driver confirms the drop-off."
+      ]
+    ],
+    "end": "If the driver asks “Which door?” and needs the floor or unit number, use your delivery app. VoiceGuard can play a short reply, but it can’t read your custom note or send a message.",
+    "home": "Voice player",
+    "updated": "2026-12-15",
+    "published": "2026-12-15"
+  },
+  {
+    "slug": "en-door-replies",
+    "title": "What to Say When Someone Knocks: 5 Short Replies | VoiceGuard",
+    "desc": "Hear five short ways to answer a knock, ask for a moment or politely decline a sales pitch. Play recorded English replies in three male voices from your phone.",
+    "label": "Door replies",
+    "h1": "What to say when someone knocks on your door",
+    "intro": "“Who is it?” asks the visitor to identify themselves. “Just a second” asks them to wait. “No, thanks” ends an offer. If you choose to reply, start with what you want the person outside to do next.",
+    "sections": [
+      [
+        "A greeting or a question?",
+        "“Hello?” lets the other person take the lead. “Who is it?” asks for a specific answer. For example, if you can hear a voice through a buzzer but missed the name, the question is clearer than a second greeting."
+      ],
+      [
+        "A pause can sound like a promise",
+        "“Just a second” usually suggests you’ll be back. It works when you’re pausing a meeting to hear the visitor. If you already know you want to decline, a short “No, thanks” is clearer."
+      ],
+      [
+        "How to turn down a doorstep sales pitch",
+        "If someone asks, “Would you like a quote?” try “No, thanks.” If they ask whether you need help with something, “I’m good, thanks” is a casual way to decline in American English. Neither phrase needs an explanation."
+      ]
+    ],
+    "replies": [
+      [
+        "hai",
+        "Greet someone you’re expecting."
+      ],
+      [
+        "dotira",
+        "Ask the visitor to identify themselves."
+      ],
+      [
+        "shoushou",
+        "Ask for time to finish what you’re doing."
+      ],
+      [
+        "kekkou",
+        "Decline a specific offer."
+      ],
+      [
+        "daijobu",
+        "Say you don’t need assistance."
+      ]
+    ],
+    "end": "You can also choose not to answer. The soundboard only plays a recording when you tap a phrase. It doesn’t tell you who is outside, contact anyone or control your lock.",
+    "home": "Voice player",
+    "updated": "2026-12-15",
+    "published": "2026-12-15"
+  }
+]

@@ -1,5 +1,5 @@
 const CACHE_PREFIX = "voiceguard-static-";
-const CACHE_NAME = `${CACHE_PREFIX}en-20261215c`;
+const CACHE_NAME = `${CACHE_PREFIX}articles-20261215d`;
 
 const CORE_ASSETS = [
   "/",
@@ -23,8 +23,8 @@ const CORE_ASSETS = [
 ];
 
 // Only cache explicit language URLs. /start is personalized and never cached.
-const LANGUAGE_PAGES = new Set(["/en","/ko","/zh-hans","/hi","/es","/fr","/ar","/pt-br","/id","/bn","/ru","/en-apartment-intercom-delivery","/ko-intercom-delivery"]);
-const GLOBAL_ASSETS = ["/assets/global/en-metrics.js","/assets/global/tabs15.js",
+const LANGUAGE_PAGES = new Set(["/en","/ko","/zh-hans","/hi","/es","/fr","/ar","/pt-br","/id","/bn","/ru","/en-apartment-intercom-delivery","/ko-intercom-delivery","/en-door-replies","/en-leave-at-my-door"]);
+const GLOBAL_ASSETS = ["/assets/global/en-lite.js","/assets/global/en-metrics.js","/assets/global/tabs15.js",
   "/assets/global/voiceguard-20261214a.css",
   "/assets/global/voiceguard-20261214a.js",
   "/assets/icons/voiceguard-app-icon.png"
@@ -38,7 +38,14 @@ async function prepareOfflineAssets() {
     .filter(url => url.origin === self.location.origin).map(url => url.pathname));
   const local = [...visible].filter(p => LANGUAGE_PAGES.has(p));
   const jp = !local.length || visible.has("/") || visible.has("/index.html");
-  const entries = new Set([...GLOBAL_ASSETS, ...local, ...(jp ? CORE_ASSETS : [])]);
+  const englishOnly = !jp && local.every(p => p === '/en' || p.startsWith('/en-'));
+  const shared = GLOBAL_ASSETS.filter(path => {
+    if (!englishOnly) return true;
+    if (path.endsWith('20261214a.js')) return false;
+    if (path.endsWith('/tabs15.js')) return local.includes('/en');
+    return true;
+  });
+  const entries = new Set([...shared, ...local, ...(jp ? CORE_ASSETS : [])]);
   const cache = await caches.open(CACHE_NAME);
   await cache.addAll([...entries].map(path => new Request(path, {cache: "reload"})));
   return self.skipWaiting();
