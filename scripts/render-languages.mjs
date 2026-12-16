@@ -233,7 +233,8 @@ function privacyPage(source){
 function sitemap(source){
   const added=[...locales.filter(k=>k!=='ja').map(k=>paths[k]),...[...Object.values(guides),...resources,...marketGuides].map(g=>'/'+g.slug)];
   const update=source.replace(/(<loc>[^<]+<\/loc>\s*<lastmod>)(\d{4}-\d{2}-\d{2})(<\/lastmod>)/g,(all,pre,day,suf)=>
-    ['/','/guide','/faq','/android-intercom-voice','/ios-intercom-voice'].some(path=>pre.startsWith('<loc>'+publicOrigin+path+'</loc>'))?
+    ['/','/guide','/blog-okihai-security'].some(path=>pre.startsWith('<loc>'+publicOrigin+path+'</loc>'))?
+      pre+'2026-12-16'+suf:['/faq','/android-intercom-voice','/ios-intercom-voice'].some(path=>pre.startsWith('<loc>'+publicOrigin+path+'</loc>'))?
       pre+'2026-12-15'+suf:pre.startsWith('<loc>'+publicOrigin+'/privacy</loc>')?pre+date+suf:all);
   const lines=added.map(url=>'  <url>\n    <loc>'+publicOrigin+url+'</loc>\n    <lastmod>'+('2026-12-15')+'</lastmod>\n  </url>').join('\n');
   return section(update,'international','</urlset>',lines,true);
