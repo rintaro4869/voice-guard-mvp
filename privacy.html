@@ -40,7 +40,7 @@
     <div class="badge">サイト情報</div>
     <h1>プライバシーポリシー</h1>
     <p>iOSアプリ「ひとり防犯ボイス」および当Webサイトにおける個人情報の取り扱いについてご説明します。</p>
-    <div class="page-meta">最終更新日　2026年12月14日</div>
+    <div class="page-meta">最終更新日　2026年12月23日</div>
     <div class="hero-actions">
       <a class="btn primary" href="./">アプリに戻る</a>
     </div>
@@ -66,10 +66,10 @@
       <h2>アプリ内広告について</h2>
       <p>無料版では、広告配信のためGoogle Mobile Ads SDK（Google AdMob）を利用します。Googleは広告の配信、効果測定、不正利用防止、サービス改善のため、IPアドレスから推定されるおおよその位置情報、端末識別子、広告データ、アプリ内の操作情報、クラッシュ情報、パフォーマンス情報等を収集する場合があります。</p>
       <ul>
-        <li>当アプリは、App Tracking Transparencyによる追跡許可を要求せず、広告識別子（IDFA）を利用した追跡を行いません。</li>
+        <li>アプリのバージョン1.3.0以前では、App Tracking Transparency（ATT）による追跡許可を要求せず、広告識別子（IDFA）を利用した追跡を行いません。バージョン1.3.1以降では、広告効果測定のため、AppleのATTで任意の許可を求める場合があります。許可した場合に限り、広告識別子（IDFA）が利用される場合があります。拒否または制限の場合もアプリの主要機能を利用でき、IDFAを用いた追跡は行いません。</li>
         <li>広告リクエストでは、パーソナライズ広告を無効にする設定を使用します。</li>
-        <li>法令上同意が必要な地域では、Google User Messaging Platformを通じて同意またはプライバシーの選択肢を表示します。同意状況により広告が表示されない場合があります。</li>
-        <li>アプリ内で広告を非表示にする商品を購入すると、以後バナー広告の読み込みと表示を停止します。購入状態の確認にはAppleのStoreKitを利用します。</li>
+        <li>法令上同意が必要な地域では、Google User Messaging Platformを通じて同意またはプライバシーの選択肢を表示します。同意状況により広告が表示されない場合があります。バージョン1.3.1以降では、ATTを拒否または制限していても、UMP等の同意条件が広告を許容する場合は広告が表示されることがあります。</li>
+        <li>アプリ内で広告を非表示にする商品を購入すると、以後バナー広告の読み込みと表示を停止します。購入状態の確認にはAppleのStoreKitを利用します。バージョン1.3.1以降では、広告非表示商品を購入済みの場合、ATTの許可も要求しません。</li>
       </ul>
       <p>Googleによるデータの取り扱いは、<a href="https://policies.google.com/privacy?hl=ja" target="_blank" rel="noopener noreferrer">Googleプライバシーポリシー</a>をご確認ください。</p>
     </section>
@@ -85,7 +85,7 @@
       </ul>
       <h3>保存期間と削除のご相談</h3>
       <p>端末内の設定はアプリを削除すると消えます。Appleが管理する購入履歴は残ります。Google アナリティクスのユーザー・イベント単位のデータは、設定された保持期間を過ぎると順次削除されます。集計済みのレポートはその後も残る場合があります。Crashlyticsのクラッシュ記録と関連識別子は、Googleが90日間保持した後、削除処理を開始します。</p>
-      <p>広告に関する同意は、対象地域でアプリのガイドに表示されるプライバシー設定から変更できます。データの取り扱い、同意の撤回や削除のご相談は<a href="./about#contact">お問い合わせ窓口</a>で承ります。アカウント登録がないため、ご本人のデータを特定できない場合があります。</p>
+      <p>広告に関する同意は、対象地域でアプリのガイドに表示されるプライバシー設定から変更できます。バージョン1.3.1以降のATTの許可はiPhoneの設定から変更できます。データの取り扱い、同意の撤回や削除のご相談は<a href="./about#contact">お問い合わせ窓口</a>で承ります。アカウント登録がないため、ご本人のデータを特定できない場合があります。</p>
       <p><a href="https://support.google.com/analytics/answer/10285841?hl=ja">Google アナリティクスの収集項目</a>、<a href="https://support.google.com/analytics/answer/7667196?hl=ja">データの保持期間</a>、<a href="https://firebase.google.com/support/privacy?hl=ja">Firebaseのプライバシーとセキュリティ</a>もご覧ください。</p>
     </section>
 
@@ -94,7 +94,7 @@
       <p>VoiceGuard plays the included replies on your iPhone. It does not record audio, access your microphone, or send your chosen phrase or voice for analysis. No account is required.</p>
       <p>We use Google Analytics for Firebase to understand app use, playback errors and purchases. Google processes an app installation identifier, device and OS details, approximate location inferred from IP, screen views, playback status, purchase and restore attempts, and ad-free status. Apple handles payments through StoreKit. We send verified purchase details such as product ID, name, price and currency to Google for measurement. We do not receive payment card numbers.</p>
       <p>In the Japanese interface, we may randomly assign one of two labels to the same purchase button and store the choice on your device. We compare how often each label is shown, tapped and followed by a purchase. Both labels lead to the same prices and benefits.</p>
-      <p>Google AdMob may process identifiers, approximate location, ad interactions and diagnostics to show and measure ads and prevent fraud. We disable ad personalization and do not request permission to track you using the advertising identifier. Where available, you can change your ad consent choices in the guide. An ad-free purchase stops banner ads. Analytics and crash reporting remain active.</p>
+      <p>Google AdMob may process identifiers, approximate location, ad interactions and diagnostics to show and measure ads and prevent fraud. Ad personalization is disabled. Versions up to 1.3.0 do not request App Tracking Transparency (ATT) permission or use the advertising identifier (IDFA) for tracking. Starting with version 1.3.1, the free app may ask for optional ATT permission to measure ad performance. The IDFA may be used only if you allow tracking. If permission is denied or restricted, the app does not use the IDFA for tracking. Voice playback and other core features remain available. Ads may still appear when your consent choices, managed through Google’s User Messaging Platform (UMP) where required, allow them. Where available, you can change ad consent choices in the guide and ATT permission in iPhone Settings. An ad-free purchase stops banner ads; starting with version 1.3.1, purchasers are not asked for ad-related ATT permission. Analytics and crash reporting remain active.</p>
       <p>Uninstalling the app removes local settings but does not remove your purchase history with Apple. Google deletes user and event data under the <a href="https://support.google.com/analytics/answer/7667196">Analytics retention settings</a>. Aggregate reports may remain. <a href="https://firebase.google.com/support/privacy">Firebase Crashlytics</a> uses crash logs, device and software details and installation identifiers for debugging. Google begins removing crash traces and related identifiers after 90 days.</p>
       <p>For questions, consent withdrawal or deletion requests, <a href="./about#contact">contact us</a>. We may be unable to identify individual records because the app has no user accounts. See <a href="https://policies.google.com/privacy">Google’s Privacy Policy</a> for details.</p>
     </section>
