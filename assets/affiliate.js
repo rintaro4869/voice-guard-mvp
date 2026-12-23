@@ -119,13 +119,14 @@
     elements.forEach(function (el) {
       attachClickHandler(el);
     });
+    return elements.length;
   }
 
   /**
-   * Main init: fetch affiliate-links.json, inject hrefs, attach handlers.
+   * Main init: only request the catalog on pages with an active affiliate placement.
    */
   function init() {
-    bindClicks();
+    if (!bindClicks()) return;
     fetch(LINKS_URL)
       .then(function (res) {
         if (!res.ok) {

@@ -43,9 +43,9 @@
         ↓ 外部CTA「楽天で見る」「Amazonで見る」
 
 [外部購入]
-  https://a.r10.to/hkx0UH（楽天 Eufy ドアホン）
-  https://a.r10.to/hFtdXV（楽天 防犯ブザー）
-  https://a.r10.to/h5AGFu（楽天 サンリオ防犯ブザー）
+  [旧リンク掲載停止・発行元未確認]（楽天 Eufy ドアホン）
+  [旧リンク掲載停止・発行元未確認]（楽天 防犯ブザー）
+  [旧リンク掲載停止・発行元未確認]（楽天 サンリオ防犯ブザー）
   https://www.amazon.co.jp/s?k=... （Amazon検索）
 ```
 
@@ -101,7 +101,7 @@
 | `slot` | string | ページ内の位置 | `hero`, `main`, `bottom` |
 | `item` | string | 商品カテゴリ | `doorphone`, `buzzer`, `buzzer_design` |
 | `network` | string | アフィリエイトネットワーク | `rakuten`, `amazon` |
-| `destination` | string | 遷移先URL | `https://a.r10.to/hkx0UH` |
+| `destination` | string | 遷移先URL | `[旧リンク掲載停止・発行元未確認]` |
 
 ### 送出ロジック
 ```javascript

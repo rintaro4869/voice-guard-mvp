@@ -41,18 +41,29 @@ test('entry report accepts authored tuple only; no raw affiliate URL, click labe
   assert.match(src,/if \(isAffiliate\) return;/);
   assert.doesNotMatch(read('assets/affiliate.js'),/\bdestination:|\blink_label:/);
 });
-test('existing merchant artifact matches its catalog and clear PR appears before each placement',()=>{
-  for(const [page,count] of [['recommend-buzzer',5],['recommend-intercom',2]]){
-    const html=read(page+'.html');let n=0;
-    for(const section of html.split('<section ').slice(1)){
-      const anchors=[...section.matchAll(/<a [^>]*href="([^"]*)"[^>]*data-aff-key="([^"]+)"[^>]*>/g)];
-      if(!anchors.length)continue;
-      assert.ok(section.indexOf('広告（PR）')>=0&&section.indexOf('広告（PR）')<section.indexOf(anchors[0][0]));
-      for(const [,href,key] of anchors){assert.equal(href,catalog[key].primaryUrl);n++}
+test('no live affiliate data; existing placements are now ordinary untagged retail search links',()=>{
+  assert.deepEqual(catalog, {});
+  for(const [page,count,groups] of [['recommend-buzzer',5,3],['recommend-intercom',2,2]]){
+    const html=read(page+'.html');
+    const anchors=[...html.matchAll(/<a [^>]*href="(https:\/\/search\.rakuten\.co\.jp\/[^"]+)"[^>]*>[^<]+<\/a>/g)];
+    assert.equal(anchors.length,count);
+    assert.equal((html.match(/通常の商品検索（報酬なし）/g)||[]).length,groups);
+    assert.doesNotMatch(html,/data-aff-key=|a\.r10\.to|hb\.afl\.rakuten\.co\.jp|広告（PR）/);
+    for(const [,href] of anchors){
+      const u=new URL(href);assert.equal(u.hostname,'search.rakuten.co.jp');
+      assert.ok(u.pathname.startsWith('/search/mall/'));assert.equal(u.search,'');assert.equal(u.hash,'');
     }
-    assert.equal(n,count);
   }
   assert.doesNotMatch(read('index.html'),/data-aff-key=/);
+  assert.match(read('disclosure.html'),/現在、Webの商品アフィリエイトリンクの掲載を停止しています/);
+  assert.match(read('privacy.html'),/現在、Webの商品アフィリエイトリンクの掲載を停止/);
+});
+test('no active placements means no affiliate catalog request, events or bindings',()=>{
+  let requests=0,events=0;
+  const window={gtag:()=>events++};
+  const document={readyState:'complete',querySelectorAll:()=>[]};
+  vm.runInNewContext(read('assets/affiliate.js'),{window,document,URL,fetch:()=>{requests++;throw Error()}});
+  assert.equal(requests,0);assert.equal(events,0);
 });
 test('the CTA records one first-party aff_click even while catalog fetch is pending; paid URLs are not transmitted',async()=>{
   const events=[], bindings=[], attrs={'data-aff-key':'rakuten_buzzer_primary','data-slot':'compare','data-item':'buzzer','data-network':'rakuten',href:testHref};
@@ -62,8 +73,8 @@ test('the CTA records one first-party aff_click even while catalog fetch is pend
   const document={readyState:'complete',querySelectorAll:()=>[anchor]};
   vm.runInNewContext(read('assets/affiliate.js'),{window,document,URL,fetch:()=>new Promise(done=>finish=done)});
   assert.equal(bindings.length,1);bindings[0](); // Synthetic function, no navigation or network event.
-  finish({ok:true,json:async()=>catalog});await new Promise(r=>setImmediate(r));
-  assert.equal(bindings.length,1);assert.equal(attrs.href,catalog.rakuten_buzzer_primary.url);
+  finish({ok:true,json:async()=>({rakuten_buzzer_primary:sample})});await new Promise(r=>setImmediate(r));
+  assert.equal(bindings.length,1);assert.equal(attrs.href,sample.url);
   assert.equal(events.length,1);assert.equal(events[0][1],'aff_click');
   assert.doesNotMatch(JSON.stringify(events),/https?:|private|fixture-base/);
 });
