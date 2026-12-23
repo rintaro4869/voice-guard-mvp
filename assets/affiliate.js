@@ -24,7 +24,8 @@
 
     try {
       var url = new URL(value);
-      if (url.protocol !== 'https:' || !ALLOWED_AFFILIATE_HOSTS[url.hostname]) {
+      if (url.protocol !== 'https:' || url.username || url.password || url.port ||
+          !Object.prototype.hasOwnProperty.call(ALLOWED_AFFILIATE_HOSTS, url.hostname)) {
         return '';
       }
       return url.href;
@@ -48,35 +49,6 @@
     };
   }
 
-  function readEntryParams() {
-    if (window.__vgMonetizationEntry) {
-      return window.__vgMonetizationEntry;
-    }
-
-    try {
-      var params = new URLSearchParams(window.location.search);
-      var entry = {
-        from: normalizeAnalyticsValue(params.get('mt_from'), 80),
-        slot: normalizeAnalyticsValue(params.get('mt_slot'), 80),
-        kind: normalizeAnalyticsValue(params.get('mt_kind'), 80)
-      };
-      window.__vgMonetizationEntry = entry;
-      return entry;
-    } catch (error) {
-      var fallbackEntry = {
-        from: '',
-        slot: '',
-        kind: ''
-      };
-      window.__vgMonetizationEntry = fallbackEntry;
-      return fallbackEntry;
-    }
-  }
-
-  function trimLabel(text) {
-    return (text || '').replace(/\s+/g, ' ').trim().slice(0, 80);
-  }
-
   /**
    * Fire aff_click tracking event via gtag or dataLayer.
    * Silently skips if neither is available.
@@ -96,16 +68,15 @@
    */
   function attachClickHandler(el) {
     el.addEventListener('click', function () {
-      var entry = readEntryParams();
+      var entry = typeof window.vgReadMonetizationEntry === 'function'
+        ? window.vgReadMonetizationEntry() : { from: '', slot: '', kind: '' };
       var params = {
         page: normalizeAnalyticsValue(window.location.pathname, 160),
         slot: normalizeAnalyticsValue(el.getAttribute('data-slot'), 80),
         item: normalizeAnalyticsValue(el.getAttribute('data-item'), 80),
         network: normalizeAnalyticsValue(el.getAttribute('data-network'), 40),
-        destination: normalizeAnalyticsValue(el.href || el.getAttribute('href'), 500),
         aff_key: normalizeAnalyticsValue(el.getAttribute('data-aff-key'), 80),
         aff_status: normalizeAnalyticsValue(el.getAttribute('data-aff-status'), 40),
-        link_label: trimLabel(el.textContent),
         entry_from: entry.from,
         entry_slot: entry.slot,
         entry_kind: entry.kind
@@ -137,16 +108,13 @@
           }
         }
       }
-      // Always attach handler (even if key not found, fallback href is used)
-      attachClickHandler(el);
     });
   }
 
   /**
-   * Attach click handlers using fallback hrefs only
-   * (called when JSON fetch fails).
+   * Register once before fetching; a slow/failed catalog must not lose the first click.
    */
-  function injectFallbackHandlers() {
+  function bindClicks() {
     var elements = document.querySelectorAll('[data-aff-key]');
     elements.forEach(function (el) {
       attachClickHandler(el);
@@ -157,6 +125,7 @@
    * Main init: fetch affiliate-links.json, inject hrefs, attach handlers.
    */
   function init() {
+    bindClicks();
     fetch(LINKS_URL)
       .then(function (res) {
         if (!res.ok) {
@@ -168,8 +137,7 @@
         injectLinks(linksMap);
       })
       .catch(function () {
-        // Graceful degradation: fallback hrefs remain, just attach click handlers
-        injectFallbackHandlers();
+        // Static links and the already-registered handlers remain usable.
       });
   }
 

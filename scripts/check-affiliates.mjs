@@ -13,7 +13,7 @@ const jsonReportPath = path.join(reportDir, 'affiliate-health.json');
 const mdReportPath = path.join(reportDir, 'affiliate-health.md');
 
 const args = new Set(process.argv.slice(2));
-const writeMode = args.has('--write');
+// --write is accepted for the existing workflow, but health reports never alter serving state.
 const DEFAULT_TIMEOUT_MS = 15000;
 const DEFAULT_MAX_BODY_BYTES = 2 * 1024 * 1024;
 const MAX_CONFIGURED_BODY_BYTES = 10 * 1024 * 1024;
@@ -78,7 +78,7 @@ export function validateAffiliateUrl(value, fieldName = 'url') {
     throw new Error(fieldName + ' must be an absolute URL');
   }
 
-  if (parsed.protocol !== 'https:' || !ALLOWED_AFFILIATE_HOSTS.has(parsed.hostname)) {
+  if (parsed.protocol !== 'https:' || parsed.username || parsed.password || parsed.port || !ALLOWED_AFFILIATE_HOSTS.has(parsed.hostname)) {
     throw new Error(fieldName + ' is not an approved HTTPS affiliate URL');
   }
 
@@ -154,23 +154,6 @@ function normalizeEntry(key, value) {
   };
 }
 
-function serializeEntry(entry) {
-  const nextEntry = {
-    label: entry.label,
-    network: entry.network,
-    status: entry.status,
-    url: entry.url,
-    primaryUrl: entry.primaryUrl,
-    fallbackUrl: entry.fallbackUrl
-  };
-
-  if (entry.unavailablePatterns.length > 0) {
-    nextEntry.unavailablePatterns = entry.unavailablePatterns;
-  }
-
-  return nextEntry;
-}
-
 function buildSearchText(url, body) {
   return [url, body]
     .filter(Boolean)
@@ -184,6 +167,14 @@ function findMatchedPattern(text, patterns) {
   }) || '';
 }
 
+// Accept only a manually matched, untagged item landing page: never resolve a tracking
+// shortlink as a health check. Manual redirects protect against counting redirect hops.
+export function canonicalHealthUrl(value) {
+  if (typeof value !== 'string' || !/^https:\/\/item\.rakuten\.co\.jp\/[a-zA-Z0-9_-]+\/[a-zA-Z0-9_.-]+\/?$/.test(value)) return '';
+  const url = new URL(value);
+  return url.href === value && url.pathname.split('/').filter(Boolean).length === 2 ? value : '';
+}
+
 async function fetchPage(url, patterns) {
   const controller = new AbortController();
   const timeoutId = setTimeout(function () {
@@ -192,7 +183,7 @@ async function fetchPage(url, patterns) {
 
   try {
     const response = await fetch(url, {
-      redirect: 'follow',
+      redirect: 'manual',
       signal: controller.signal,
       headers: {
         'user-agent': 'VoiceGuardAffiliateChecker/1.0 (+https://voiceguardhitoribouhan.pages.dev)',
@@ -228,98 +219,19 @@ async function fetchPage(url, patterns) {
   }
 }
 
-async function inspectEntry(entry) {
-  if (!entry.primaryUrl) {
-    return {
-      key: entry.key,
-      label: entry.label,
-      network: entry.network,
-      status: 'error',
-      activeUrl: entry.url,
-      primaryUrl: '',
-      fallbackUrl: entry.fallbackUrl,
-      finalUrl: '',
-      httpStatus: null,
-      reason: 'missing_primary_url',
-      matchedPattern: '',
-      nextUrl: entry.url,
-      nextStatus: 'error'
-    };
-  }
-
-  const patterns = defaultUnavailablePatterns.concat(entry.unavailablePatterns);
-  const primaryResult = await fetchPage(entry.primaryUrl, patterns);
-
-  if (primaryResult.ok) {
-    return {
-      key: entry.key,
-      label: entry.label,
-      network: entry.network,
-      status: 'ok',
-      activeUrl: entry.primaryUrl,
-      primaryUrl: entry.primaryUrl,
-      fallbackUrl: entry.fallbackUrl,
-      finalUrl: primaryResult.finalUrl,
-      httpStatus: primaryResult.httpStatus,
-      reason: primaryResult.reason,
-      matchedPattern: primaryResult.matchedPattern,
-      nextUrl: entry.primaryUrl,
-      nextStatus: 'ok'
-    };
-  }
-
-  if (!entry.fallbackUrl) {
-    return {
-      key: entry.key,
-      label: entry.label,
-      network: entry.network,
-      status: 'error',
-      activeUrl: entry.url || entry.primaryUrl,
-      primaryUrl: entry.primaryUrl,
-      fallbackUrl: '',
-      finalUrl: primaryResult.finalUrl,
-      httpStatus: primaryResult.httpStatus,
-      reason: primaryResult.reason,
-      matchedPattern: primaryResult.matchedPattern,
-      nextUrl: entry.url || entry.primaryUrl,
-      nextStatus: 'error'
-    };
-  }
-
-  const fallbackResult = await fetchPage(entry.fallbackUrl, []);
-  if (!fallbackResult.ok) {
-    return {
-      key: entry.key,
-      label: entry.label,
-      network: entry.network,
-      status: 'error',
-      activeUrl: entry.url || entry.primaryUrl,
-      primaryUrl: entry.primaryUrl,
-      fallbackUrl: entry.fallbackUrl,
-      finalUrl: primaryResult.finalUrl,
-      httpStatus: primaryResult.httpStatus,
-      reason: primaryResult.reason + ' / fallback_' + fallbackResult.reason,
-      matchedPattern: primaryResult.matchedPattern,
-      nextUrl: entry.url || entry.primaryUrl,
-      nextStatus: 'error'
-    };
-  }
-
-  return {
-    key: entry.key,
-    label: entry.label,
-    network: entry.network,
-    status: 'using_fallback',
-    activeUrl: entry.fallbackUrl,
-    primaryUrl: entry.primaryUrl,
-    fallbackUrl: entry.fallbackUrl,
-    finalUrl: primaryResult.finalUrl,
-    httpStatus: primaryResult.httpStatus,
-    reason: primaryResult.reason,
-    matchedPattern: primaryResult.matchedPattern,
-    nextUrl: entry.fallbackUrl,
-    nextStatus: 'using_fallback'
+export async function inspectEntry(entry) {
+  const healthUrl = canonicalHealthUrl(entry.healthCheckUrl);
+  // Never change serving state based on bot detection, a failed health check
+  // or a dynamically loaded item page. Do not request a fallback link either.
+  const base = {
+    key: entry.key, label: entry.label, network: entry.network, status: 'unverified',
+    httpStatus: null, matchedPattern: '', reason: 'no_verified_untagged_item_url',
+    nextUrl: entry.url, nextStatus: entry.status
   };
+  if (!healthUrl) return base;
+  const result = await fetchPage(healthUrl, defaultUnavailablePatterns.concat(entry.unavailablePatterns || []));
+  return { ...base, status: result.ok ? 'ok' : 'needs_review',
+    httpStatus: result.httpStatus, matchedPattern: result.matchedPattern, reason: result.reason };
 }
 
 function countStatuses(results) {
@@ -327,7 +239,7 @@ function countStatuses(results) {
     summary.total += 1;
     summary[result.status] = (summary[result.status] || 0) + 1;
     return summary;
-  }, { total: 0, ok: 0, using_fallback: 0, error: 0 });
+  }, { total: 0, ok: 0, needs_review: 0, unverified: 0 });
 }
 
 function toMarkdown(report) {
@@ -339,18 +251,17 @@ function toMarkdown(report) {
     'Summary:',
     '- Total: ' + report.summary.total,
     '- OK: ' + report.summary.ok,
-    '- Using fallback: ' + report.summary.using_fallback,
-    '- Error: ' + report.summary.error,
+    '- Needs review: ' + report.summary.needs_review,
+    '- No verified item URL: ' + report.summary.unverified,
     '',
-    '| Key | Status | Active URL | Reason |',
-    '| --- | --- | --- | --- |'
+    '| Key | Product page status | Reason |',
+    '| --- | --- | --- |'
   ];
 
   report.results.forEach(function (result) {
     lines.push(
       '| ' + result.key +
       ' | ' + result.status +
-      ' | ' + result.activeUrl +
       ' | ' + result.reason +
       ' |'
     );
@@ -364,8 +275,8 @@ function printSummary(report) {
   console.log(
     'total=' + report.summary.total +
     ' ok=' + report.summary.ok +
-    ' fallback=' + report.summary.using_fallback +
-    ' error=' + report.summary.error
+    ' needs_review=' + report.summary.needs_review +
+    ' unverified=' + report.summary.unverified
   );
 
   report.results.forEach(function (result) {
@@ -385,25 +296,7 @@ async function main() {
   });
 
   const results = [];
-  const nextLinks = {};
-  let configChanged = false;
-
-  for (const entry of entries) {
-    const result = await inspectEntry(entry);
-    results.push(result);
-
-    const nextEntry = {
-      ...entry,
-      url: result.nextUrl,
-      status: result.nextStatus
-    };
-
-    if (nextEntry.url !== entry.url || nextEntry.status !== entry.status) {
-      configChanged = true;
-    }
-
-    nextLinks[entry.key] = serializeEntry(nextEntry);
-  }
+  for (const entry of entries) results.push(await inspectEntry(entry));
 
   const report = {
     generatedAt: new Date().toISOString(),
@@ -414,10 +307,6 @@ async function main() {
   await mkdir(reportDir, { recursive: true });
   await writeFile(jsonReportPath, JSON.stringify(report, null, 2) + '\n');
   await writeFile(mdReportPath, toMarkdown(report));
-
-  if (writeMode && configChanged) {
-    await writeFile(linksPath, JSON.stringify(nextLinks, null, 2) + '\n');
-  }
 
   printSummary(report);
 }
@@ -430,7 +319,7 @@ if (isMainModule) {
   if (args.has('--help')) {
     console.log('Usage: node scripts/check-affiliates.mjs [--write]');
     console.log('');
-    console.log('--write  assets/affiliate-links.json の url/status を更新する');
+    console.log('--write  accepted for compatibility; health checks no longer change affiliate links.');
   } else {
     if (typeof fetch !== 'function') {
       throw new Error('Global fetch is not available. Use Node.js 18+.');

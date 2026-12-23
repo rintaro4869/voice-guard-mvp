@@ -33,6 +33,25 @@
     return document.body ? document.body.getAttribute('data-page-role') || '' : '';
   }
 
+  // Only query tuples that our own HTML can emit belong in analytics.
+  var ENTRIES = {
+    'android-intercom-voice': { 'primary_tool': 'android_breadcrumb_top android_hero_use_now android_setup_use_now', 'internal_guide': 'android_hero_guide android_setup_guide', 'internal_hub': 'android_next_hub', 'internal_compare': 'android_next_intercom' },
+    'hikkoshi-bouhan-checklist': { 'internal_hub': 'checklist_to_hub', 'internal_compare': 'checklist_next_buzzer checklist_next_intercom', 'return_to_app': 'checklist_next_app' },
+    'index': { 'internal_app': 'home_ios_app_guide' },
+    'ios-intercom-voice': { 'internal_app': 'ios_app_preview_use_now' },
+    'recommend-buzzer': { 'internal_hub': 'buzzer_bottom_hub' },
+    'recommend-intercom': { 'internal_hub': 'intercom_bottom_hub intercom_hero_hub' },
+    'safety-plan': { 'internal_compare': 'hub_category_buzzer hub_category_intercom hub_exit_buzzer hub_exit_intercom hub_primary_buzzer hub_primary_intercom', 'return_to_app': 'hub_category_app hub_primary_app', 'internal_resource': 'hub_checklist_primary', 'internal_guide': 'hub_checklist_guide' }
+  };
+
+  function permittedEntry(from, slot, kind) {
+    var group = Object.prototype.hasOwnProperty.call(ENTRIES, from) && ENTRIES[from];
+    var slots = group && Object.prototype.hasOwnProperty.call(group, kind) && group[kind];
+    return slots && slots.split(' ').indexOf(slot) !== -1
+      ? { from: from, slot: slot, kind: kind }
+      : { from: '', slot: '', kind: '' };
+  }
+
   function getEntryParams() {
     if (window.__vgMonetizationEntry) {
       return window.__vgMonetizationEntry;
@@ -40,11 +59,7 @@
 
     try {
       var params = new URLSearchParams(window.location.search);
-      var entry = {
-        from: normalizeAnalyticsValue(params.get('mt_from'), 80),
-        slot: normalizeAnalyticsValue(params.get('mt_slot'), 80),
-        kind: normalizeAnalyticsValue(params.get('mt_kind'), 80)
-      };
+      var entry = permittedEntry(params.get('mt_from'), params.get('mt_slot'), params.get('mt_kind'));
       window.__vgMonetizationEntry = entry;
       return entry;
     } catch (error) {
@@ -57,6 +72,8 @@
       return fallbackEntry;
     }
   }
+
+  window.vgReadMonetizationEntry = getEntryParams;
 
   function clearEntryParams() {
     if (!window.history.replaceState) {
@@ -159,27 +176,22 @@
 
     var entry = getEntryParams();
     var isAffiliate = anchor.hasAttribute('data-aff-key');
+    // Paid placements have one dedicated aff_click signal; never duplicate or export the URL.
+    if (isAffiliate) return;
 
     fireEvent('monetization_cta_click', {
       page: normalizeAnalyticsValue(window.location.pathname, 160),
       page_key: normalizeAnalyticsValue(getPageKey(window.location.pathname), 80),
       page_role: normalizeAnalyticsValue(getPageRole(), 80),
-      cta_kind: normalizeAnalyticsValue(
-        isAffiliate ? 'affiliate' : anchor.getAttribute('data-cta-kind'),
-        80
-      ),
+      cta_kind: normalizeAnalyticsValue(anchor.getAttribute('data-cta-kind'), 80),
       slot: normalizeAnalyticsValue(anchor.getAttribute('data-slot'), 80),
       cta_label: trimLabel(anchor.textContent),
       target_host: normalizeAnalyticsValue(url.host, 255),
-      target_path: normalizeAnalyticsValue(url.pathname, 500),
+      target_path: url.origin === window.location.origin ? normalizeAnalyticsValue(url.pathname, 160) : '',
       target_type: url.origin === window.location.origin ? 'internal' : 'external',
       entry_from: entry.from,
       entry_slot: entry.slot,
-      entry_kind: entry.kind,
-      aff_key: normalizeAnalyticsValue(anchor.getAttribute('data-aff-key'), 80),
-      aff_status: normalizeAnalyticsValue(anchor.getAttribute('data-aff-status'), 40),
-      aff_item: normalizeAnalyticsValue(anchor.getAttribute('data-item'), 80),
-      aff_network: normalizeAnalyticsValue(anchor.getAttribute('data-network'), 40)
+      entry_kind: entry.kind
     });
   }
 
