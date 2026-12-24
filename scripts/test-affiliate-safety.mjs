@@ -79,6 +79,10 @@ test('no live affiliate data; existing placements are now ordinary untagged reta
     // The card has no dismiss button; the optional footer preference remains functional.
     const card=home.match(/<aside id="vg-hid-direct-card"[\s\S]*?<\/aside>/)[0];
     assert.doesNotMatch(card,/<button\b|vg-hid-dismiss/);
+    assert.match(card,/<span class="vg-hid-pr">広告・PR<\/span>/);
+    assert.doesNotMatch(card,/購入で運営者に報酬が入ることがあります/);
+    assert.match(home,/<a href="\.\/disclosure">広告掲載方針<\/a>/);
+    assert.match(disclosure,/リンク先での購入等により、運営者が成果報酬を受け取る場合があります/);
     assert.match(home,/<details id="vg-aff-preference"[\s\S]*?<input type="checkbox" id="vg-aff-toggle">/);
     const activeScript=home.match(/src="\/(assets\/vg-hid-direct-([0-9a-f]{20})\.js)" integrity="sha256-([^"]+)"/);
     const runtime=read(activeScript[1]); const digest=createHash('sha256').update(runtime).digest();
