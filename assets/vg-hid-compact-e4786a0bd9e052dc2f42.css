@@ -1,0 +1,18 @@
+.vg-hid-photo[hidden],.vg-aff-preference[hidden]{display:none!important}
+.vg-hid-photo{box-sizing:border-box;max-width:100%;width:100%;margin:16px 0;padding:6px 12px;border:1px solid #a69b8f;border-radius:12px;color:#33291f;background:#fff8ed}
+.vg-hid-current{display:flex;align-items:center;gap:8px}
+.vg-hid-img{display:block;width:56px;height:56px;object-fit:contain;border-radius:0;flex:0 0 56px}
+.vg-hid-copy{display:grid;gap:1px;min-width:0}
+.vg-hid-copy p{margin:0;line-height:1.2;font-size:14px;font-weight:700}
+.vg-hid-copy a{display:flex;min-height:44px;align-items:center;width:fit-content;max-width:100%;color:#174b92;text-decoration:underline;line-height:1.25;font-size:13px;font-weight:650;overflow-wrap:anywhere}
+.vg-hid-copy a:focus-visible{outline:3px solid #174b92;outline-offset:2px}
+.vg-hid-pr,.vg-hid-copy small{font-size:11px;line-height:1.2;color:#4d3c2d}
+.vg-aff-preference{margin:10px auto 14px;max-width:min(100%,530px);padding:4px 12px;font:inherit;line-height:1.5;text-align:center}
+.vg-aff-preference summary{min-height:44px;display:list-item;align-content:center;font-weight:600;cursor:pointer}
+.vg-aff-preference label{display:inline-flex;min-height:44px;align-items:center;gap:8px}
+.vg-aff-preference p{margin:0;font-size:.75rem}
+@media(prefers-color-scheme:dark){.vg-hid-photo{background:#252423;color:#fff8ef;border-color:#827d75}.vg-hid-pr,.vg-hid-copy small{color:#ead6be}.vg-hid-copy a{color:#a9d2ff}.vg-hid-copy a:focus-visible{outline-color:#a9d2ff}}
+
+.vg-hid-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.vg-hid-dismiss{min-width:44px;min-height:44px;padding:0 5px;background:transparent;border:0;color:inherit;font-size:.75rem;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.vg-hid-dismiss:focus-visible{outline:3px solid #174b92;outline-offset:1px}
