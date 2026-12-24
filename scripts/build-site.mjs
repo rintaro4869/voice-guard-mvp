@@ -9,7 +9,7 @@ execFileSync(process.execPath, [path.join(root, 'scripts/render-languages.mjs'),
 await import('./check-seo-contract.mjs');
 await import('./check-web-languages.mjs');
 const output = path.join(root, 'dist');
-const rootAssets = new Set(['app.js', 'styles.css', 'sw.js', 'manifest.json', 'robots.txt', 'sitemap.xml', 'ads.txt', 'app-ads.txt', '_redirects', '_headers', '_routes.json']);
+const rootAssets = new Set(['app.js', 'styles.css', 'sw.js', 'manifest.json', 'hid-affiliate-release.json', 'robots.txt', 'sitemap.xml', 'ads.txt', 'app-ads.txt', '_redirects', '_headers', '_routes.json']);
 const assetExtension = /\.(?:css|js|json|png|jpe?g|svg|webp|ico|wav|mp3|m4a|woff2?)$/i;
 let count = 0;
 try {

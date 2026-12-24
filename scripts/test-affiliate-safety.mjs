@@ -55,8 +55,31 @@ test('no live affiliate data; existing placements are now ordinary untagged reta
     }
   }
   assert.doesNotMatch(read('index.html'),/data-aff-key=/);
-  assert.match(read('disclosure.html'),/現在、Webの商品アフィリエイトリンクの掲載を停止しています/);
-  assert.match(read('privacy.html'),/現在、Webの商品アフィリエイトリンクの掲載を停止/);
+  const home=read('index.html'), privacy=read('privacy.html'), disclosure=read('disclosure.html');
+  if(!home.includes('id="vg-hid-direct-card"')){
+    assert.doesNotMatch(home,/hb\.afl\.rakuten\.co\.jp/);
+    assert.match(disclosure,/現在、Webの商品アフィリエイトリンクの掲載を停止しています/);
+    assert.match(privacy,/現在、Webの商品アフィリエイトリンクの掲載を停止/);
+  }else{
+    const localFixture=process.env.VG_EXPLICIT_LOCAL_QA==='1'&&!process.env.CI;
+    const gate=JSON.parse(read('hid-affiliate-release.json'));
+    const urls=[...home.matchAll(/href="(https:\/\/hb\.afl\.rakuten\.co\.jp\/[^"]+)"/g)];
+    assert.equal((home.match(/id="vg-hid-direct-card"/g)||[]).length,1); assert.equal(urls.length,1);
+    assert.ok(gate.state==='on'||gate.state==='off');
+    if(gate.state==='on'){
+      assert.ok(gate.mode==='verified'||(localFixture&&gate.mode==='qa'));assert.equal(gate.outbound_disabled,true);
+      assert.equal(gate.scope,'hid-gdeta-home-v1');assert.ok(Date.parse(gate.expires_at)>Date.parse(gate.issued_at));
+      assert.ok(Date.parse(gate.expires_at)-Date.parse(gate.issued_at)<=86400000);
+    }
+    const u=new URL(urls[0][1].replaceAll('&amp;','&'));assert.ok(u.pathname.endsWith('/_RTLink171304'));
+    assert.equal(u.searchParams.get('pc'),'https://item.rakuten.co.jp/auc-tradingtrade/gdeta/');
+    assert.match(home,/src="\/assets\/vg-home-[0-9a-f]{20}\.js" integrity="sha256-/);
+    assert.match(home,/src="\/assets\/vg-hid-direct-[0-9a-f]{20}\.js" integrity="sha256-/);
+    assert.match(disclosure,/日本語トップページの「広告・PR」と表示した商品枠に限り/);
+    assert.match(disclosure,/商品比較ページの通常の楽天市場検索リンクは対象外です/);
+    assert.match(privacy,/表示・クリックを当サイトのアクセス解析には送りません/);
+    assert.match(privacy,/通常の商品検索リンクからは成果報酬を受け取りません/);
+  }
 });
 test('no active placements means no affiliate catalog request, events or bindings',()=>{
   let requests=0,events=0;

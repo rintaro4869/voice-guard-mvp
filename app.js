@@ -516,6 +516,9 @@ function trackLinkClick(event) {
     return;
   }
 
+  // Official affiliate CTA is never included in independent GA click analytics.
+  if (anchor.closest("aside#vg-hid-direct-card")?.id === "vg-hid-direct-card") return;
+
   let url;
   try {
     url = new URL(anchor.href, window.location.href);
