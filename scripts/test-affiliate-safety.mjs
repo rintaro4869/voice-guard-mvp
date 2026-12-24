@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import vm from 'node:vm';
 import fs from 'node:fs';
+import {createHash} from 'node:crypto';
 import {inspectEntry, canonicalHealthUrl} from './check-affiliates.mjs';
 const read = file => fs.readFileSync(new URL('../' + file, import.meta.url), 'utf8');
 const catalog = JSON.parse(read('assets/affiliate-links.json'));
@@ -75,6 +76,17 @@ test('no live affiliate data; existing placements are now ordinary untagged reta
     assert.equal(u.searchParams.get('pc'),'https://item.rakuten.co.jp/auc-tradingtrade/gdeta/');
     assert.match(home,/src="\/assets\/vg-home-[0-9a-f]{20}\.js" integrity="sha256-/);
     assert.match(home,/src="\/assets\/vg-hid-direct-[0-9a-f]{20}\.js" integrity="sha256-/);
+    // The card has no dismiss button; the optional footer preference remains functional.
+    const card=home.match(/<aside id="vg-hid-direct-card"[\s\S]*?<\/aside>/)[0];
+    assert.doesNotMatch(card,/<button\b|vg-hid-dismiss/);
+    assert.match(home,/<details id="vg-aff-preference"[\s\S]*?<input type="checkbox" id="vg-aff-toggle">/);
+    const activeScript=home.match(/src="\/(assets\/vg-hid-direct-([0-9a-f]{20})\.js)" integrity="sha256-([^"]+)"/);
+    const runtime=read(activeScript[1]); const digest=createHash('sha256').update(runtime).digest();
+    assert.equal(digest.toString('hex').slice(0,20),activeScript[2]);
+    assert.equal(digest.toString('base64'),activeScript[3]);
+    assert.doesNotMatch(runtime,/vg-hid-dismiss/);
+    assert.match(runtime,/vg_hid_affiliate_display_pref_v2/);
+    assert.match(runtime,/toggle.addEventListener\('change',\(\)=>saveDisplay\(toggle.checked\)\)/);
     assert.match(disclosure,/日本語トップページの「広告・PR」と表示した商品枠に限り/);
     assert.match(disclosure,/商品比較ページの通常の楽天市場検索リンクは対象外です/);
     assert.match(privacy,/表示・クリックを当サイトのアクセス解析には送りません/);
