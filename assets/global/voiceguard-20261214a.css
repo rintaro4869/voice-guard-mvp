@@ -115,6 +115,12 @@
 .vg-ex{display:block;width:100%;text-align:start;font-size:1em;line-height:1.45;color:var(--sea);min-height:44px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
 .vg-info .vg-guide{font-weight:650;padding-inline-start:14px;border-inline-start:3px solid #00886a;margin:1.12em 0}
 .vg-faq details{border-top:1px solid #cdded8}
+.vg-metrics-settings{color:#405852;font-size:.9375rem;line-height:1.55;overflow-wrap:anywhere}
+.vg-metrics-settings summary{cursor:pointer;min-height:44px;padding:10px 0}
+.vg-metrics-settings summary::marker{color:#00634e}
+.vg-metrics-settings aside>div{display:flex;flex-wrap:wrap;gap:8px}
+.vg-metrics-settings button{flex:1 1 11rem;min-height:44px;border:1px solid #809990;border-radius:10px;background:#fff;color:#174a40;overflow-wrap:anywhere}
+[data-vg-metrics] button[hidden]{display:none!important}
 .vg-faq details:last-child{border-bottom:1px solid #cdded8}
 .vg-faq summary{cursor:pointer;font-weight:650;padding:14px 0;line-height:1.45}
 .vg-faq summary::marker{color:var(--sea)}

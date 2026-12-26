@@ -82,6 +82,7 @@ function play(){
   stop();
   const folder=voice==='ja'?['young_polite','young_blunt'][variant]:voice.toLowerCase()+'/'+'abc'[variant];
   const media=new Audio();
+  let reported=false;
   active=media;
   const fail=()=>{
     if(active!==media)return;
@@ -97,6 +98,10 @@ function play(){
   };
   media.addEventListener('playing',()=>{
     if(active!==media)return;
+    if(ui!=='ja'&&!reported){
+      reported=true;
+      document.dispatchEvent(new Event('vg:playing'));
+    }
     action('play').setAttribute('aria-pressed','true');
     $('.vg-sr',scene).textContent=view.buttons[2]+' · '+pages[voice].name;
     if(frame)cancelAnimationFrame(frame);

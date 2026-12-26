@@ -1,11 +1,11 @@
 const test=require('node:test'),assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('node:fs');
 const src=fs.readFileSync(__dirname+'/../assets/global/en-metrics.js','utf8');
-function boot(path='/en',choice=null,block=false,base="/en"){
+function boot(path='/en',choice=null,block=false,base="/en",dnt='0'){
  const listeners={},scripts=[],els={};
  function target(){return {addEventListener(k,f){this[k]=f}}}
  const panel={dataset:{base},querySelector:k=>els[k]=target()};
- const window=target(),document=Object.assign(target(),{referrer:'https://example.com/private?secret=test',querySelector:()=>panel,createElement:()=>({}),head:{appendChild:s=>scripts.push(s)}});
- vm.runInNewContext(src,{window,document,navigator:{globalPrivacyControl:block},URL,URLSearchParams,localStorage:{getItem:()=>choice,setItem:(k,v)=>choice=v},location:{origin:'https://example.com',pathname:path,search:'?utm_source=medium&phrase=secret&voice=private&utm_medium=secret'}});
+ const window=target(),document=Object.assign(target(),{referrer:'https://example.com/private?secret=test',querySelector:k=>k==='[data-vg-metrics]'?panel:null,createElement:()=>({}),head:{appendChild:s=>scripts.push(s)}});
+ vm.runInNewContext(src,{window,document,navigator:{globalPrivacyControl:block,doNotTrack:dnt},URL,URLSearchParams,localStorage:{getItem:()=>choice,setItem:(k,v)=>choice=v},location:{origin:'https://example.com',pathname:path,search:'?utm_source=medium&phrase=secret&voice=private&utm_medium=secret'}});
  return {doc:document,scripts,yes:els['[data-allow]'].click,no:els['[data-deny]'].click,events:()=>Array.from(window.dataLayer||[]).filter(a=>a[0]==='event').map(a=>a[1]),payload:()=>JSON.stringify(window.dataLayer)};
 }
 test('opt in, sanitized URL, successful play once, withdrawal',()=>{
@@ -18,6 +18,25 @@ test('guide and global privacy control',()=>{
  assert.deepEqual(g.events(),['page_view','vg_guide_to_player']);assert.equal(boot('/en','yes',true).scripts.length,0);
 });
 const markets=JSON.parse(fs.readFileSync(__dirname+'/i18n/markets.json','utf8'));
+for(const lang of ['en',...Object.keys(markets)]){
+ const base='/'+lang.toLowerCase();
+ test(lang+' playback is prospective, optional, private and deduplicated',()=>{
+  for(const path of [base,base+'/']){
+   const b=boot(path,'no',false,base);
+   b.doc['vg:playing']();
+   assert.deepEqual(b.events(),[]);
+   b.yes();
+   assert.deepEqual(b.events(),['page_view']);
+   b.doc['vg:playing'](); b.doc['vg:playing']();
+   assert.deepEqual(b.events(),['page_view','vg_first_play']);
+   assert.doesNotMatch(b.payload(),/secret|private|#|line=|voice=|phrase=/);
+   for(const blocked of [boot(path,'yes',true,base),boot(path,'yes',false,base,'1')]){
+    blocked.yes();blocked.doc['vg:playing']();
+    assert.deepEqual(blocked.events(),[]);assert.equal(blocked.scripts.length,0);
+   }
+  }
+ });
+}
 for (const [lang,m] of Object.entries(markets)) {
  const base='/'+lang.toLowerCase();
  test(lang+' consent, playback and article links',()=>{

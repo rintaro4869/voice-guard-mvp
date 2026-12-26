@@ -6,7 +6,7 @@
   const base = panel.dataset?.base||'/en';
   const key = 'vg_'+base.slice(1)+'_metrics_v1';
   const block = navigator.globalPrivacyControl === true || navigator.doNotTrack === '1';
-  const guide = location.pathname !== base;
+  const guide = location.pathname.replace(/\/$/, '') !== base;
   const page = guide ? (location.pathname === '/en-apartment-intercom-delivery' ? 'delivery_guide' : (base==='/en'?'english_guide':'guide')) : 'player';
   const url = new URL(location.origin + location.pathname);
   const query = new URLSearchParams(location.search);
@@ -75,5 +75,22 @@
     if (!guide && link.matches('.vg-app-promo') && link.href === 'https://apps.apple.com/app/id6803588933') event('app_store_cta_click');
   },{passive:true});
   configure(getChoice());
+  // Keep all nine replies and the iPhone link ahead of the optional preference.
+  // Reuse the translated notice and both choices without creating another form.
+  const heading = !guide && document.querySelector('.vg-notes > h2');
+  const title = panel.querySelector('strong');
+  if (heading && title && status && !block) {
+    const settings = document.createElement('details');
+    settings.className = 'vg-metrics-settings';
+    const summary = document.createElement('summary');
+    summary.append(title, ' · ', status);
+    panel.removeAttribute('style');
+    panel.classList.remove('vg-info');
+    const choices = document.createElement('div');
+    choices.append(allow, deny);
+    panel.replaceChildren(panel.querySelector('p'), choices);
+    settings.append(summary, panel);
+    heading.before(settings);
+  }
   panel.hidden = false;
 })();

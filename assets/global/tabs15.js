@@ -119,8 +119,13 @@ function play(button){
  clip.addEventListener('error',error,{once:true});
  clip.addEventListener('playing',()=>{
   if(active!==run)return;
-  if(view!=='ja')document.dispatchEvent(new Event('vg:playing'));
-  if(typeof trackEvent==='function')trackEvent('play_audio',{play_source:'phrase_row_play_button'});live.textContent=copy().playing+' · '+pages[currentVoice()].lines[key];
+  // Buffering can fire "playing" again on the same clip.
+  if(!run.started){
+   run.started=true;
+   if(view!=='ja')document.dispatchEvent(new Event('vg:playing'));
+   else if(typeof trackEvent==='function')trackEvent('play_audio',{play_source:'phrase_row_play_button'});
+  }
+  live.textContent=copy().playing+' · '+pages[currentVoice()].lines[key];
   cancelAnimationFrame(frame);
   draw();
  });
@@ -186,6 +191,8 @@ one('#save').addEventListener('click',()=>{
  history.replaceState(null,'',target);
  state.ui=display.value;
  state.fixed=language.value;
+ one('.suggested-locale')?.remove();
+ one('.switcher').classList.remove('has-suggestion');
  languages.close();refresh();
 });
 for(const modal of [languages,voices]){
@@ -268,8 +275,47 @@ for(const line of many('.line'))if(line.dataset.line===chosen)line.dataset.focus
 const oldVoice=shortcut.get('voice')||(typeof launchParams!=='undefined'?launchParams.voice:'');
 const ix=['young_polite','young_blunt','random'].indexOf(oldVoice);
 if(ix>=0)state.speakers.ja=ix;
+// The original language hint lives inside the header hidden by .vg-ready.
+// Reuse its locale policy, without navigating or saving a preference on load.
+function offerLanguage(){
+ if(view!=='ja'||location.pathname!=='/'||oldVoice||['auto','fixed','voice'].some(k=>args.has(k)))return;
+ const source=document.getElementById('vg-suggest');
+ if(!source||source.hidden)return;
+ const lang=known(source.lang);
+ if(!lang||lang==='ja'||source.getAttribute('href')!==pages[lang].path)return;
+ const link=document.createElement('a');
+ link.className='suggested-locale';
+ link.lang=link.hreflang=lang;
+ link.href=pages[lang].path;
+ if(order.a.includes(chosen))link.hash='line='+chosen;
+ link.setAttribute('aria-label',source.textContent);
+ const label=document.createElement('bdi');
+ label.dir=dir(lang);
+ label.textContent=compact(lang);
+ const arrow=document.createElement('span');
+ arrow.setAttribute('aria-hidden','true');
+ arrow.textContent='→';
+ link.append(label,arrow);
+ const style=document.createElement('style');
+ style.textContent=`
+  .switcher.has-suggestion{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+  .has-suggestion nav{min-width:0;width:min(62%,258px)}
+  .has-suggestion button{padding-inline:4px;gap:4px;overflow-wrap:anywhere}
+  .suggested-locale{display:inline-flex;gap:5px;align-items:center;justify-content:center;
+   min-height:44px;min-width:44px;max-width:100%;font-size:.9rem;font-weight:700;color:#005b4a;
+   padding-inline:8px;text-decoration:none;overflow-wrap:anywhere;line-height:1.25;border-radius:10px}
+  .suggested-locale:hover,.suggested-locale:active{background:#d9ece6;text-decoration:underline}
+  .suggested-locale:focus-visible{outline:3px solid #164fe8;outline-offset:-3px}
+  @media(max-width:359px){.has-suggestion button{font-size:.77rem}.suggested-locale{font-size:.85rem;padding-inline:3px}}
+ `;
+ const bar=one('.switcher');
+ box.append(style);
+ bar.classList.add('has-suggestion');
+ bar.append(link);
+}
 mountIcons(box);
 if(isDemo){
+ offerLanguage();
  for(const control of controls)control.addEventListener('click',()=>{setView(control.dataset.show);try{localStorage.setItem('vg_layout',control.dataset.show)}catch{}});
  mediaQuery.addEventListener('change',()=>setView(mediaQuery.matches?wideMode:lastSingle));
  let start=args.get('view');try{start=start||localStorage.getItem('vg_layout')}catch{}
