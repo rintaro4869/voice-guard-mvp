@@ -1,0 +1,103 @@
+[
+  {
+    "slug": "intercom-voice-samples",
+    "lang": "ja",
+    "mode": "listen",
+    "title": "インターホンで使う男性の声を試聴｜同じセリフを2つの声で聴き比べ",
+    "desc": "「玄関の前に置いといてください」を男性の声で聴き比べ。声のタイプは後から確認できます。短い「はい」と「はーい」の違いや、インターホン越しの聞こえ方を確かめるコツも紹介します。",
+    "topic": "音声サンプル",
+    "h1": "置き配の返事、どっちが自然？",
+    "intro": "同じセリフを2通りの男性の声で収録しました。まずは声の名前を見ずに、玄関で使いたいほうを選んでみてください。",
+    "feature": "同じひと言、ふたつの声",
+    "sections": [
+      ["最初のひと言も比べてみる", "インターホンに出て、いきなり置き場所を伝えるのは少し早いかもしれません。荷物を待っていても、相手が配達員かはまだわかりません。名前や用件を聞くなら「どちら様ですか」から始められます。", "下の3つはすべて同じ声です。「はい」は短く、「はーい」は母音を伸ばしています。スマホを口元から少し離して、語尾まで聞き取れるか比べてみてください。"],
+      ["「玄関の前」が聞こえるかがポイント", "部屋で聴いたときに好きな声と、インターホンを通してわかりやすい声は違うことがあります。特に確かめたいのは、冒頭の「玄関の前」と、最後の「ください」です。", "一緒に試せる人がいるときは、先に答えを教えず、玄関側で何と聞こえたかを尋ねてみてください。最初の音が欠けるなら通話がつながってから再生し、音が割れるならスマホをマイクから少し離します。一度に変えるのは一つだけにします。"],
+      ["次に鳴ったときのために", "「ひとり防犯ボイス」の再生画面で、気に入った声とセリフの位置を確認しておくと、慌てずに選べます。ここでの試聴結果が再生画面の設定を変えることはありません。", "録音された決まった返事なので、相手の質問に合わせて自動で会話はできません。返事をしたくないときは、再生せずに終えて構いません。"]
+    ],
+    "related": [["intercom-voice-changer","自分の声を変える方法と録音再生の違い"],["okihai-message","置き配のお願いを配達メモに書く"],["guide","再生音が小さいときの確認方法"]]
+  },
+  {
+    "slug": "intercom-voice-changer",
+    "lang": "ja",
+    "mode": "choose",
+    "title": "インターホン用のボイスチェンジャーは必要？ 男性の声で返事をする2つの方法",
+    "desc": "自分の話し声を変えたい場合と、決まった男性の声で応答したい場合では、必要な機能が違います。宅配・訪問・細かい受け答えの例で、スマホでできることを試せます。",
+    "topic": "使い方の選び方",
+    "h1": "ボイスチェンジャーと録音の違い",
+    "intro": "インターホンで「どちら様ですか」とだけ言いたいなら、録音した声を流す方法があります。自分の言葉で会話したいなら、話しながら声を変換できる機能が必要です。",
+    "feature": "どんな返事をしたいですか？",
+    "options": [
+      ["来訪者の名前を聞きたい","決まった声を再生できます","相手が名乗るのを待ちます。自分の名前や家の事情を伝える必要はありません。","dotira"],
+      ["荷物を玄関前に置いてほしい","置き場所を伝える録音があります","配達だと確認できて、玄関前への置き配を利用できるときの返事です。","okidoki"],
+      ["箱の色や置き方まで指定したい","自由に話せる方法を選びます","「青い箱の下段に」という細かな指定は、この音声集では作れません。配達前なら注文画面の備考欄に書く方法もあります。",null]
+    ],
+    "sections": [
+      ["声を変換するとき、音はどこへ出る？", "ボイスチェンジャーを探すときは、録音済みのファイルだけを加工する機能か、話している最中の音を出せる機能かを先に確認します。後から録音を編集するタイプだと、その場の質問には答えにくくなります。", "壁のインターホンで使う場合、最終的に声を拾うのは壁側のマイクです。スマホのスピーカーから変換した声が出ても、話している本人の声を一緒に拾うことがあります。自分の声が相手に届かないとは限りません。"],
+      ["自分が話さずに返事をする場合", "「ひとり防犯ボイス」は、開発者が収録した日本語のセリフをボタンで再生します。試聴のためにマイクを許可したり、自分の声を録音したりする操作はありません。", "例えば「少々お待ちください」を流してから荷物の通知を確認し、置き配を利用できるときだけ「玄関の前に置いといてください」を選びます。会話に合わない録音を無理につなげる必要はありません。"],
+      ["スマホで応答するドアホンなら", "同じスマホで通話と音声再生をしても、相手の通話にそのまま音が入るとは限りません。通話アプリの定型応答機能や説明書を先に確認してください。", "壁の親機で試すときは、イヤホンや別のスピーカーに音が出ていないかを確認し、通話をつないでから短い音声を再生します。相手に届く音を確認できるまでは、聞こえていると決めつけずに使いましょう。"]
+    ],
+    "related": [["intercom-voice-samples","2種類の男性の声を聴き比べる"],["android-intercom-voice","Androidで再生する準備"],["ios-intercom-voice","iPhoneで再生する準備"]]
+  },
+  {
+    "slug": "okihai-message",
+    "lang": "ja",
+    "mode": "note",
+    "title": "置き配のお願い文を作る｜チャイム不要・宅配ボックスの短い例文",
+    "desc": "チャイムなしで置き配を頼みたいときの短い例文を、玄関前と宅配ボックスで作り分け。配送メモにコピーする、玄関用に印刷する、配達員に音声で伝える方法を紹介します。",
+    "topic": "配達メモ",
+    "h1": "「チャイム不要」どう書く？",
+    "intro": "「玄関前に置き配希望です。チャイムは不要です。」置き場所と呼び出しの希望を一緒に書くと、配達の方がその場で判断しやすくなります。",
+    "feature": "注文画面に貼れるお願い文",
+    "choices": [["置き場所",["玄関前","宅配ボックス"]],["呼び出し",["チャイム不要","ノックも不要","一度鳴らす"]]],
+    "notes": [
+      ["チャイムは鳴らさず、玄関前に置いてください。ありがとうございます。","チャイムもノックも不要です。玄関前に置いてください。ありがとうございます。","玄関前に置いたら、チャイムを一度鳴らしてください。ありがとうございます。"],
+      ["チャイムは鳴らさず、宅配ボックスにお願いします。ありがとうございます。","チャイムもノックも不要です。宅配ボックスをご利用ください。ありがとうございます。","宅配ボックスに入れたら、チャイムを一度鳴らしてください。ありがとうございます。"]
+    ],
+    "sections": [
+      ["書く欄が短いときの例文", "玄関前なら「玄関前に置き配希望。チャイム不要です」、宅配ボックスなら「宅配ボックス希望。呼び出し不要です」。欄に収まらないときは、置き場所と呼び出しの希望を残して、お礼の言葉を省きます。", "「静かにお願いします」だけだと、ノックならよいのかが伝わりません。赤ちゃんが寝ているときやオンライン会議中など、どちらも避けたい場合は「チャイムもノックも不要」と書きます。理由を掲示する必要はありません。"],
+      ["貼り紙を使う前の確認", "玄関で読める紙は、すでに建物の入口で鳴らしたチャイムには間に合いません。オートロックの建物では、先に配送サービスで指定できる受け取り方法と、配達員が入れる範囲を確認します。", "貼り紙は掲示できる場所に、必要な時間だけ出します。名前、部屋を空ける時間、暗証番号は書かず、受け取り後は外してください。受領印や本人確認が必要な荷物は、指定された方法で受け取ります。"],
+      ["先にチャイムが鳴ったら", "荷物だと確認でき、玄関前で受け取れる場合は、下の声で置き場所を伝えられます。この録音に「チャイム不要」や「宅配ボックス」という言葉は入っていません。次回も静かに受け取りたい場合は、注文ごとの指定も確認しましょう。"]
+    ],
+    "related": [["intercom-voice-samples","玄関前を指定する声を聴き比べる"],["blog-okihai-security","置き配の受け取り方と防犯上の注意点"]]
+  },
+  {
+    "slug": "en-do-not-ring-doorbell",
+    "lang": "en",
+    "mode": "note",
+    "title": "Please Don’t Ring the Doorbell | Free Notes & Printable Sign",
+    "desc": "Write a delivery note that says exactly where to leave a package and whether to knock. Copy it into your order or print a free door sign. No signup.",
+    "topic": "Delivery notes",
+    "h1": "How do you ask a driver not to ring the doorbell?",
+    "intro": "“Front door. No bell or knock. Thanks!” Use this short version at checkout or make a longer note below. You don’t need to explain who’s home.",
+    "feature": "Make a note for your next delivery",
+    "choices": [["Drop-off spot",["Front door","Front porch","Package room"]],["Sound",["No bell or knock","Knock softly","Ring once"]]],
+    "notes": [
+      ["Please leave the package at the front door. No doorbell or knock, please. Thank you!","Please leave the package at the front door. Please knock softly instead of ringing the bell. Thanks!","Please leave the package at the front door and ring the bell once. Thank you!"],
+      ["Please leave the package on the front porch. No doorbell or knock, please. Thank you!","Please leave the package on the front porch. A soft knock is fine, but please skip the bell. Thanks!","Please leave the package on the front porch and ring the bell once. Thanks!"],
+      ["Please leave the package in the package room. No doorbell or knock, please. Thank you!","Please leave the package in the package room. Please knock softly if you need my attention. No bell. Thanks!","Please leave the package in the package room. Please ring once when you’re done. Thanks!"]
+    ],
+    "sections": [
+      ["What to put in a short instructions field", "If there’s only room for a few words, try “Porch. No knock or bell.” Use the exact drop-off spot, especially if your house has two entrances. If your dog barks at a knock, include both sounds. “Don’t ring” still leaves room for a knock.", "For a sleeping baby or a work call, the same short note works. There’s no need to put your schedule, the baby’s name or a door code on a sign that anyone can read."],
+      ["Where to put the note", "Paste it into the delivery instructions for that order, then check the saved version. If there’s a separate drop-off option, make sure it matches. A sign at your apartment door won’t stop a buzz from the lobby.", "For a house, print the note and place it where someone can read it before they press the bell. Leave the camera and button clear. Take it down when you’re done. For an order that needs a signature or an ID check, follow the handoff instructions instead."],
+      ["If the bell has already rung", "Once you’ve confirmed it’s your delivery, tap the reply below to ask for a drop-off by the door. It only says where to leave the package. It won’t mute a doorbell, contact the driver or change a future order."]
+    ],
+    "related": [["en-answer-door-on-a-call","What to do when the doorbell rings during a meeting"],["en-leave-at-my-door","Does “my door” mean my unit or the lobby?"]]
+  },
+  {
+    "slug": "en-answer-door-on-a-call",
+    "lang": "en",
+    "mode": "call",
+    "title": "Doorbell During a Meeting? Answer on Mute | VoiceGuard",
+    "desc": "On a video call when a delivery arrives? Play a short reply on your phone while your laptop stays muted. Try three voices and check where the sound comes out.",
+    "topic": "Working from home",
+    "h1": "You’re on mute. Your doorbell isn’t.",
+    "intro": "You’re in a meeting on your laptop. The driver’s at the door. If you’ve confirmed it’s your package, tap the line below and let your phone do the talking.",
+    "feature": "Pick a voice. Tap to reply.",
+    "sections": [
+      ["Two devices, two different jobs", "Leave the meeting on your laptop and check that its microphone is muted. On your phone, check the media volume and make sure the sound is coming from its speaker. A reply in your earbuds won’t help the person at the door.", "If you use a wall intercom, start the conversation there first. Hold the phone near its microphone and tap a reply once. Wait for the other person to respond before you play another line. With a closed door, the speaker may be too quiet to hear from outside."],
+      ["The driver’s early. What else can you say?", "Need time to check the order? Try “Just a second.” If you don’t know who’s there, “Who is it?” asks for a name without giving yours. You can also choose not to answer. Once you hear the package go down, a quick “Thanks!” closes the exchange."],
+      ["What if the meeting is on your phone?", "A call can take over your speaker or pause other audio. If you only have one device, a written delivery instruction ahead of time may be easier. A video doorbell app may have its own quick replies. This page plays a clip out loud and doesn’t send it into an active call.", "VoiceGuard uses fixed, AI-generated English replies. It doesn’t listen to your meeting, change your speaking voice or answer the door automatically. If the order requires a signature, a recorded reply can’t complete the handoff."]
+    ],
+    "related": [["en-do-not-ring-doorbell","Make a no-knock delivery note"],["en-apartment-intercom-delivery","Handle a buzz from the lobby"],["en-door-replies","More short replies for unexpected knocks"]]
+  }
+]

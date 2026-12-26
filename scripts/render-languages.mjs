@@ -2,6 +2,7 @@ import {readFile, writeFile, mkdir} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import path from 'node:path';
 import {makeLocalePolicy} from '../lib/voiceguard-locale.mjs';
+import {renderDoorGuide,entryLinks,revision as doorRevision} from './i18n/door-guides.mjs';
 const root=fileURLToPath(new URL('..',import.meta.url));
 const read=async name=>readFile(path.join(root,name),'utf8');
 const check=process.argv.includes('--check');
@@ -40,6 +41,7 @@ const liteScript='<script defer src="/assets/global/en-lite.js"></script>';
 const iconPath='/assets/icons/voiceguard-app-icon.png';
 const mediaUrl=publicOrigin+'/assets/icons/icon-512.png';
 const resources = JSON.parse(await read('scripts/i18n/en-guides.json'));
+const doorGuides = JSON.parse(await read('scripts/i18n/door-guides.json'));
 const markets=JSON.parse(await read('scripts/i18n/markets.json'));
 const marketGuides=Object.values(markets).flatMap(m=>m.articles);
 const marketLinks=(k,skip='')=>[guides[k],...markets[k].articles].filter(g=>g&&g.slug!==skip)
@@ -177,7 +179,7 @@ function withTabs(k, html) {
     .replace('<div class="vg-info vg-notes">', '$&'+(k==='en'?heading+promo:promo+heading));
 }
 function localeHTML(k){
- const page=pages[k];return head(k)+'\n<main class="vgui vg-shell" id="content"><div class="vg-console">'+surface(k)+'</div><div class="vg-info vg-notes">'+intro(k)+examples(k)+articleLink(k)+how(page)+qa(page.faq,page.questions)+disclosure(k)+'</div></main>'+
+ const page=pages[k];return head(k)+'\n<main class="vgui vg-shell" id="content"><div class="vg-console">'+surface(k)+'</div><div class="vg-info vg-notes">'+intro(k)+examples(k)+articleLink(k)+entryLinks(doorGuides,k)+how(page)+qa(page.faq,page.questions)+disclosure(k)+'</div></main>'+
  footer(k)+picker(k)+'</body></html>\n';
 }
 function articleHTML(k){
@@ -214,6 +216,7 @@ function japanese(source){
   const overlay='<dialog id="vg-japanese" class="vgui" aria-label="'+esc(p.buttons[3])+'"><div class="vg-jaclose">'+button('dismiss','dismiss',icon('close')+esc(p.ui[8]))+'</div>'+surface('ja')+'</dialog>';
   const links='<section class="vgui vg-info vg-jainfo">'+intro('ja')+entry('ja')+how(p)+qa(p.faq,p.questions)+disclosure('ja')+nav('ja')+'<p><a href="/privacy#web-languages">'+esc(p.privacy)+'</a></p></section>';
   let html=section(source,'langs-head','</head>',alternate+'\n'+commonHead,true);
+  html=section(html,'door-guides','<h2>使い方と再生トラブル</h2>\n<ul class="list">',entryLinks(doorGuides,'ja'));
   html=section(html,'langs-switch','<header class="hero">',top);
   html=section(html,'langs-all','<p class="note web-first-note">今すぐ試すなら、このままWeb版をお使いいただけます。</p>',open);
   html=section(html,'langs-info','</main>',links,true);
@@ -231,12 +234,14 @@ function privacyPage(source){
   return section(source,'language-privacy','<h2>Webサイトについて</h2>',text);
 }
 function sitemap(source){
-  const added=[...locales.filter(k=>k!=='ja').map(k=>paths[k]),...[...Object.values(guides),...resources,...marketGuides].map(g=>'/'+g.slug)];
+  const newPaths=doorGuides.map(g=>'/'+g.slug);
+  const added=[...locales.filter(k=>k!=='ja').map(k=>paths[k]),...[...Object.values(guides),...resources,...marketGuides].map(g=>'/'+g.slug),...newPaths];
   const update=source.replace(/(<loc>[^<]+<\/loc>\s*<lastmod>)(\d{4}-\d{2}-\d{2})(<\/lastmod>)/g,(all,pre,day,suf)=>
-    ['/','/guide','/blog-okihai-security'].some(path=>pre.startsWith('<loc>'+publicOrigin+path+'</loc>'))?
+    pre.startsWith('<loc>'+publicOrigin+'/</loc>')?pre+doorRevision+suf:
+    ['/guide','/blog-okihai-security'].some(path=>pre.startsWith('<loc>'+publicOrigin+path+'</loc>'))?
       pre+'2026-12-16'+suf:['/faq','/android-intercom-voice','/ios-intercom-voice'].some(path=>pre.startsWith('<loc>'+publicOrigin+path+'</loc>'))?
       pre+'2026-12-15'+suf:pre.startsWith('<loc>'+publicOrigin+'/privacy</loc>')?pre+date+suf:all);
-  const lines=added.map(url=>'  <url>\n    <loc>'+publicOrigin+url+'</loc>\n    <lastmod>'+('2026-12-15')+'</lastmod>\n  </url>').join('\n');
+  const lines=added.map(url=>'  <url>\n    <loc>'+publicOrigin+url+'</loc>\n    <lastmod>'+(url==='/en'||newPaths.includes(url)?doorRevision:'2026-12-15')+'</lastmod>\n  </url>').join('\n');
   return section(update,'international','</urlset>',lines,true);
 }
 assertJSON(locales.length===12&&Object.keys(pages).length===12&&ids.length===9&&Object.keys(levels).length===315&&/^\d{4}-\d\d-\d\d$/.test(date),'Language data incomplete');
@@ -265,6 +270,7 @@ for(const [key,m] of Object.entries(markets)){
   }
 }
 for(const g of resources)output(g.slug+'.html',englishArticle(g));
+for(const g of doorGuides)output(g.slug+'.html',renderDoorGuide(g,{pages,levels,publicOrigin,enMetrics,doorGuides}));
 output('index.html',japanese(await read('index.html')).replace('「9つのセリフと外国語の音声」を開き、','地球儀をタップして、'));
 output('privacy.html',privacyPage(await read('privacy.html')));
 output('sitemap.xml',sitemap(await read('sitemap.xml')));
@@ -277,4 +283,4 @@ for(const [name,content] of outputs){
     await writeFile(dest,content,'utf8');
   }
 }
-console.log((check?'Verified ':'Generated ')+outputs.size+' web outputs for '+locales.length+' languages and '+(Object.keys(guides).length+resources.length+marketGuides.length)+' articles.');
+console.log((check?'Verified ':'Generated ')+outputs.size+' web outputs for '+locales.length+' languages and '+(Object.keys(guides).length+resources.length+marketGuides.length+doorGuides.length)+' articles.');

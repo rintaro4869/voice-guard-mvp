@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://voiceguardhitoribouhan.pages.dev/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://voiceguardhitoribouhan.pages.dev/privacy</loc>
@@ -91,7 +91,7 @@
 <!-- vg:international -->
   <url>
     <loc>https://voiceguardhitoribouhan.pages.dev/en</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://voiceguardhitoribouhan.pages.dev/ko</loc>
@@ -228,6 +228,26 @@
   <url>
     <loc>https://voiceguardhitoribouhan.pages.dev/ru-bezopasno-otvetit-po-domofonu</loc>
     <lastmod>2026-12-15</lastmod>
+  </url>
+  <url>
+    <loc>https://voiceguardhitoribouhan.pages.dev/intercom-voice-samples</loc>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
+    <loc>https://voiceguardhitoribouhan.pages.dev/intercom-voice-changer</loc>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
+    <loc>https://voiceguardhitoribouhan.pages.dev/okihai-message</loc>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
+    <loc>https://voiceguardhitoribouhan.pages.dev/en-do-not-ring-doorbell</loc>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
+    <loc>https://voiceguardhitoribouhan.pages.dev/en-answer-door-on-a-call</loc>
+    <lastmod>2026-12-26</lastmod>
   </url>
 <!-- /vg:international -->
 </urlset>
