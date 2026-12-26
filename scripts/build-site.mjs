@@ -1,3 +1,4 @@
+import { buildContact } from './build-contact.mjs';
 import { readdir, mkdir, copyFile, rm, lstat } from 'node:fs/promises';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
@@ -39,4 +40,5 @@ async function copyPublicAssets(relative) {
   }
 }
 await copyPublicAssets('assets');
+count += await buildContact(output);
 console.log(`Built ${count} public website assets in dist/`);

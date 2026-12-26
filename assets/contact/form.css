@@ -1,0 +1,67 @@
+/* Standalone form with local assets only. */
+:root {
+  color-scheme:light dark;--ink:#122f2e;--accent:#006959;--border:#c7d9d3;--muted:#486660;
+  --soft:#edf6f2;--paper:#fff;--error:#a1271b;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+  color:var(--ink);background:var(--soft)
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body,h1,p{margin:0}
+body{line-height:1.5;overflow-wrap:anywhere}
+main{
+  width:min(100%,36rem);margin-inline:auto;
+  padding:max(8px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(32px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))
+}
+header,.brand,.back,.primary,.help,.diagnostics{display:flex;align-items:center;gap:8px}
+header{justify-content:space-between;padding-block:0 8px}
+a,button,summary{color:var(--accent);cursor:pointer;font-weight:650}
+a{text-underline-offset:3px}
+svg{flex:none;width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.back{text-decoration:none;font-size:.9rem;min-height:44px;gap:2px}
+[dir="rtl"] .back svg{transform:scaleX(-1)}
+.brand{font-size:.95rem;letter-spacing:-.025em;gap:6px}
+.brand img{border-radius:7px}
+section{padding:clamp(16px,4.4vw,26px);border-radius:22px;background:var(--paper);border:1px solid var(--border);box-shadow:0 6px 22px #14392d09}
+h1{font-size:clamp(1.35rem,5.4vw,1.65rem);letter-spacing:-.025em;line-height:1.32;margin-block-end:18px}
+:lang(ko){word-break:keep-all;overflow-wrap:anywhere}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:12px 10px;margin-block-end:14px}
+label{display:block;font-size:.92rem;font-weight:650;min-width:0}
+select,textarea,input,button{font:inherit;font-size:1rem;color:inherit;border-radius:12px}
+select,textarea,input[readonly]{background:var(--paper);border:1px solid var(--border);width:100%;min-width:0;padding:10px 12px;display:block;font-weight:400}
+.picker{
+  position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  border:1px solid var(--border);border-radius:12px;background:var(--paper);
+  margin-block-start:6px;min-height:46px;padding:10px 14px;
+  font-size:1rem;font-weight:400;line-height:1.4
+}
+.picker bdi{min-width:0;overflow-wrap:anywhere}
+.picker::after{content:"";width:7px;height:7px;flex:none;transform:translateY(-2px) rotate(45deg);border:solid var(--muted);border-width:0 2px 2px 0}
+.picker select{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;padding:0;cursor:pointer}
+.picker:focus-within,:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+textarea{resize:vertical;margin-block-start:6px;min-height:110px;line-height:1.5}
+textarea::placeholder{color:var(--muted);opacity:1}
+.help,small,.policy,#simple p{font-size:.84rem;color:var(--muted);font-weight:400}
+.help{align-items:flex-start;justify-content:space-between;margin-block-start:6px}
+#count{white-space:nowrap;font-variant-numeric:tabular-nums}
+.diagnostics{background:var(--soft);padding:10px 12px;gap:12px;border-radius:12px;margin-block-start:14px;cursor:pointer}
+.diagnostics input{width:21px;height:21px;accent-color:var(--accent);margin:0;flex:none}
+small{display:block;text-align:match-parent}
+.policy,#simple p{margin-block:12px}
+button{border:none;min-height:44px;touch-action:manipulation}
+.primary{background:var(--accent);color:var(--paper);width:100%;justify-content:center;min-height:50px;padding:10px 14px;font-weight:700}
+button:active{opacity:.82}
+button:disabled{opacity:.54;cursor:default}
+#error,#length{font-size:.94rem;color:var(--error);margin-block-start:8px}
+textarea[aria-invalid=true]{border-color:var(--error)}
+details{margin-block-start:8px}
+summary{padding:12px 0;text-align:center;font-size:.92rem}
+#notice{color:var(--accent);font-weight:600}
+.copy-row{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px;margin-block-start:12px}
+.copy-row button{color:var(--accent);font-size:.9rem;padding:8px;background:var(--soft)}
+.copy-row :is(input,textarea){grid-column:1/-1;margin-block-start:0}
+@media(min-width:36rem){main{padding-block-start:clamp(16px,5vh,62px)}header{padding-inline:8px;padding-block-end:14px}}
+@media(max-width:359px){.brand{font-size:0;gap:0}.help{flex-wrap:wrap}.help #count{margin-inline-start:auto}}
+@media(prefers-color-scheme:dark){
+  :root{--ink:#eaf7f3;--muted:#b1c8c2;--border:#36554c;--soft:#122722;--paper:#1b342e;--accent:#86ead2;--error:#ffb4a7}
+}

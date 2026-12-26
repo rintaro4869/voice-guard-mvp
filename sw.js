@@ -1,5 +1,5 @@
 const CACHE_PREFIX = "voiceguard-static-";
-const CACHE_NAME = `${CACHE_PREFIX}markets-20261226-language-entry`;
+const CACHE_NAME = `${CACHE_PREFIX}contact-20261227-v1`;
 
 const CORE_ASSETS = [
   "/",
