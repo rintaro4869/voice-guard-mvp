@@ -63,7 +63,12 @@ final class ReviewRequestManager: ObservableObject {
 
         // 再生完了のUI更新と重ならないよう、次のRunLoopで依頼する。
         DispatchQueue.main.async {
-            SKStoreReviewController.requestReview(in: scene)
+            OperationsEvent.review.record()
+            if #available(iOS 18.0, *) {
+                AppStore.requestReview(in: scene)
+            } else {
+                SKStoreReviewController.requestReview(in: scene)
+            }
         }
     }
 
