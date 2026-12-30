@@ -36,10 +36,17 @@
       notify(ui.retry);
     };
     const bars = [...button.querySelectorAll('.wave rect')];
+    let painted = 0;
     const advance = () => {
       if (session !== current) return;
       const progress = sound.duration ? sound.currentTime / sound.duration : 0;
-      bars.forEach((bar,i) => bar.classList.toggle('past',i < progress*bars.length));
+      // A strict i < progress * length comparison paints ceil(progress * length) bars.
+      // The generated waveform starts clear; reset() clears it between sessions.
+      const next = Math.min(bars.length, Math.max(0, Math.ceil(progress*bars.length) || 0));
+      for (let i = Math.min(painted,next), end = Math.max(painted,next); i < end; i++) {
+        bars[i].classList.toggle('past', i < next);
+      }
+      painted = next;
       session.update = requestAnimationFrame(advance);
     };
     sound.addEventListener('ended', () => finish(session), {once:true});
